@@ -1,0 +1,5 @@
+HP60C + MicroPivot-M6 viewer
+
+Copyright (c) 2026 Yanan Li 913842972@qq.com
+
+The yolo11/ directory contains third-party RKNN example/post-processing sources and retains its original license in yolo11/LICENSE. Vendor camera SDK and RKNN runtime files are intentionally not included.

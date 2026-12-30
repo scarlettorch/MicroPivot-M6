@@ -1,0 +1,2 @@
+# Optional udev rule for HP60C USB camera. Confirm vendor permissions with your device vendor.
+SUBSYSTEM=="usb", ATTR{idVendor}=="3482", ATTR{idProduct}=="6723", MODE="0660", GROUP="plugdev", TAG+="uaccess"

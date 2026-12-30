@@ -1,0 +1,233 @@
+{
+  "base_cad_mm": [
+    0,
+    28.25,
+    -38.25
+  ],
+  "geometry_header_sha256": "1296b1590444b0f0036b30f9eefa5c5b4843f7e6bb40616d32e2fef928496112",
+  "joint_order": [
+    "J1",
+    "J2",
+    "J3",
+    "J4",
+    "J5",
+    "J6"
+  ],
+  "parent_offsets_mm": [
+    [
+      0,
+      0.0,
+      66.5
+    ],
+    [
+      0,
+      -28.0,
+      40.1
+    ],
+    [
+      0,
+      56.5,
+      100.0
+    ],
+    [
+      0,
+      -28.52,
+      85.47945
+    ],
+    [
+      0,
+      22.4469,
+      40.0
+    ],
+    [
+      0,
+      -22.4269,
+      85.4
+    ]
+  ],
+  "axes": [
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      -1,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "symmetric_soft_limits_deg": [
+    180,
+    75,
+    120,
+    180,
+    90,
+    180
+  ],
+  "flange_from_link6_mm": [
+    0,
+    0.0,
+    10.2
+  ],
+  "tool_tcp_reference": "flange",
+  "rpy": "fixed XYZ, Rz Ry Rx",
+  "profiles": {
+    "bare": {
+      "urdf": "urdf/m6_bare.urdf",
+      "step": "cad/V01(1).step",
+      "mjcf": "mujoco/m6_bare.xml",
+      "description": "原始快换面",
+      "fixture_shift_mm": 0,
+      "working_z_from_output_mm": 9.7,
+      "tool_tcp_mm_deg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "base_tcp_zero_mm_deg": [
+        0,
+        0,
+        427.67945,
+        0,
+        0,
+        0
+      ]
+    },
+    "bare_fit": {
+      "urdf": "urdf/m6_bare_fit.urdf",
+      "step": "cad/assemblies/m6_bare_fit.step",
+      "mjcf": "mujoco/m6_bare_fit.xml",
+      "description": "试装快换面",
+      "fixture_shift_mm": 3.5,
+      "working_z_from_output_mm": 13.2,
+      "tool_tcp_mm_deg": [
+        0,
+        0,
+        3.5,
+        0,
+        0,
+        0
+      ],
+      "base_tcp_zero_mm_deg": [
+        0,
+        0,
+        431.17945,
+        0,
+        0,
+        0
+      ]
+    },
+    "suction": {
+      "urdf": "urdf/m6_suction.urdf",
+      "step": "cad/assemblies/m6_suction.step",
+      "mjcf": "mujoco/m6_suction.xml",
+      "description": "吸盘端面中心",
+      "fixture_shift_mm": 3.5,
+      "working_z_from_output_mm": 85,
+      "tool_tcp_mm_deg": [
+        0,
+        0,
+        75.3,
+        0,
+        0,
+        60
+      ],
+      "base_tcp_zero_mm_deg": [
+        0,
+        0,
+        502.97945,
+        0,
+        0,
+        60
+      ],
+      "suction_port_mm_deg": [
+        -4.4754352835,
+        -7.751681297008423,
+        75.3,
+        0,
+        0,
+        60
+      ]
+    },
+    "gripper": {
+      "urdf": "urdf/m6_gripper.urdf",
+      "step": "cad/assemblies/m6_gripper.step",
+      "mjcf": "mujoco/m6_gripper.xml",
+      "description": "两指垫之间的工作区中点，开口20 mm",
+      "fixture_shift_mm": 3.5,
+      "working_z_from_output_mm": 88.65,
+      "tool_tcp_mm_deg": [
+        0,
+        0,
+        78.95,
+        0,
+        0,
+        60
+      ],
+      "base_tcp_zero_mm_deg": [
+        0,
+        0,
+        506.62945,
+        0,
+        0,
+        60
+      ],
+      "finger_tip_center_mm_deg": [
+        0,
+        0,
+        90.3,
+        0,
+        0,
+        60
+      ]
+    },
+    "probe": {
+      "urdf": "urdf/m6_probe.urdf",
+      "step": "cad/assemblies/m6_probe.step",
+      "mjcf": "mujoco/m6_probe.xml",
+      "description": "探针顶部平面中心，未压缩",
+      "fixture_shift_mm": 3.5,
+      "working_z_from_output_mm": 69.5,
+      "tool_tcp_mm_deg": [
+        0,
+        0,
+        59.8,
+        0,
+        0,
+        60
+      ],
+      "base_tcp_zero_mm_deg": [
+        0,
+        0,
+        487.47945,
+        0,
+        0,
+        60
+      ]
+    }
+  }
+}

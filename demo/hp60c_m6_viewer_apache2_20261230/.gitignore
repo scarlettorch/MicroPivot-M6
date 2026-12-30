@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.work/
+hp60c_sdk_bridge
+yolo11_rknn_worker
+yolo11_onnx_cpu_worker
+*.log

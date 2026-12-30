@@ -1,0 +1,179 @@
+{
+  "note": "Recorded/reconstructed OFFLINE protocol fixtures, not real-time hardware or an IK engine.",
+  "source": "<micro-pivot-source>",
+  "cases": [
+    {
+      "origin": "capture",
+      "request": "m6 info\r",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "bitrate": 1000000,
+        "api": 9,
+        "actuation": false,
+        "bus_error": 0,
+        "estop": true,
+        "heartbeat_ms": 750
+      }
+    },
+    {
+      "origin": "capture",
+      "request": "m6 state\r",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "mode": "readonly",
+        "q_deg": [
+          0.75199,
+          -46.96196,
+          75.8869,
+          2.5616,
+          58.93467,
+          -55.63395
+        ],
+        "tcp": [
+          175.51222,
+          5.96388,
+          11.301,
+          177.29193,
+          0.75519,
+          -124.98805
+        ],
+        "tool_mm": 0.0,
+        "tool": {
+          "id": 0,
+          "tcp": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mass_g": null
+        },
+        "velocity_rad_s": [
+          -0.00244,
+          -0.00244,
+          -0.00244,
+          0.02198,
+          -0.00733,
+          -0.00733
+        ],
+        "effort_nm": [
+          0.06154,
+          -0.00684,
+          -0.03419,
+          -0.00244,
+          0.00244,
+          0.00244
+        ],
+        "current_a": null,
+        "current_source": "none",
+        "drive_state": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "estop": true
+      }
+    },
+    {
+      "origin": "reconstructed",
+      "request": "m6 solutions 175.48219 6.01843 16.21884 177.2892 0.74986 -124.97115\r",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "actuation": false,
+        "start_deg": [
+          0.76722,
+          -46.97767,
+          75.88757,
+          2.55865,
+          58.92363,
+          -55.63447
+        ],
+        "solutions_deg": [
+          [
+            0.77137,
+            -45.41,
+            75.84245,
+            2.51712,
+            60.5346,
+            -55.54772
+          ],
+          [
+            0.78409,
+            -45.41032,
+            75.84111,
+            -177.48239,
+            -60.53523,
+            124.46475
+          ],
+          [
+            -179.24136,
+            45.41034,
+            -75.84187,
+            -177.48341,
+            60.53541,
+            -55.56014
+          ],
+          [
+            -179.22865,
+            45.41032,
+            -75.84149,
+            2.5171,
+            -60.53532,
+            124.4523
+          ]
+        ]
+      }
+    },
+    {
+      "origin": "reconstructed",
+      "request": "m6 plan-line 175.48219 6.01843 16.21884 177.2892 0.74986 -124.97115\r",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "actuation": false,
+        "start_deg": [
+          0.79912,
+          -46.98826,
+          75.89389,
+          2.55631,
+          58.92957,
+          -55.6242
+        ],
+        "end_deg": [
+          0.77137,
+          -45.41029,
+          75.84196,
+          2.51711,
+          60.53488,
+          -55.54771
+        ],
+        "start_tcp": [
+          175.45195,
+          6.09972,
+          11.20737,
+          177.27159,
+          0.73455,
+          -124.94824
+        ],
+        "end_tcp": [
+          175.48213,
+          6.01843,
+          16.21882,
+          177.28922,
+          0.74987,
+          -124.97115
+        ],
+        "duration_s": 0.586,
+        "segments": 3
+      }
+    }
+  ]
+}

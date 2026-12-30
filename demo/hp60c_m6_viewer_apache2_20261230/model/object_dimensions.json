@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "units": "mm",
+  "source": "User supplied physical dimensions on 2026-11-02",
+  "classes": {
+    "board1": {
+      "preferred_reference": "body",
+      "body": {
+        "length_mm": 81.0,
+        "width_mm": 60.0
+      },
+      "reference_note": "PCB outer board boundary, not protruding connectors or mounted components",
+      "thickness_mm": {
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "board2": {
+      "preferred_reference": "body",
+      "body": {
+        "length_mm": 81.0,
+        "width_mm": 60.0
+      },
+      "reference_note": "PCB outer board boundary, not protruding connectors or mounted components",
+      "thickness_mm": {
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "chip1": {
+      "preferred_reference": "body",
+      "body": {
+        "length_mm": 9.0,
+        "width_mm": 3.5
+      },
+      "including_pins": {
+        "length_mm": 9.0,
+        "width_mm": 7.0
+      },
+      "reference_note": "Use body dimensions for the package outline; use including_pins only for a reliable lead-tip outline",
+      "thickness_mm": {
+        "min": 1.0,
+        "max": 1.5
+      }
+    },
+    "chip2": {
+      "preferred_reference": "body",
+      "body": {
+        "length_mm": 10.0,
+        "width_mm": 10.0
+      },
+      "including_pins": {
+        "length_mm": 12.0,
+        "width_mm": 12.0
+      },
+      "reference_note": "Use body dimensions for the package outline; use including_pins only for a reliable lead-tip outline",
+      "thickness_mm": {
+        "min": 1.0,
+        "max": 1.5
+      }
+    }
+  },
+  "thickness_source": "User supplied 2026-11-02; chip mounting clearance is not specified"
+}

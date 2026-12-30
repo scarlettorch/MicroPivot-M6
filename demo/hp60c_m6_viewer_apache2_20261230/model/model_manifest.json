@@ -1,0 +1,14 @@
+{
+  "model": "pcb_yolo11n_rk3576_i8.rknn",
+  "labels": "pcb_labels.txt",
+  "classes": [
+    "board1",
+    "board2",
+    "chip1",
+    "chip2"
+  ],
+  "target": "rk3576",
+  "input": "uint8 RGB NHWC 640x640",
+  "sha256": "b2f146479f6d3bda93fe5b4b16ec0eed46060c4e0a9be9d546cfcf4a194275ef",
+  "provided_form": "converted RKNN INT8 runtime model only"
+}

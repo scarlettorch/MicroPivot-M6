@@ -1,0 +1,79 @@
+{
+  "serial": {
+    "vid": "2fe3",
+    "pid": "000d",
+    "device": null,
+    "poll_seconds": 1.0,
+    "protocol": "desk-v1",
+    "interface": "if02",
+    "host_id": "0x11223344"
+  },
+  "web": {
+    "host": "127.0.0.1",
+    "port": 8765
+  },
+  "calibration": {
+    "mode": "eye_in_hand",
+    "camera_to_end_distance_mm": null,
+    "camera_mount_axis": "camera axes aligned with flange; optical axis along flange +Z; approximate",
+    "T_flange_camera_mm": null,
+    "target_rpy_deg": null,
+    "target_offset_base_mm": [
+      0,
+      0,
+      0
+    ]
+  },
+  "vision_max_age_s": 3.0,
+  "robot_max_age_s": 3.0,
+  "camera_retry_seconds": 3.0,
+  "auto_preview": {
+    "enabled": false,
+    "operation": "plan-line",
+    "classes": [
+      "chip1",
+      "chip2"
+    ],
+    "min_confidence": 0.9,
+    "qualities": [
+      "rgb_pose",
+      "rgb_tracked"
+    ],
+    "stability_frames": 3,
+    "position_tolerance_mm": 8.0,
+    "cooldown_seconds": 2.0,
+    "timeout_seconds": 8.0
+  },
+  "viewer_args": [
+    "--midas",
+    "off",
+    "--tracker",
+    "none",
+    "--robot-position-source",
+    "tof_then_rgb",
+    "--rgb-distance-on-image",
+    "on",
+    "--physical-size-gate",
+    "filter",
+    "--yolo-confidence",
+    "0.9",
+    "--yolo-model",
+    "model/pcb_yolo11n_rk3576_i8.rknn",
+    "--yolo-labels",
+    "model/pcb_labels.txt"
+  ],
+  "motion": {
+    "execution_enabled": false,
+    "require_explicit_execute": true
+  },
+  "home_q_deg": null,
+  "home_duration_s": 8.0,
+  "follow": {
+    "enabled": false,
+    "clearance_mm": 50.0,
+    "max_speed_mm_s": 20.0,
+    "update_hz": 1.0,
+    "min_update_mm": 8.0
+  },
+  "home_source": "mcu"
+}

@@ -1,0 +1,68 @@
+{
+  "source": "User photos yuanjian/board1.jpeg and board2.jpeg; sizes object_dimensions.json",
+  "method": "HSV exterior, four independently fitted boundary lines, rectified to 648x480",
+  "references": {
+    "board1": {
+      "file": "board1.png",
+      "size_mm": [
+        81,
+        60
+      ],
+      "source_sha256": "d14421ecff98fdb11a18e4baa923bb4031757e0520c83ab225d11533cb58fdd6",
+      "source_size": [
+        1024,
+        768
+      ],
+      "source_corners": [
+        [
+          239.78600241516085,
+          213.82783001144992
+        ],
+        [
+          693.8392073527583,
+          238.15209578012187
+        ],
+        [
+          684.4505028318898,
+          560.8898492961905
+        ],
+        [
+          222.4411736408538,
+          545.6920689488138
+        ]
+      ],
+      "sha256": "1e8de544835b02d4587af443bcd32613122feb1494842ae7e33aab415a164b4a"
+    },
+    "board2": {
+      "file": "board2.png",
+      "size_mm": [
+        81,
+        60
+      ],
+      "source_sha256": "bc7ec187ae327d1bd35104f2d692ce737628ca140832d52fce7ae0a62992a163",
+      "source_size": [
+        1024,
+        768
+      ],
+      "source_corners": [
+        [
+          227.90539820627555,
+          190.02657503320094
+        ],
+        [
+          741.4678955965011,
+          183.5120295177287
+        ],
+        [
+          751.7159918981087,
+          558.8484977288336
+        ],
+        [
+          235.18146247199147,
+          572.5397672183307
+        ]
+      ],
+      "sha256": "7ff3de5ac9112db7d7a7ddf6e3e75e80ffb98fdd021df8a156bb65dc55629956"
+    }
+  }
+}
