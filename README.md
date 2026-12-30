@@ -7,6 +7,9 @@
 目前，我们已完成快换接口和配套工具架的初版设计，设计了一个简易的吸盘末端，和夹爪末端，自动换头流程仍在调试中。
 用泰山派3M 完成了一个简易的智能视觉识别与机械臂控制系统。
 
+<img src="docs/images/temp4.jpg" alt="整机图片" width="420">
+<img src="docs/images/temp8.jpg" alt="换刀架" width="420">
+
 
 ## 项目背景
 
@@ -36,9 +39,12 @@
 
 摄像头，末端结构，末端更换架使用 usb2.0 和上位机通信。
 
-![整机结构](docs/images/temp.png)
-
-![机械臂软件](docs/images/temp2.png)
+<table>
+  <tr>
+    <td valign="top"><img src="docs/images/temp.png" alt="整机结构" width="480"></td>
+    <td valign="top"><img src="docs/images/temp2.png" alt="机械臂软件" width="480"></td>
+  </tr>
+</table>
 
 ### 供电
 
@@ -48,19 +54,23 @@
 - **摄像头供电**采用独立的 5 V 支路，经 J5 为末端工具供电。
 - **末端供电**采用J6电机的 24V 电源输入，经 4pin POGOPIN 给末端供电，另外两根线为 USB2.0 的信号，连接到主控。
 
-![供电](docs/images/temp1.png)
+<img src="docs/images/temp1.png" alt="供电" width="900">
 
 ### 摄像头与末端接口
 
 J5 关节和末端快换座各设有一个 4 针磁吸接口，分别用于连接摄像头等扩展模块和末端工具。两个接口均提供 USB 2.0 通信和供电，数据线直连上位机器。因数据线较多，在不影响摄像头大数据量传输的前提下，考虑使用 USB Hub 合并上行线缆。
+<img src="docs/images/temp9.jpg" alt="摄像头接口" width="420">
 
 目前末端快换的思路如下，实际测试比牢固，但还需更多测试验证稳定性：
 
-![末端动画](docs/images/M6-tool-change.gif)
+<img src="docs/images/temp5.gif" alt="末端强度测试" width="640">
+<img src="docs/images/temp6.jpg" alt="末端接口" width="420">
+
+<img src="docs/images/M6-tool-change.gif" alt="末端动画" width="480">
 
 上位机可将工具类型、长度和工作点偏移发送给主控，用于运动学解算。实测中磁吸接口偶有接触不良，仍需改进。
 
-![末端时别](docs/images/temp3.png)
+<img src="docs/images/temp3.png" alt="末端时别" width="800">
 
 ## 上位机部分
 
@@ -121,11 +131,14 @@ J5 关节和末端快换座各设有一个 4 针磁吸接口，分别用于连�
 
 支持相机和机械臂掉线重连。
 
-![上位机部分架构图](docs/images/whiteboard_exported_image.png)
+<img src="docs/images/whiteboard_exported_image.png" alt="上位机部分架构图" width="800">
+<img src="docs/images/temp10.jpg" alt="程序执行图" width="800">
 
 ## 软件现状
 
-因为时间限制，**目前仓库中的项目代码基本由 AI 生成**。部分实验代码与实际控制逻辑混杂，可读性较差，目前暂不建议作为学习参考。我们正在逐步重写代码。
+因为时间限制，绝大部分代码与实际控制逻辑混杂，可读性较差，目前暂不建议作为学习参考。
+
+**我们正在逐步人工重写代码**。
 
 ## 短期内计划
 
