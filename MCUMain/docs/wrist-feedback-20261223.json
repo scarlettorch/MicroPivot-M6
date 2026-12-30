@@ -1,0 +1,185 @@
+{
+  "first_failure": {
+    "started_at": "2026-12-23T06:06:04.471288+08:00",
+    "checked_at": "2026-12-23T06:06:05.260+08:00",
+    "report_file": "verify-20261223-060604-471288.json",
+    "motion_permitted": false,
+    "reply": {
+      "ok": false,
+      "source": "can_readonly",
+      "actuation": false,
+      "error": "feedback",
+      "id": 1,
+      "cycle": 118,
+      "rc": -5
+    }
+  },
+  "still_check": {
+    "from_time": "2026-12-23T06:07:22.650+08:00",
+    "to_time": "2026-12-23T06:07:34.627+08:00",
+    "samples": 121,
+    "drive_state": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "actuation": false,
+    "axes": [
+      {
+        "id": 1,
+        "mode_ids": [
+          1
+        ],
+        "timeout_ticks": [
+          2000
+        ],
+        "range_deg": 0.06105,
+        "peak_speed_rad_s": 0.00244,
+        "peak_effort_nm": 0.10256
+      },
+      {
+        "id": 2,
+        "mode_ids": [
+          1
+        ],
+        "timeout_ticks": [
+          2000
+        ],
+        "range_deg": 0.03267,
+        "peak_speed_rad_s": 0.00244,
+        "peak_effort_nm": 0.02051
+      },
+      {
+        "id": 3,
+        "mode_ids": [
+          1
+        ],
+        "timeout_ticks": [
+          2000
+        ],
+        "range_deg": 0.05529,
+        "peak_speed_rad_s": 0.00244,
+        "peak_effort_nm": 0.03419
+      },
+      {
+        "id": 4,
+        "mode_ids": [
+          1
+        ],
+        "timeout_ticks": [
+          2000
+        ],
+        "range_deg": 0.02803,
+        "peak_speed_rad_s": 0.02198,
+        "peak_effort_nm": 0.00733
+      },
+      {
+        "id": 5,
+        "mode_ids": [
+          1
+        ],
+        "timeout_ticks": [
+          2000
+        ],
+        "range_deg": 0.05554,
+        "peak_speed_rad_s": 0.02198,
+        "peak_effort_nm": 0.00733
+      },
+      {
+        "id": 6,
+        "mode_ids": [
+          1
+        ],
+        "timeout_ticks": [
+          2000
+        ],
+        "range_deg": 0.04038,
+        "peak_speed_rad_s": 0.03663,
+        "peak_effort_nm": 0.00244
+      }
+    ]
+  },
+  "recheck_before_update": {
+    "report_file": "verify-20261223-060954-109675.json",
+    "started_at": "2026-12-23T06:09:54.109675+08:00",
+    "checked_at": "2026-12-23T06:10:00.850+08:00",
+    "motion_permitted": false,
+    "drive_state": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "span_deg": [
+      0.06655999999999995,
+      0.03900999999999755,
+      0.046280000000002985,
+      0.04706999999999972,
+      0.05459000000000014,
+      0.026899999999997704
+    ],
+    "samples": 61,
+    "bench": {
+      "ok": true,
+      "source": "can_readonly",
+      "actuation": false,
+      "reads_per_cycle": 19,
+      "cycles": 120,
+      "budget_us": 5000,
+      "min_us": 4469,
+      "mean_us": 4492,
+      "max_us": 4506,
+      "overruns": 0,
+      "max_delta_deg": 0.03052,
+      "status_only_proxy": true,
+      "max_start_late_us": 2,
+      "max_period_jitter_us": 1,
+      "max_elapsed_us": 4506
+    },
+    "timeout_ticks": [
+      2000,
+      2000,
+      2000,
+      2000,
+      2000,
+      2000
+    ],
+    "zone_revision": null
+  },
+  "update": {
+    "app_bytes": 113332,
+    "sectors": [
+      1,
+      7
+    ],
+    "flash_bytes": 1048576,
+    "sha256": {
+      "before": "5225dbd837d27e445e0b9f763b9617e40411bb2321cde04036641b34947ee3e0",
+      "expected": "59a4dd13afb5b0da35ecfb39073a9bac23bd0542ef7248293ccb17807006f296",
+      "after": "59a4dd13afb5b0da35ecfb39073a9bac23bd0542ef7248293ccb17807006f296"
+    },
+    "info": {
+      "ok": true,
+      "source": "can_readonly",
+      "bitrate": 1000000,
+      "api": 9,
+      "actuation": true,
+      "firmware": "wrist-v13",
+      "wrist_axis": 6,
+      "wrist_phase": "locked",
+      "timeout_setup": true,
+      "bench_six": true,
+      "lift_audit": true,
+      "bench_cycle19": true,
+      "bench_feedback_detail": true,
+      "bus_error": 0,
+      "estop": true,
+      "heartbeat_ms": 750
+    }
+  }
+}

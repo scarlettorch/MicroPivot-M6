@@ -1,0 +1,306 @@
+{
+  "profile": "sim-c-core",
+  "description": "本机 C 控制库回环记录，每条请求前先推进 advance_ticks 个 5 ms 步长。独立 C 库没有 Zephyr 的 USB 看门狗，不能直接作为回环板串口时序脚本。",
+  "cases": [
+    {
+      "advance_ticks": 0,
+      "request": "m6 state\r",
+      "reply": {
+        "ok": true,
+        "mode": "idle",
+        "source": "loopback",
+        "q_deg": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "target_deg": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tcp": [
+          0.0,
+          0.0,
+          427.67944,
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "tool_mm": 0.0,
+        "tool": {
+          "id": 0,
+          "tcp": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mass_g": null
+        },
+        "effort_nm": null,
+        "current_a": null,
+        "current_source": "none",
+        "monitor_a": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fault": "",
+        "axis": 0,
+        "estop": false
+      }
+    },
+    {
+      "advance_ticks": 0,
+      "request": "m6 movej 20 -25 35 10 -30 15 1\r",
+      "reply": {
+        "ok": false,
+        "error": "duration",
+        "min_s": 3.273
+      }
+    },
+    {
+      "advance_ticks": 0,
+      "request": "m6 movej 20 -25 35 10 -30 15\r",
+      "reply": {
+        "ok": true,
+        "duration_s": 3.27249
+      }
+    },
+    {
+      "advance_ticks": 0,
+      "request": "m6 movel 170 20 75\r",
+      "reply": {
+        "ok": false,
+        "error": "busy"
+      }
+    },
+    {
+      "advance_ticks": 700,
+      "request": "m6 state\r",
+      "reply": {
+        "ok": true,
+        "mode": "idle",
+        "source": "loopback",
+        "q_deg": [
+          20.0,
+          -25.0,
+          35.0,
+          10.0,
+          -30.0,
+          15.0
+        ],
+        "target_deg": [
+          20.0,
+          -25.0,
+          35.0,
+          10.0,
+          -30.0,
+          15.0
+        ],
+        "tcp": [
+          189.92392,
+          60.29324,
+          342.13666,
+          17.5447,
+          25.66031,
+          46.35477
+        ],
+        "tool_mm": 0.0,
+        "tool": {
+          "id": 0,
+          "tcp": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mass_g": null
+        },
+        "effort_nm": null,
+        "current_a": null,
+        "current_source": "none",
+        "monitor_a": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fault": "",
+        "axis": 0,
+        "estop": false
+      }
+    },
+    {
+      "advance_ticks": 0,
+      "request": "m6 movel 190 60 340 2\r",
+      "reply": {
+        "ok": true,
+        "duration_s": 2.0
+      }
+    },
+    {
+      "advance_ticks": 430,
+      "request": "m6 state\r",
+      "reply": {
+        "ok": true,
+        "mode": "idle",
+        "source": "loopback",
+        "q_deg": [
+          19.88562,
+          -23.96692,
+          37.54146,
+          9.46178,
+          -31.46988,
+          15.69117
+        ],
+        "target_deg": [
+          19.88562,
+          -23.96692,
+          37.54146,
+          9.46178,
+          -31.46988,
+          15.69117
+        ],
+        "tcp": [
+          190.00137,
+          60.00072,
+          340.00159,
+          17.54476,
+          25.66024,
+          46.35474
+        ],
+        "tool_mm": 0.0,
+        "tool": {
+          "id": 0,
+          "tcp": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mass_g": null
+        },
+        "effort_nm": null,
+        "current_a": null,
+        "current_source": "none",
+        "monitor_a": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fault": "",
+        "axis": 0,
+        "estop": false
+      }
+    },
+    {
+      "advance_ticks": 0,
+      "request": "m6 tool 81\r",
+      "reply": {
+        "ok": false,
+        "error": "tool_length"
+      }
+    },
+    {
+      "advance_ticks": 0,
+      "request": "m6 tool 50\r",
+      "reply": {
+        "ok": true,
+        "mode": "idle",
+        "source": "loopback",
+        "q_deg": [
+          19.88562,
+          -23.96692,
+          37.54146,
+          9.46178,
+          -31.46988,
+          15.69117
+        ],
+        "target_deg": [
+          19.88562,
+          -23.96692,
+          37.54146,
+          9.46178,
+          -31.46988,
+          15.69117
+        ],
+        "tcp": [
+          215.15689,
+          64.5367,
+          382.97394,
+          17.54476,
+          25.66024,
+          46.35474
+        ],
+        "tool_mm": 50.0,
+        "tool": {
+          "id": 0,
+          "tcp": [
+            0,
+            0,
+            50,
+            0,
+            0,
+            0
+          ],
+          "mass_g": null
+        },
+        "effort_nm": null,
+        "current_a": null,
+        "current_source": "none",
+        "monitor_a": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fault": "",
+        "axis": 0,
+        "estop": false
+      }
+    },
+    {
+      "advance_ticks": 0,
+      "request": "m6 tool-info\r",
+      "reply": {
+        "ok": true,
+        "tool": {
+          "id": 0,
+          "tcp": [
+            0,
+            0,
+            50,
+            0,
+            0,
+            0
+          ],
+          "mass_g": null
+        }
+      }
+    }
+  ]
+}

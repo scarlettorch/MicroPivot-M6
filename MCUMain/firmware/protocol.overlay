@@ -1,0 +1,14 @@
+/ {
+	chosen {
+		mcu-comm,usb = &mcu_comm_cdc_acm;
+	};
+};
+
+&zephyr_udc0 {
+	mcu_comm_cdc_acm: mcu_comm_cdc_acm {
+		compatible = "zephyr,cdc-acm-uart";
+		label = "MicroPivot M6 Protocol";
+		rx-fifo-size = <2048>;
+		tx-fifo-size = <2048>;
+	};
+};

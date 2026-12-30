@@ -1,0 +1,451 @@
+{
+  "profile": "usb-v9",
+  "description": "独立的编解码用例，禁止按数组顺序下发。request 已含 CR，reply 为解码后的 JSON 对象。",
+  "origins": {
+    "capture": "2026-12-22 v9 实机诊断记录，省略本机设备路径与时间。",
+    "reconstructed": "根据同日上位机的目标和求解记录重组 USB 字段，非逐字节实录。",
+    "example": "按固件构造的测试用例，非实录。"
+  },
+  "cases": [
+    {
+      "origin": "capture",
+      "request": "m6 info\r",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "bitrate": 1000000,
+        "api": 9,
+        "actuation": false,
+        "bus_error": 0,
+        "estop": true,
+        "heartbeat_ms": 750
+      }
+    },
+    {
+      "origin": "capture",
+      "request": "m6 axis 2\r",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "id": 2,
+        "sign": 1,
+        "master": 0,
+        "mode_id": 1,
+        "timeout_ticks": 2000,
+        "ratio": 40,
+        "pvt_max": [
+          12.5,
+          10,
+          28
+        ],
+        "pm_rad": -0.81428957,
+        "xout_rad": -0.81992793,
+        "q_deg": -46.97841,
+        "velocity_rad_s": -0.0024424,
+        "effort_nm": -0.0068378,
+        "current_a": null,
+        "drive_state": 0,
+        "mos_c": 28,
+        "motor_c": 25
+      }
+    },
+    {
+      "origin": "capture",
+      "request": "m6 axis 5\r",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "id": 5,
+        "sign": -1,
+        "master": 0,
+        "mode_id": 1,
+        "timeout_ticks": 2000,
+        "ratio": 10,
+        "pvt_max": [
+          12.5,
+          30,
+          10
+        ],
+        "pm_rad": -1.0395465,
+        "xout_rad": -1.0285077,
+        "q_deg": 58.92915,
+        "velocity_rad_s": 0.0073261,
+        "effort_nm": 0.0024424,
+        "current_a": null,
+        "drive_state": 0,
+        "mos_c": 26,
+        "motor_c": 24
+      }
+    },
+    {
+      "origin": "capture",
+      "request": "m6 state\r",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "mode": "readonly",
+        "q_deg": [
+          0.75199,
+          -46.96196,
+          75.8869,
+          2.5616,
+          58.93467,
+          -55.63395
+        ],
+        "tcp": [
+          175.51222,
+          5.96388,
+          11.301,
+          177.29193,
+          0.75519,
+          -124.98805
+        ],
+        "tool_mm": 0.0,
+        "tool": {
+          "id": 0,
+          "tcp": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mass_g": null
+        },
+        "velocity_rad_s": [
+          -0.00244,
+          -0.00244,
+          -0.00244,
+          0.02198,
+          -0.00733,
+          -0.00733
+        ],
+        "effort_nm": [
+          0.06154,
+          -0.00684,
+          -0.03419,
+          -0.00244,
+          0.00244,
+          0.00244
+        ],
+        "current_a": null,
+        "current_source": "none",
+        "drive_state": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "estop": true
+      }
+    },
+    {
+      "origin": "capture",
+      "request": "m6 lift-plan\r",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "actuation": false,
+        "start_deg": [
+          0.75146,
+          -46.97194,
+          75.88158,
+          2.55586,
+          58.92888,
+          -55.6418
+        ],
+        "end_deg": [
+          0.75146,
+          -45.40457,
+          75.81892,
+          2.5138,
+          60.5573,
+          -55.55834
+        ],
+        "start_tcp": [
+          175.52042,
+          5.95393,
+          11.27932,
+          177.29585,
+          0.75219,
+          -124.97779
+        ],
+        "end_tcp": [
+          175.52034,
+          5.95393,
+          16.27933,
+          177.29587,
+          0.7522,
+          -124.97781
+        ],
+        "duration_s": 3.0,
+        "segments": 3
+      }
+    },
+    {
+      "origin": "capture",
+      "request": "m6 bench-fast\r",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "reads_per_cycle": 6,
+        "cycles": 120,
+        "budget_us": 5000,
+        "min_us": 1531,
+        "mean_us": 1536,
+        "max_us": 1545,
+        "overruns": 0,
+        "max_delta_deg": 0.02014,
+        "measured_tcp": [
+          175.4249,
+          5.94148,
+          11.17519,
+          177.26358,
+          0.70629,
+          -124.95595
+        ],
+        "virtual_tcp": [
+          175.45979,
+          6.01553,
+          16.23162,
+          177.27525,
+          0.73098,
+          -124.95536
+        ]
+      }
+    },
+    {
+      "origin": "capture",
+      "request": "m6 bench-full\r",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "reads_per_cycle": 12,
+        "cycles": 120,
+        "budget_us": 5000,
+        "min_us": 2773,
+        "mean_us": 2786,
+        "max_us": 2805,
+        "overruns": 0,
+        "max_delta_deg": 0.03143,
+        "measured_tcp": [
+          175.47409,
+          6.0178,
+          11.22352,
+          177.27913,
+          0.73515,
+          -124.96101
+        ],
+        "virtual_tcp": [
+          175.51756,
+          6.00438,
+          16.2729,
+          177.29694,
+          0.74737,
+          -124.96865
+        ]
+      }
+    },
+    {
+      "origin": "reconstructed",
+      "request": "m6 solutions 175.48219 6.01843 16.21884 177.2892 0.74986 -124.97115\r",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "actuation": false,
+        "start_deg": [
+          0.76722,
+          -46.97767,
+          75.88757,
+          2.55865,
+          58.92363,
+          -55.63447
+        ],
+        "solutions_deg": [
+          [
+            0.77137,
+            -45.41,
+            75.84245,
+            2.51712,
+            60.5346,
+            -55.54772
+          ],
+          [
+            0.78409,
+            -45.41032,
+            75.84111,
+            -177.48239,
+            -60.53523,
+            124.46475
+          ],
+          [
+            -179.24136,
+            45.41034,
+            -75.84187,
+            -177.48341,
+            60.53541,
+            -55.56014
+          ],
+          [
+            -179.22865,
+            45.41032,
+            -75.84149,
+            2.5171,
+            -60.53532,
+            124.4523
+          ]
+        ]
+      }
+    },
+    {
+      "origin": "reconstructed",
+      "request": "m6 plan-line 175.48219 6.01843 16.21884 177.2892 0.74986 -124.97115\r",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "actuation": false,
+        "start_deg": [
+          0.79912,
+          -46.98826,
+          75.89389,
+          2.55631,
+          58.92957,
+          -55.6242
+        ],
+        "end_deg": [
+          0.77137,
+          -45.41029,
+          75.84196,
+          2.51711,
+          60.53488,
+          -55.54771
+        ],
+        "start_tcp": [
+          175.45195,
+          6.09972,
+          11.20737,
+          177.27159,
+          0.73455,
+          -124.94824
+        ],
+        "end_tcp": [
+          175.48213,
+          6.01843,
+          16.21882,
+          177.28922,
+          0.74987,
+          -124.97115
+        ],
+        "duration_s": 0.586,
+        "segments": 3
+      }
+    },
+    {
+      "origin": "example",
+      "request": "m6 tool-info\r",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "tool": {
+          "id": 0,
+          "tcp": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mass_g": null
+        },
+        "tool_um": 0
+      }
+    },
+    {
+      "origin": "example",
+      "request": "m6 reset-estop\r",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "estop": false
+      }
+    },
+    {
+      "origin": "example",
+      "request": "m6 heartbeat\r",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "heartbeat_ms": 750
+      }
+    },
+    {
+      "origin": "example",
+      "request": "m6 tool 42 3 -2 34 0 15 25 75\r",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "tool": {
+          "id": 42,
+          "tcp": [
+            3,
+            -2,
+            34,
+            0,
+            15,
+            25
+          ],
+          "mass_g": 75
+        },
+        "tool_um": 34191
+      }
+    },
+    {
+      "origin": "example",
+      "request": "m6 estop\r",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "estop": true
+      }
+    },
+    {
+      "origin": "example",
+      "request": "m6 tool 50\r",
+      "reply": {
+        "ok": false,
+        "error": "estop"
+      }
+    },
+    {
+      "origin": "example",
+      "request": "m6 axis 7\r",
+      "reply": {
+        "ok": false,
+        "error": "readonly"
+      }
+    },
+    {
+      "origin": "example",
+      "request": "m6 state\r",
+      "reply": {
+        "ok": false,
+        "error": "can_read",
+        "id": 2,
+        "reg": 81,
+        "rc": -42
+      }
+    },
+    {
+      "origin": "example",
+      "request": "m6 solutions 170 20 75\r",
+      "reply": {
+        "ok": false,
+        "error": "arguments"
+      }
+    }
+  ]
+}

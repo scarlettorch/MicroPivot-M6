@@ -1,0 +1,76 @@
+{
+  "note": "2026-12-22 实测节选。仅供解析，未向电机发送使能或运动目标。",
+  "info": {
+    "ok": true,
+    "source": "can_readonly",
+    "bitrate": 1000000,
+    "api": 9,
+    "actuation": true,
+    "firmware": "wrist-v13",
+    "wrist_axis": 6,
+    "wrist_phase": "locked",
+    "timeout_setup": true,
+    "bench_six": true,
+    "lift_audit": true,
+    "bench_cycle19": true,
+    "bus_error": 0,
+    "estop": true,
+    "heartbeat_ms": 750
+  },
+  "off": {
+    "ok": true,
+    "source": "wrist",
+    "operation": "check_off",
+    "id": 6,
+    "disabled": true,
+    "initial_state": 0,
+    "reply_state": 0,
+    "reply_us": 249,
+    "quiet_ms": 150,
+    "scans": 4,
+    "drive_state": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "last_deg": 0.00749
+  },
+  "rejected": {
+    "ok": false,
+    "source": "wrist",
+    "error": "low_tcp",
+    "id": 0
+  },
+  "initial": {
+    "ok": true,
+    "source": "wrist",
+    "phase": "locked",
+    "trial": "hold",
+    "seq": 0,
+    "disabled": false,
+    "reason": "none",
+    "peak_deg": 0.0,
+    "peak_nm": 0.0,
+    "last_deg": 0.0
+  },
+  "timing": {
+    "ok": true,
+    "source": "can_readonly",
+    "actuation": false,
+    "reads_per_cycle": 19,
+    "cycles": 120,
+    "budget_us": 5000,
+    "min_us": 4459,
+    "mean_us": 4481,
+    "max_us": 4520,
+    "overruns": 0,
+    "max_delta_deg": 0.03944,
+    "status_only_proxy": true,
+    "max_start_late_us": 2,
+    "max_period_jitter_us": 1,
+    "max_elapsed_us": 4522
+  }
+}

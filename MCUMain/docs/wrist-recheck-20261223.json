@@ -1,0 +1,333 @@
+{
+  "j1_comparison": {
+    "before": {
+      "checked_at": "2026-12-23T06:10:00.850+08:00",
+      "samples": 61,
+      "mean_deg": -5.906669672131147,
+      "range_deg": [
+        -5.93508,
+        -5.87441
+      ],
+      "pm_mean_deg": -5.894494112354122
+    },
+    "after": {
+      "checked_at": "2026-12-23T06:43:05.698+08:00",
+      "samples": 61,
+      "mean_deg": -5.982308688524591,
+      "range_deg": [
+        -6.0054,
+        -5.95448
+      ],
+      "pm_mean_deg": -5.896256530531945
+    },
+    "delta_deg": -0.07563901639344373,
+    "delta_pm_deg": -0.0017624181778224113
+  },
+  "verify": {
+    "ok": true,
+    "actuation": false,
+    "motion_permitted": false,
+    "report_file": "verify-20261223-064258-491106.json",
+    "started_at": "2026-12-23T06:42:58.491106+08:00",
+    "unverified": [
+      "joint_calibration",
+      "restraint",
+      "power_cutoff",
+      "load_transfer",
+      "loaded_stop",
+      "six_axis_actuation"
+    ],
+    "zone_revision": null,
+    "firmware": "wrist-v13",
+    "bench": {
+      "ok": true,
+      "source": "can_readonly",
+      "actuation": false,
+      "reads_per_cycle": 19,
+      "cycles": 120,
+      "budget_us": 5000,
+      "min_us": 4468,
+      "mean_us": 4480,
+      "max_us": 4514,
+      "overruns": 0,
+      "max_delta_deg": 0.03829,
+      "status_only_proxy": true,
+      "max_start_late_us": 2,
+      "max_period_jitter_us": 2,
+      "max_elapsed_us": 4515
+    },
+    "plans": [
+      {
+        "dz_mm": 1,
+        "line_ok": true,
+        "error": null,
+        "delta_deg": [
+          0.0022599999999997067,
+          0.8962899999999969,
+          1.534469999999999,
+          1.2262999999999993,
+          -0.6375800000000003,
+          -1.2260400000000047
+        ],
+        "solutions": 8,
+        "zone_check": null
+      },
+      {
+        "dz_mm": 5,
+        "line_ok": false,
+        "error": "line_failed",
+        "delta_deg": [
+          0.015349999999999753,
+          4.909469999999999,
+          8.438560000000003,
+          38.3515,
+          -3.34434,
+          -38.36469
+        ],
+        "solutions": 8,
+        "zone_check": null
+      }
+    ],
+    "samples": 61,
+    "q_deg": [
+      -5.9862,
+      -29.92347,
+      -39.48132,
+      6.59455,
+      3.99082,
+      -55.64809
+    ],
+    "tcp": [
+      19.70152,
+      -1.29776,
+      412.14825,
+      3.93318,
+      -4.00623,
+      -55.21558
+    ],
+    "drive_state": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "timeout_ticks": [
+      2000,
+      2000,
+      2000,
+      2000,
+      2000,
+      2000
+    ],
+    "max_fk_error_mm": 8.81677872880916e-05,
+    "max_temp_c": [
+      31,
+      31,
+      30,
+      28,
+      29,
+      29
+    ],
+    "span_deg": [
+      0.055950000000000166,
+      0.03814999999999813,
+      0.04536000000000229,
+      0.04302000000000028,
+      0.05549999999999988,
+      0.034290000000005705
+    ],
+    "pm_span_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.008790318492897242,
+      0.010996607074607478,
+      0.010928596984328465
+    ],
+    "peak_speed_rad_s": [
+      0.0024424,
+      0.0024424,
+      0.0024424,
+      0.02198,
+      0.036631,
+      0.03663
+    ],
+    "peak_effort_nm": [
+      0.10256,
+      0.034189,
+      0.02052,
+      0.00733,
+      0.00733,
+      0.0073261
+    ],
+    "checked_at": "2026-12-23T06:43:05.698+08:00"
+  },
+  "still": {
+    "source": "can_readonly",
+    "api": 9,
+    "samples": 121,
+    "from_time": "2026-12-23T06:44:17.502+08:00",
+    "to_time": "2026-12-23T06:44:29.483+08:00",
+    "estop": true,
+    "drive_state": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "zone_revision": null,
+    "actuation": false,
+    "tool": {
+      "id": 0,
+      "tcp": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mass_g": null
+    },
+    "tcp": [
+      19.68422,
+      -1.29548,
+      412.15732,
+      3.93159,
+      -4.00508,
+      -55.22718
+    ],
+    "axes": [
+      {
+        "id": 1,
+        "mode_ids": [
+          1
+        ],
+        "timeout_ticks": [
+          2000
+        ],
+        "range_deg": 0.04859,
+        "peak_speed_rad_s": 0.00244,
+        "peak_effort_nm": 0.10256
+      },
+      {
+        "id": 2,
+        "mode_ids": [
+          1
+        ],
+        "timeout_ticks": [
+          2000
+        ],
+        "range_deg": 0.03746,
+        "peak_speed_rad_s": 0.00244,
+        "peak_effort_nm": 0.02052
+      },
+      {
+        "id": 3,
+        "mode_ids": [
+          1
+        ],
+        "timeout_ticks": [
+          2000
+        ],
+        "range_deg": 0.04904,
+        "peak_speed_rad_s": 0.00244,
+        "peak_effort_nm": 0.03419
+      },
+      {
+        "id": 4,
+        "mode_ids": [
+          1
+        ],
+        "timeout_ticks": [
+          2000
+        ],
+        "range_deg": 0.04007,
+        "peak_speed_rad_s": 0.02198,
+        "peak_effort_nm": 0.00733
+      },
+      {
+        "id": 5,
+        "mode_ids": [
+          1
+        ],
+        "timeout_ticks": [
+          2000
+        ],
+        "range_deg": 0.04944,
+        "peak_speed_rad_s": 0.02198,
+        "peak_effort_nm": 0.00733
+      },
+      {
+        "id": 6,
+        "mode_ids": [
+          1
+        ],
+        "timeout_ticks": [
+          2000
+        ],
+        "range_deg": 0.04279,
+        "peak_speed_rad_s": 0.03663,
+        "peak_effort_nm": 0.00244
+      }
+    ],
+    "note": "时间为上位机接收时间。轴配置可能缓存约 5 秒，TIMEOUT 为观察值。仅汇总采样点，无法确认硬件隔离、连续静止或运动许可。"
+  },
+  "extra_checks": {
+    "started_at": "2026-12-23T06:48:49.728720+08:00",
+    "ok": true,
+    "actuation": false,
+    "motion_permitted": false,
+    "completed": 10,
+    "span_deg": [
+      0.04469000000000012,
+      0.04092999999999947,
+      0.050619999999995,
+      0.0382100000000003,
+      0.04209999999999958,
+      0.02793999999999386
+    ],
+    "pm_span_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.006590733517390035,
+      0.010996607074607478,
+      0.008742762995908038
+    ],
+    "max_elapsed_us": 4520,
+    "cycles": 1200,
+    "ended_at": "2026-12-23T06:48:58.705234+08:00",
+    "max_elapsed_us_by_window": [
+      4509,
+      4500,
+      4501,
+      4513,
+      4511,
+      4493,
+      4494,
+      4513,
+      4520,
+      4506
+    ],
+    "jitter_us_by_window": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2
+    ],
+    "overruns": 0
+  },
+  "cycles_total": 1320,
+  "timed_reads_total": 25080
+}

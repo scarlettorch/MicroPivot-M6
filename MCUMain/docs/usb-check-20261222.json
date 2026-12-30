@@ -1,0 +1,12 @@
+{
+  "device": "/dev/serial/by-id/usb-MCU_Main_MicroPivot-M6_Read_Only_30313939303551100018000F-if00",
+  "started": "2026-12-22T00:43:59.638331+08:00",
+  "samples": 0,
+  "note": "仅作只读诊断。每次上电须复读临时超时值。TCP 高度不代表净空。回包无序号，计时反映主机查询耗时，无法证明反馈时效。未验证机械方向、支撑、急停或制动，不授权运动。",
+  "log": [],
+  "blockers": [
+    "连接 阶段中止，[Errno 2] could not open port /dev/serial/by-id/usb-MCU_Main_MicroPivot-M6_Read_Only_30313939303551100018000F-if00: [Errno 2] No such file or directory: '/dev/serial/by-id/usb-MCU_Main_MicroPivot-M6_Read_Only_30313939303551100018000F-if00'"
+  ],
+  "finished": "2026-12-22T00:43:59.639704+08:00",
+  "diagnostics_complete": false
+}

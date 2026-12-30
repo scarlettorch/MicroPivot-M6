@@ -1,0 +1,14 @@
+.venv/
+build*/
+__pycache__/
+*.pyc
+docs/local/
+config/*
+!config/
+!config/home.json
+!config/workcell.json
+!config/j6_cable.h
+
+!config/desk_level_50.json
+.ruff_cache/
+.pytest_cache/

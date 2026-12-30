@@ -1,0 +1,141 @@
+{
+  "ok": true,
+  "actuation": false,
+  "motion_permitted": false,
+  "report_file": "verify-20261223-004636-527263.json",
+  "started_at": "2026-12-23T00:46:36.527263+08:00",
+  "unverified": [
+    "joint_calibration",
+    "restraint",
+    "power_cutoff",
+    "load_transfer",
+    "loaded_stop",
+    "six_axis_actuation"
+  ],
+  "zone_revision": null,
+  "firmware": "wrist-v13",
+  "bench": {
+    "ok": true,
+    "source": "can_readonly",
+    "actuation": false,
+    "reads_per_cycle": 19,
+    "cycles": 120,
+    "budget_us": 5000,
+    "min_us": 4469,
+    "mean_us": 4476,
+    "max_us": 4485,
+    "overruns": 0,
+    "max_delta_deg": 0.04431,
+    "status_only_proxy": true,
+    "max_start_late_us": 2,
+    "max_period_jitter_us": 2,
+    "max_elapsed_us": 4486
+  },
+  "plans": [
+    {
+      "dz_mm": 1,
+      "line_ok": true,
+      "error": null,
+      "delta_deg": [
+        0.006280000000000285,
+        0.902359999999998,
+        1.5422000000000011,
+        1.2167499999999993,
+        -0.6274099999999998,
+        -1.2203499999999963
+      ],
+      "solutions": 8,
+      "zone_check": null
+    },
+    {
+      "dz_mm": 5,
+      "line_ok": false,
+      "error": "line_failed",
+      "delta_deg": [
+        0.029919999999999725,
+        4.92539,
+        8.422819999999998,
+        38.83857,
+        -3.3521900000000002,
+        -38.86498
+      ],
+      "solutions": 8,
+      "zone_check": null
+    }
+  ],
+  "samples": 61,
+  "q_deg": [
+    -5.96329,
+    -29.92974,
+    -39.45514,
+    6.61678,
+    3.98186,
+    -55.64972
+  ],
+  "tcp": [
+    19.8198,
+    -1.30134,
+    412.15836,
+    3.91368,
+    -3.99276,
+    -55.17085
+  ],
+  "drive_state": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "timeout_ticks": [
+    2000,
+    2000,
+    2000,
+    2000,
+    2000,
+    2000
+  ],
+  "max_fk_error_mm": 7.569997007998601e-05,
+  "max_temp_c": [
+    31,
+    31,
+    30,
+    28,
+    29,
+    29
+  ],
+  "span_deg": [
+    0.06172999999999984,
+    0.04776000000000025,
+    0.05095999999999634,
+    0.043079999999999785,
+    0.043229999999999436,
+    0.03336000000000183
+  ],
+  "pm_span_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.006590733517390035,
+    0.010996607074607478,
+    0.010925159237558546
+  ],
+  "peak_speed_rad_s": [
+    0.00244,
+    0.00244,
+    0.00244,
+    0.02198,
+    0.03663,
+    0.02198
+  ],
+  "peak_effort_nm": [
+    0.10256,
+    0.02052,
+    0.02052,
+    0.00733,
+    0.00733,
+    0.00244
+  ],
+  "checked_at": "2026-12-23T00:46:43.451+08:00"
+}

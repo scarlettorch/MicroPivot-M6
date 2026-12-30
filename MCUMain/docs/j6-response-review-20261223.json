@@ -1,0 +1,89 @@
+{
+  "scope": "离线近似。实际点动起始 PM 未记录，以下六个起点均取自试验结束后的读数。",
+  "trials": [
+    {
+      "file": "j6-held-20261223-retest.json",
+      "trial": "hold",
+      "phase": "held",
+      "disabled": true,
+      "reason": "complete",
+      "peak_deg": 0.02214,
+      "last_deg": 6e-05,
+      "peak_nm": 0.01221
+    },
+    {
+      "file": "j6-unresolved-20261223.json",
+      "trial": "jog",
+      "phase": "fault",
+      "disabled": true,
+      "reason": "response_unresolved",
+      "peak_deg": 0.0086,
+      "last_deg": -0.01192,
+      "peak_nm": 0.01221
+    }
+  ],
+  "feedback": "peak_deg 是 XOUT 正向峰值。点动未达 0.06° 判据，两轮峰值转矩读数相同。",
+  "method": "wrist_pack + VectorSpin dm_pack_setpoint，逐个起点对比保持码与点动轨迹。",
+  "requested_peak_deg": 0.15,
+  "period_ms": 5,
+  "samples_per_curve": 160,
+  "mit_position_step_deg": 0.0218569389,
+  "estimates": [
+    {
+      "after": "hold",
+      "index": 1,
+      "pm_rad": -0.96152806,
+      "span_codes": 7,
+      "distinct_codes": 8,
+      "span_deg": 0.15299857,
+      "last_offset_codes": 0
+    },
+    {
+      "after": "hold",
+      "index": 2,
+      "pm_rad": -0.96156621,
+      "span_codes": 7,
+      "distinct_codes": 8,
+      "span_deg": 0.15299857,
+      "last_offset_codes": 0
+    },
+    {
+      "after": "hold",
+      "index": 3,
+      "pm_rad": -0.96156621,
+      "span_codes": 7,
+      "distinct_codes": 8,
+      "span_deg": 0.15299857,
+      "last_offset_codes": 0
+    },
+    {
+      "after": "jog",
+      "index": 1,
+      "pm_rad": -0.96152806,
+      "span_codes": 7,
+      "distinct_codes": 8,
+      "span_deg": 0.15299857,
+      "last_offset_codes": 0
+    },
+    {
+      "after": "jog",
+      "index": 2,
+      "pm_rad": -0.96145177,
+      "span_codes": 7,
+      "distinct_codes": 8,
+      "span_deg": 0.15299857,
+      "last_offset_codes": 0
+    },
+    {
+      "after": "jog",
+      "index": 3,
+      "pm_rad": -0.96148992,
+      "span_codes": 6,
+      "distinct_codes": 7,
+      "span_deg": 0.13114163,
+      "last_offset_codes": 0
+    }
+  ],
+  "any_curve_with_only_one_code": false,
+  "limit": "MIT 指令位置步距不代表 XOUT 分辨率。本复算不能确认实际收发、机械运动或未通过原因。"
+}

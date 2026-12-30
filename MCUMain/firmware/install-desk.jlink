@@ -1,0 +1,8 @@
+r
+h
+loadfile m6-joint.hex
+savebin check-app.bin, 0x08020000, 0x20000
+savebin check-manifest.bin, 0x080fff80, 0x80
+r
+g
+exit

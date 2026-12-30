@@ -1,0 +1,129 @@
+{
+  "description": "桌面固件 r22 起的 Flash 配置回读示例。每个请求需使用本次 HELLO 返回的 session，样例值仅供解析验证。",
+  "get": {
+    "v": 1,
+    "id": 10,
+    "session": "000003e8-00000001",
+    "op": "GET_JOINT_CONFIG",
+    "args": {}
+  },
+  "set_home": {
+    "v": 1,
+    "id": 11,
+    "session": "000003e8-00000001",
+    "op": "SET_HOME",
+    "args": {
+      "q_deg": [
+        -89.675,
+        67.932,
+        90.0,
+        15.0,
+        63.042,
+        100.0
+      ]
+    }
+  },
+  "set_limit": {
+    "v": 1,
+    "id": 12,
+    "session": "000003e8-00000001",
+    "op": "SET_JOINT_LIMIT",
+    "args": {
+      "axis": 6,
+      "min_deg": -100,
+      "max_deg": 180
+    }
+  },
+  "clear_limit": {
+    "v": 1,
+    "id": 13,
+    "session": "000003e8-00000001",
+    "op": "CLEAR_JOINT_LIMIT",
+    "args": {
+      "axis": 6
+    }
+  },
+  "reply_data": {
+    "home_deg": [
+      -89.675,
+      67.932,
+      90.0,
+      15.0,
+      63.042,
+      100.0
+    ],
+    "home_valid": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "limits_deg": [
+      [
+        -180.0,
+        180.0
+      ],
+      [
+        -75.0,
+        75.0
+      ],
+      [
+        -110.0,
+        110.0
+      ],
+      [
+        0.0,
+        90.0
+      ],
+      [
+        -90.0,
+        90.0
+      ],
+      [
+        -100.0,
+        180.0
+      ]
+    ],
+    "target_limits_deg": [
+      [
+        -180.0,
+        180.0
+      ],
+      [
+        -69.97784,
+        69.97784
+      ],
+      [
+        -110.0,
+        110.0
+      ],
+      [
+        0.0,
+        90.0
+      ],
+      [
+        -90.0,
+        90.0
+      ],
+      [
+        -100.0,
+        180.0
+      ]
+    ],
+    "j6_limits_deg": [
+      -100.0,
+      180.0
+    ],
+    "limit_valid": [
+      true,
+      false,
+      true,
+      true,
+      true,
+      true
+    ],
+    "persistent": true
+  }
+}

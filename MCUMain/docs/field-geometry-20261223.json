@@ -1,0 +1,204 @@
+{
+  "observation": {
+    "reference_from_time": "2026-12-23T11:56:46.908667+08:00",
+    "source": "现场人员口述，按同一底板基准和测量单姿态作近似比较，未同步采样",
+    "approximate": true,
+    "a_mm": 97,
+    "b_mm": 148,
+    "c_mm": null,
+    "instrument_division_mm": null,
+    "tab_description": "拨片目前没有朝向底座，大概在 10 点钟方向",
+    "clock_hour": 10,
+    "view": "从桌面照片的另一侧侧视",
+    "base_hour_in_view": null
+  },
+  "analysis": {
+    "observed_ba_mm": 51,
+    "model_ba_mm": 52.19836232577649,
+    "difference_mm": -1.1983623257764933,
+    "estimated_j2_deg": -59.33687735617091,
+    "encoder_j2_deg": -58.53530976,
+    "difference_deg": -0.8015675961709121,
+    "example_only_per_height_error_mm": 1,
+    "example_only_j2_range_deg": [
+      -60.66011615649968,
+      -57.995262424140286
+    ]
+  },
+  "j3_estimate_deg": null,
+  "j6_estimate_deg": null,
+  "mount_angle_deg": null,
+  "tab_note": "侧视描述不提供沿 J6 轴的角度。未据此修改 J6 或工具坐标。",
+  "workcell_revision": "e2defb5038e24c619d5cbf9188d8595a",
+  "half_extent_xy_mm": {
+    "coupler": 28.51,
+    "latch": 37.28
+  },
+  "paths": [
+    {
+      "target_dz_mm": 1,
+      "scenario": "as_read",
+      "j2_deg": -58.53530976,
+      "start_z_mm": 59.55417772846332,
+      "model_delta_xyz_mm": [
+        -0.001054642825437213,
+        0.0003360222910941957,
+        0.9997659236827516
+      ],
+      "workcell": {
+        "ok": true,
+        "reason": "clear",
+        "link": "link1",
+        "zone": "bounds",
+        "index": 1,
+        "clearance_mm": 31.48571788558752,
+        "sweep_mm": 1.4422923714582754e-06
+      }
+    },
+    {
+      "target_dz_mm": 1,
+      "scenario": "ruler_estimate",
+      "j2_deg": -59.33687735617091,
+      "start_z_mm": 56.30418572517824,
+      "model_delta_xyz_mm": [
+        0.01230239218145357,
+        -0.0038122535386264644,
+        0.9996835758142097
+      ],
+      "workcell": {
+        "ok": true,
+        "reason": "clear",
+        "link": "link1",
+        "zone": "bounds",
+        "index": 1,
+        "clearance_mm": 31.48571788558752,
+        "sweep_mm": 1.4422923714582754e-06
+      }
+    },
+    {
+      "target_dz_mm": 1,
+      "scenario": "example_lower",
+      "j2_deg": -60.66011615649968,
+      "start_z_mm": 50.96089345034338,
+      "model_delta_xyz_mm": [
+        0.034345860324975774,
+        -0.01065826632725475,
+        0.9991195663779706
+      ],
+      "workcell": {
+        "ok": true,
+        "reason": "clear",
+        "link": "link1",
+        "zone": "bounds",
+        "index": 1,
+        "clearance_mm": 31.48571788558752,
+        "sweep_mm": 1.4422923714582754e-06
+      }
+    },
+    {
+      "target_dz_mm": 1,
+      "scenario": "example_upper",
+      "j2_deg": -57.995262424140286,
+      "start_z_mm": 61.749054676024265,
+      "model_delta_xyz_mm": [
+        -0.010053841872604607,
+        0.0031308901583742,
+        0.9997110786229655
+      ],
+      "workcell": {
+        "ok": true,
+        "reason": "clear",
+        "link": "link1",
+        "zone": "bounds",
+        "index": 1,
+        "clearance_mm": 31.48571788558752,
+        "sweep_mm": 1.4422923714582754e-06
+      }
+    },
+    {
+      "target_dz_mm": 5,
+      "scenario": "as_read",
+      "j2_deg": -58.53530976,
+      "start_z_mm": 59.55417772846332,
+      "model_delta_xyz_mm": [
+        -0.002453641094376735,
+        0.0007754360913594383,
+        4.999393017716649
+      ],
+      "workcell": {
+        "ok": true,
+        "reason": "clear",
+        "link": "link1",
+        "zone": "bounds",
+        "index": 2,
+        "clearance_mm": 31.48571788558752,
+        "sweep_mm": 1.4422923714582754e-06
+      }
+    },
+    {
+      "target_dz_mm": 5,
+      "scenario": "ruler_estimate",
+      "j2_deg": -59.33687735617091,
+      "start_z_mm": 56.30418572517824,
+      "model_delta_xyz_mm": [
+        0.06433881107329853,
+        -0.01996810815207084,
+        4.998939786796612
+      ],
+      "workcell": {
+        "ok": true,
+        "reason": "clear",
+        "link": "link1",
+        "zone": "bounds",
+        "index": 2,
+        "clearance_mm": 31.48571788558752,
+        "sweep_mm": 1.4422923714582754e-06
+      }
+    },
+    {
+      "target_dz_mm": 5,
+      "scenario": "example_lower",
+      "j2_deg": -60.66011615649968,
+      "start_z_mm": 50.96089345034338,
+      "model_delta_xyz_mm": [
+        0.17456695384930754,
+        -0.05420135628494904,
+        4.996051025117104
+      ],
+      "workcell": {
+        "ok": true,
+        "reason": "clear",
+        "link": "link1",
+        "zone": "bounds",
+        "index": 2,
+        "clearance_mm": 31.48571788558752,
+        "sweep_mm": 1.4422923714582754e-06
+      }
+    },
+    {
+      "target_dz_mm": 5,
+      "scenario": "example_upper",
+      "j2_deg": -57.995262424140286,
+      "start_z_mm": 61.749054676024265,
+      "model_delta_xyz_mm": [
+        -0.04745485044497855,
+        0.01475133437187992,
+        4.9991466852360915
+      ],
+      "workcell": {
+        "ok": true,
+        "reason": "clear",
+        "link": "link1",
+        "zone": "bounds",
+        "index": 2,
+        "clearance_mm": 31.48571788558752,
+        "sweep_mm": 1.4422923714582754e-06
+      }
+    }
+  ],
+  "geometry_only": true,
+  "calibrated": false,
+  "applied_offsets_deg": null,
+  "actuation": false,
+  "motion_permitted": false
+}

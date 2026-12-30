@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MicroPivot M6 · 六轴仿真</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      --ink: #1a3040;
+      --dim: #596f7d;
+      --teal: #007d77;
+      --line: #dce3e7;
+      background: #eef2f4;
+      color: var(--ink);
+      font:
+        14px system-ui,
+        sans-serif;
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    main {
+      max-width: 1260px;
+      padding: 0 26px 24px;
+      margin: auto;
+    }
+    header,
+    .row,
+    nav,
+    .slider,
+    .inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header {
+      padding: 18px 0;
+      gap: 14px;
+    }
+    svg {
+      width: 36px;
+      height: 36px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 23px;
+      letter-spacing: -0.7px;
+    }
+    h1 b {
+      color: var(--teal);
+    }
+    h2 {
+      font-size: 16px;
+    }
+    small,
+    .sub,
+    label {
+      color: var(--dim);
+      font-size: 13px;
+    }
+    .right {
+      margin-left: auto;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      border: 1px solid #ccd7dd;
+      color: inherit;
+      border-radius: 8px;
+      padding: 8px 12px;
+      background: white;
+      min-width: 0;
+    }
+    button {
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    button:hover {
+      filter: brightness(0.95);
+    }
+    button:active {
+      transform: translateY(1px);
+    }
+    input {
+      background: #f8fafb;
+      text-align: right;
+      padding: 7px;
+      width: 90px;
+    }
+    input[type="range"] {
+      accent-color: var(--teal);
+      padding: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+    button.go {
+      background: var(--teal);
+      color: white;
+      border: 0;
+      padding: 11px;
+      flex: 1;
+    }
+    .stop {
+      padding: 9px 14px;
+    }
+    #mode {
+      color: #075d52;
+      border-radius: 30px;
+      background: #d7ede5;
+      padding: 6px 14px;
+      font-weight: 600;
+    }
+    #mode.fault {
+      color: #ae251e;
+      background: #f7ddd9;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.48fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .col {
+      display: grid;
+      gap: 16px;
+      min-width: 0;
+    }
+    section {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 15px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 3px #25344b04;
+    }
+    .scene {
+      padding: 0;
+      overflow: hidden;
+    }
+    figure {
+      position: relative;
+      margin: 0;
+      background: #243342;
+      color: white;
+      display: grid;
+      place-items: center;
+    }
+    img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+    img:active {
+      cursor: grabbing;
+    }
+    .overlay {
+      position: absolute;
+      left: 17px;
+      right: 17px;
+      top: 16px;
+      pointer-events: none;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+    .overlay b {
+      color: #79e4d7;
+    }
+    .camera {
+      position: absolute;
+      bottom: 13px;
+      right: 13px;
+      gap: 5px;
+    }
+    .camera button {
+      background: #132432b3;
+      color: #eef4ff;
+      border: 1px solid #ffffff4a;
+      font-size: 13px;
+      padding: 5px 10px;
+    }
+    #contacts {
+      position: absolute;
+      left: 15px;
+      bottom: 17px;
+      font: 12px monospace;
+      color: #cedbe6;
+    }
+    .tcp {
+      padding: 16px 18px;
+    }
+    .values {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+      margin-top: 12px;
+    }
+    .values span {
+      display: block;
+      font: 12px monospace;
+      color: var(--dim);
+      margin-bottom: 4px;
+    }
+    .values b {
+      font-size: 16px;
+    }
+    nav {
+      background: #eaf0f3;
+      padding: 4px;
+      border-radius: 10px;
+      margin: 14px 0 10px;
+      gap: 3px;
+    }
+    nav button {
+      flex: 1;
+      font-weight: 500;
+      background: none;
+      border: none;
+      padding: 7px;
+    }
+    nav .active {
+      background: white;
+      color: var(--teal);
+      font-weight: bold;
+      box-shadow: 0 1px 4px #2343;
+    }
+    .slider {
+      height: 42px;
+    }
+    .slider label {
+      width: 28px;
+      font-weight: bold;
+    }
+    .slider input[type="number"] {
+      width: 105px;
+    }
+    .slider small {
+      width: 10px;
+    }
+    .inline {
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    .inline button {
+      padding: 5px 10px;
+      font-size: 13px;
+    }
+    #duration {
+      width: 80px;
+    }
+    #feedback {
+      margin-top: 11px;
+      font-size: 13px;
+      min-height: 20px;
+      color: var(--teal);
+    }
+    #feedback.bad {
+      color: #bb372e;
+    }
+    table {
+      width: 100%;
+      font-size: 13px;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th,
+    td {
+      text-align: right;
+      padding: 6px 4px;
+      border-bottom: 1px solid #e7ecef;
+    }
+    th {
+      font-weight: 500;
+      color: var(--dim);
+    }
+    th:first-child,
+    td:first-child {
+      text-align: left;
+      font-weight: bold;
+    }
+    tr:last-child td {
+      border: 0;
+    }
+    .tool {
+      margin-top: 14px;
+    }
+    .tool input[type="number"] {
+      width: 73px;
+    }
+    #threshold {
+      width: 72px;
+    }
+    #trip {
+      color: #a64527;
+    }
+    .note {
+      line-height: 1.65;
+      margin-top: 12px;
+    }
+    @media (max-width: 970px) {
+      .values {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .row {
+        flex-wrap: wrap;
+      }
+      .slider {
+        gap: 5px;
+      }
+      main {
+        padding: 0 12px;
+      }
+      .sub {
+        display: none;
+      }
+      #mode {
+        margin-left: auto;
+      }
+      section {
+        padding: 15px;
+      }
+    }
+    @media (max-width: 760px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      header {
+        gap: 6px;
+      }
+      h1 {
+        font-size: 17px;
+      }
+      svg {
+        width: 26px;
+      }
+      #mode,
+      .stop {
+        font-size: 13px;
+        padding: 7px 11px;
+      }
+      #clock {
+        display: none;
+      }
+      .col {
+        display: contents;
+      }
+      .scene {
+        order: -2;
+      }
+      .motion {
+        order: -1;
+      }
+      table {
+        font-size: 12px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <svg viewBox="0 0 36 36" fill="none" stroke="#007d77" stroke-width="3.5" stroke-linecap="round">
+        <path d="M4 32h22M12 28l-5-12L21 5l9 9M26 20l4-6 4 3" />
+        <circle cx="8" cy="16" r="4.5" fill="#eef2f4" />
+        <circle cx="21" cy="6" r="4" fill="#eef2f4" />
+      </svg>
+      <h1>MicroPivot <b>M6</b></h1>
+      <span class="sub">六轴机械臂仿真</span> <span id="clock" class="right"></span
+      ><span id="mode">连接中</span>
+      <button class="stop" onclick="send('stop')">普通停止</button>
+    </header>
+    <!--STOPBAR-->
+    <div class="grid">
+      <div class="col">
+        <section class="scene">
+          <figure>
+            <img id="view" draggable="false" alt="MuJoCo 机械臂仿真" title="拖动旋转，滚轮缩放" />
+            <div class="overlay row">
+              <b>●　MuJoCo</b>　V01 <span class="right">仅仿真 · CAN 关闭</span>
+            </div>
+            <div id="contacts"></div>
+            <div class="camera row">
+              <button onclick="camera(90,-8,.82)">正视</button
+              ><button onclick="camera(180,-8,.82)">侧视</button
+              ><button onclick="camera(90,-89,1)">俯视</button
+              ><button onclick="camera(115,-22,.82)">复位视角</button>
+            </div>
+          </figure>
+          <div class="tcp">
+            <div class="row">
+              <h2>末端位姿</h2>
+              <small>TCP · 基座系</small><small class="right" id="offset"></small>
+            </div>
+            <div class="values" id="pose"></div>
+          </div>
+        </section>
+        <section>
+          <div class="row">
+            <h2>关节反馈</h2>
+            <small class="right">电流按仿真转矩估算</small>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>轴</th>
+                <th>角度 °</th>
+                <th>指令 °</th>
+                <th>转矩 N·m</th>
+                <th>估算 A</th>
+              </tr>
+            </thead>
+            <tbody id="joints"></tbody>
+          </table>
+        </section>
+      </div>
+      <div class="col">
+        <section class="motion">
+          <div class="row">
+            <h2>运动控制</h2>
+            <small class="right" id="path"></small>
+          </div>
+          <nav>
+            <button onclick="tab(0)">关节</button><button onclick="tab(1)">末端位姿</button
+            ><button onclick="tab(2)">定姿直线</button>
+          </nav>
+          <div id="fields"></div>
+          <div class="inline">
+            <button onclick="tab(kind)">读取当前值</button
+            ><button id="example" onclick="preset()">示例姿态</button
+            ><label
+              >时长
+              <input type="number" id="duration" placeholder="自动" min=".1" max="120" step=".1" />
+              s</label
+            >
+          </div>
+          <div class="row">
+            <button onclick="send('movej 0 0 0 0 0 0')">回零位</button
+            ><button class="go" onclick="move()">执行运动</button>
+          </div>
+          <p id="feedback" role="status"></p>
+        </section>
+        <section>
+          <div class="row">
+            <h2>快换工具</h2>
+            <small class="right">安装面起算 · 0–80 mm</small>
+          </div>
+          <div class="row tool">
+            <input
+              aria-label="长度"
+              id="length"
+              type="range"
+              min="0"
+              max="80"
+              step=".1"
+              oninput="$('mm').value=this.value"
+            /><input
+              aria-label="工具长度"
+              id="mm"
+              type="number"
+              min="0"
+              max="80"
+              step=".1"
+              oninput="$('length').value=this.value"
+            /><small>mm</small><button onclick="send('tool '+$('mm').value)">应用</button>
+          </div>
+        </section>
+        <section>
+          <div class="row">
+            <h2>过流停机测试</h2>
+            <small class="right" id="monitor"></small>
+          </div>
+          <div class="inline">
+            <label
+              >六轴阈值 <input type="number" step=".05" min="0" id="threshold" value="0.25" /> A</label
+            >
+            <button onclick="send('monitor '+Array(6).fill($('threshold').value).join(' '))">
+              设置阈值</button
+            ><button onclick="send('monitor 0 0 0 0 0 0')">关闭</button>
+          </div>
+          <div class="row">
+            <button id="trip" onclick="send('push')">模拟外力</button
+            ><button id="clearFault" onclick="send('clear')">清除故障</button>
+          </div>
+          <p class="note">
+            <small
+              >在腕部沿基座 +X 方向施加 5 N，持续 0.35
+              s。超过阈值会锁定运动，外力消失后可清除故障。</small
+            >
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const axes = ["X", "Y", "Z", "Rx", "Ry", "Rz"],
+      motions = ["movej", "movep", "movel"];
+    let state,
+      kind = 0,
+      cameraPos = [115, -22, 0.82];
+    function message(s, bad = false) {
+      $("feedback").textContent = s;
+      $("feedback").className = bad ? "bad" : "";
+    }
+    async function send(cmd) {
+      try {
+        const r = await fetch("/command", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(cmd),
+        });
+        if (!r.ok) throw Error();
+        const d = await r.json();
+        if (Array.isArray(cmd)) return;
+        const errors = {
+          busy: "请等待当前动作完成",
+          estop: "软件急停已锁定",
+          joint_limit: "关节角超出限位",
+          tool_length: "长度范围为 0–80 mm",
+          fault: "故障锁定，请先清除故障",
+          overcurrent: "仍然过流",
+          no_fault: "当前无故障",
+          line_failed: "直线路径不可解，请缩短距离或先调整姿态",
+          ik_failed: "未找到可行逆解",
+          threshold: "请输入非负阈值",
+          arguments: "请填完整参数",
+          number: "参数无效",
+        };
+        if (!d.ok)
+          message(
+            d.error === "duration"
+              ? "时长需在 " + d.min_s + " 至 120 s 之间"
+              : errors[d.error] || d.error,
+            true,
+          );
+        else if (d.duration_s) message("轨迹已接受 · " + d.duration_s.toFixed(2) + " s");
+        else message(cmd === "push" ? "已施加外力" : cmd === "stop" ? "已发送停止指令" : "已应用");
+      } catch {
+        message("指令失败，请检查本地服务", true);
+      }
+    }
+    function camera(a, e, d) {
+      cameraPos = [a % 360, Math.min(-2, Math.max(-89, e)), Math.min(1.6, Math.max(0.3, d))];
+      send(cameraPos);
+    }
+    const view = $("view");
+    view.onpointerdown = (e) => view.setPointerCapture(e.pointerId);
+    view.onpointermove = (e) => {
+      if (view.hasPointerCapture(e.pointerId))
+        camera(cameraPos[0] - 0.4 * e.movementX, cameraPos[1] - 0.35 * e.movementY, cameraPos[2]);
+    };
+    view.onwheel = (e) => {
+      e.preventDefault();
+      camera(cameraPos[0], cameraPos[1], cameraPos[2] + 0.0007 * e.deltaY);
+    };
+    async function draw() {
+      try {
+        const img = await (await fetch("/view")).blob(),
+          old = view.src;
+        view.src = URL.createObjectURL(img);
+        if (old) URL.revokeObjectURL(old);
+      } finally {
+        setTimeout(draw, document.hidden ? 500 : 52);
+      }
+    }
+    function tab(i) {
+      if (!state) return;
+      kind = i;
+      document.querySelectorAll("nav button").forEach((b, k) => b.classList.toggle("active", i === k));
+      $("path").textContent = ["关节插补", "逆解后关节插补", "保持当前朝向"][i];
+      $("example").textContent = ["示例姿态", "示例坐标", "下移 10 mm"][i];
+      const values = i === 0 ? state.q_deg : state.tcp.slice(0, i === 1 ? 6 : 3);
+      $("fields").innerHTML = values
+        .map((v, k) => {
+          const max = i === 0 ? state.limits[k] : k < 3 ? 510 : 180,
+            label = i === 0 ? "J" + (k + 1) : axes[k];
+          const attrs = ' min="' + -max + '" max="' + max + '" step="any" value="' + v.toFixed(4) + '"';
+          return (
+            '<div class="slider"><label for="v' +
+            k +
+            '">' +
+            label +
+            '</label><input type="range" aria-label="' +
+            label +
+            ' 滑块" ' +
+            attrs +
+            ' oninput="this.nextElementSibling.value=(+this.value).toFixed(2)"><input type="number" id="v' +
+            k +
+            '" ' +
+            attrs +
+            ' oninput="this.previousElementSibling.value=this.value"><small>' +
+            (i && k < 3 ? "mm" : "°") +
+            "</small></div>"
+          );
+        })
+        .join("");
+    }
+    function preset() {
+      if (!state) return;
+      tab(kind);
+      const [x, y, z] = state.tcp;
+      const v = [
+        [20, -25, 35, 10, -30, 15],
+        [100, 50, 350 + state.tool_mm, 0, 0, 0],
+        [x, y, z - 10],
+      ][kind];
+      v.forEach((x, k) => {
+        const input = $("v" + k);
+        input.value = +x.toFixed(4);
+        input.oninput();
+      });
+    }
+    function move() {
+      if (!state) return;
+      const values = Array.from(document.querySelectorAll("#fields input[type=number]"), (e) => e.value);
+      if (values.includes("")) return message("请填完整参数", true);
+      send([motions[kind], ...values, $("duration").value].join(" ").trim());
+    }
+    function update(s) {
+      stopBar.update(s);
+      window.dispatchEvent(new CustomEvent("m6-state",{detail:s}));
+      const first = !state;
+      if (state && state.tool_mm !== s.tool_mm) {
+        $("mm").value = $("length").value = s.tool_mm;
+      }
+      if (s.estop && !state?.estop) message("软件急停已锁定，原轨迹已取消", true);
+      else if (!s.estop && state?.estop) message("已手动解锁，等待新指令");
+      else if (!s.estop && ["moving","settling"].includes(state?.mode) && s.mode === "idle") message("运动已结束");
+      state = s;
+      if (first) {
+        tab(0);
+        $("mm").value = $("length").value = s.tool_mm;
+      }
+      $("clock").textContent = s.sim_s.toFixed(1) + " s";
+      $("mode").className = s.mode;
+      $("mode").textContent = {
+        idle: s.estop ? "已锁定" : "就绪",
+        moving: "运行中",
+        settling: "稳定中",
+        fault:
+          "故障 " +
+          (s.axis ? "J" + s.axis + " " : "") +
+          ({ overcurrent: "过流", tracking: "跟踪异常", joint_limit: "超限" }[s.fault] || s.fault),
+      }[s.mode];
+      $("contacts").textContent = "接触点  " + s.contacts;
+      $("offset").textContent = "工具 " + s.tool_mm + " mm";
+      $("monitor").textContent = new Set(s.monitor_a).size > 1
+        ? s.monitor_a.join(" / ") + " A" : s.monitor_a[0] ? s.monitor_a[0] + " A" : "已关闭";
+      $("pose").innerHTML = s.tcp
+        .map(
+          (v, i) =>
+            "<div><span>" +
+            axes[i] +
+            (i < 3 ? " mm" : " °") +
+            "</span><b>" +
+            v.toFixed(2) +
+            "</b></div>",
+        )
+        .join("");
+      $("joints").innerHTML = s.q_deg
+        .map(
+          (q, i) =>
+            "<tr><td>J" +
+            (i + 1) +
+            "</td><td>" +
+            q.toFixed(2) +
+            "</td><td>" +
+            s.target_deg[i].toFixed(2) +
+            "</td><td>" +
+            s.effort_nm[i].toFixed(4) +
+            "</td><td>" +
+            s.current_a[i].toFixed(4) +
+            "</td></tr>",
+        )
+        .join("");
+    }
+    async function poll() {
+      const generation = stopBar.generation;
+      try {
+        const s = await (await fetch("/state", {signal: AbortSignal.timeout(2000)})).json();
+        if (generation === stopBar.generation && !stopBar.pending) update(s);
+      } catch {
+        stopBar.offline();
+        $("mode").textContent = "连接中断";
+        $("mode").className = "fault";
+      }
+      setTimeout(poll, document.hidden ? 500 : 100);
+    }
+    poll();
+    draw();
+  </script>
+</html>

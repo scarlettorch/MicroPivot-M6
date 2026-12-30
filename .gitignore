@@ -1,0 +1,26 @@
+# Python cache and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+MCUMain/.venv/
+MCUMain/.git/
+
+# The repository is published from the root. Do not include a nested Git
+# repository from the former MCU-only workspace.
+
+# Native and firmware build outputs
+MCUMain/build/
+MCUMain/docs/local/
+
+# Flutter generated files
+GUI/.dart_tool/
+GUI/build/
+GUI/.flutter-plugins-dependencies
+
+# Local logs and editor files
+*.log
+*.swp
+.DS_Store
+.idea/
+.vscode/

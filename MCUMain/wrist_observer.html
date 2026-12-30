@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J6 实机观测 · MicroPivot M6</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f8;color:#173042;font:15px/1.55 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:24px}
+header,.row,nav,.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:.03em}h2{font-size:16px}
+small,footer,#time,#source,.note{color:#506779;font-size:13px}
+button{font:inherit;color:inherit;border:1px solid #ccd7e0;border-radius:8px;background:white;padding:7px 16px;cursor:pointer}
+button[aria-pressed=true]{background:#163751;color:white;border-color:#163751}
+#archive[aria-pressed=true]{background:#7b480c;border-color:#7b480c}
+section{background:#fff;border:1px solid #dde5ed;margin:16px 0;border-radius:13px;padding:18px 22px}
+#summary{border-left:5px solid var(--tone,#64798b)}
+#status{color:var(--tone,#506779);font-weight:700}
+#verdict{margin:5px 0;font-size:18px;font-weight:650}
+#verdict.bad{color:#a62c38}
+.values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.values span{display:block;font-size:13px;color:#506779}
+.values b{font-size:clamp(17px,2.1vw,24px);font-weight:660}
+svg{width:100%;display:block;height:250px;touch-action:pan-y;cursor:crosshair;overflow:visible;font:12px system-ui}
+#torque{height:145px}
+#cursor{width:100%;accent-color:#087c72}
+#charts{position:relative}
+#empty{padding:60px 0;text-align:center;color:#506779}
+#empty p{margin:10px 0}
+#saved{color:#834a09}
+@media(max-width:680px){
+  main{padding:14px}section{padding:15px}.values{grid-template-columns:1fr 1fr}h1{font-size:22px}#angle{height:215px}
+}
+</style>
+<main>
+<header>
+<div><small>MicroPivot M6　/　只读观测</small><h1>J6 输出轴响应</h1></div>
+<nav aria-label="切换数据来源"><button id="live" aria-pressed="true">现场面板</button><button id="archive" aria-pressed="false">历史试验 · 11:07</button></nav>
+</header>
+<section id="summary" aria-live="polite">
+<div class="row"><span id="status">等待现场数据</span><span id="time"></span></div>
+<p id="verdict">尚未收到现场面板快照</p><p id="source"></p>
+</section>
+<section>
+<div id="empty"><h2>暂无实测采样</h2><p>收到面板发布的实测角度后会自动显示。可切换到历史试验查看上次记录。</p></div>
+<div id="charts" hidden>
+<div class="row"><h2 id="title">相对角度 · °</h2><div class="legend"><span style="color:#007968">━━ 实测 XOUT</span><span style="color:#275ba6">┄┄ 位置目标</span></div></div>
+<div class="values">
+<div><span>采样时间 · ms</span><b id="ms"></b></div>
+<div style="color:#007968"><span>输出轴变化 · °</span><b id="out"></b></div>
+<div style="color:#275ba6"><span>目标变化 · °</span><b id="target"></b></div>
+<div style="color:#713590"><span>反馈转矩 · N·m</span><b id="nm"></b></div>
+</div>
+<svg id="angle" role="img" aria-label="输出轴实测与位置目标随时间变化"></svg>
+<div class="row"><h2>反馈转矩 · N·m</h2><small id="count"></small></div>
+<svg id="torque" role="img" aria-label="反馈转矩随时间变化"></svg>
+<div class="row"><small>试验经过时间 · ms</small><small id="hint"></small></div>
+<input type="range" id="cursor" min="0" max="0" value="0" step="1" aria-label="逐帧查看">
+<p class="note">实测角度相对输出轴起点，目标相对控制位置起点。光标显示采样值，线段只连接相邻记录。反馈转矩未换算为电流。</p>
+</div>
+</section>
+<footer>本页仅查看面板快照和归档，不占用串口。试验状态与失能结果均以数据记录时刻为准。<span id="saved"></span></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const sign=(v,n=5)=>Number.isFinite(v)?(v>0?"+":"")+v.toFixed(n):"—";
+const ns="http://www.w3.org/2000/svg";
+const slider=$("cursor");
+const trialName={hold:"原位保持",jog:"往返试验"};
+let historyMode=false, token=0, timer, feed=null, selected=0, charts=[], busy=false;
+function svgElement(parent,name,attrs,label) {
+  const node=document.createElementNS(ns,name);
+  for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+  if(label!==undefined)node.textContent=label;
+  parent.append(node);
+  return node;
+}
+function plot(id,series) {
+  const svg=$(id),w=svg.clientWidth,h=svg.clientHeight,rows=feed.samples;
+  const end=Math.max(1,rows.at(-1).ms), x0=65, x1=w-20, y0=12, y1=h-28;
+  const count=w>550?5:3;
+  let lo=0,hi=0;
+  for(const row of rows)for(const [field] of series){lo=Math.min(lo,row[field]);hi=Math.max(hi,row[field]);}
+  const pad=Math.max(.001,(hi-lo)*.11);
+  lo-=pad;hi+=pad;
+  const x=t=>x0+(x1-x0)*t/end, y=v=>y1-(y1-y0)*(v-lo)/(hi-lo);
+  svg.replaceChildren();
+  function line(x1,y1,x2,y2,stroke="#e2e9f0") {return svgElement(svg,"line",{x1,y1,x2,y2,stroke});}
+  for(let i=0;i<=count;i++) {
+    const t=end*i/count;
+    line(x(t),y0,x(t),y1);
+    svgElement(svg,"text",{x:x(t),y:y1+19,"text-anchor":"middle",fill:"#506779"},t.toFixed(end<10?1:0));
+  }
+  const steps=id==="angle"?5:3;
+  for(let i=0;i<=steps;i++) {
+    const value=lo+(hi-lo)*i/steps;
+    line(x0,y(value),x1,y(value));
+    svgElement(svg,"text",{x:x0-6,y:y(value)+4,"text-anchor":"end",fill:"#506779"},value.toFixed(hi-lo<.05?4:3));
+  }
+  line(x0,y(0),x1,y(0),"#93a5b4");
+  const marker=line(x0,y0,x0,y1,"#43596a");
+  marker.setAttribute("stroke-dasharray","3 3");
+  const dots=[];
+  for(const [key,color] of series) {
+    const points=rows.map(r=>x(r.ms).toFixed(2)+","+y(r[key]).toFixed(2)).join(" ");
+    svgElement(svg,"polyline",{points,fill:"none",stroke:color,"stroke-width":2,
+        "stroke-linejoin":"round","stroke-dasharray":key==="target_deg"?"6 4":"none"});
+    dots.push([key,svgElement(svg,"circle",{r:4.2,fill:color,stroke:"white"})]);
+  }
+  svg.onpointerdown=svg.onpointermove=e=>{
+    if(busy)return;
+    const t=(e.clientX-svg.getBoundingClientRect().left-x0)*end/(x1-x0);
+    let n=0;
+    rows.forEach((r,i)=>{if(Math.abs(r.ms-t)<Math.abs(rows[n].ms-t))n=i;});
+    show(n);
+  };
+  return r=>{
+    marker.setAttribute("x1",x(r.ms));marker.setAttribute("x2",x(r.ms));
+    for(const [key,dot] of dots){dot.setAttribute("cx",x(r.ms));dot.setAttribute("cy",y(r[key]));}
+  };
+}
+function show(n) {
+  const r=feed?.samples[n];
+  if(!r)return;
+  selected=n;
+  slider.value=n;
+  $("ms").textContent=r.ms.toFixed(3);
+  $("out").textContent=sign(r.xout_deg);
+  $("target").textContent=sign(r.target_deg);
+  $("nm").textContent=sign(r.torque_nm,6);
+  $("count").textContent="第 "+(n+1)+" 帧 / 共 "+feed.samples.length+" 帧";
+  charts.forEach(update=>update(r));
+}
+function paint() {
+  const available=!!feed?.samples.length;
+  $("empty").hidden=available;
+  $("charts").hidden=!available;
+  if(!available){charts=[];return;}
+  $("title").textContent=(historyMode?"历史试验 · ":"")+"相对角度 · °";
+  charts=[plot("angle",[["target_deg","#275ba6"],["xout_deg","#007968"]]),
+          plot("torque",[["torque_nm","#713590"]])];
+  slider.max=feed.samples.length-1;
+  show(selected);
+}
+function describe(problem="") {
+  let label, verdict="", source="", color="#506779";
+  const age=feed?Date.now()/1000-feed.timestamp:0;
+  const result=feed?.result;
+  busy=false;
+  if(problem) {
+    label=historyMode?"归档不可用":"观测中断";
+    verdict=problem;
+    color="#a62c38";
+  } else if(!feed) {
+    label="等待现场面板";
+    verdict="尚未收到现场快照";
+  } else if(historyMode) {
+    label="历史试验 · 已归档";
+    color="#834a09";
+  } else if(result) {
+    label="现场记录 · 试验已结束";
+  } else if(age>1||age<-.25) {
+    label=age<0?"时间戳异常":"快照已过期 · 实时状态未知";
+    color="#a62c38";
+    verdict="已停止跟随，图中为最后记录";
+  } else if(feed.active) {
+    label="实时观测 · 面板正在采样";
+    color="#007968";busy=true;
+  } else {
+    label="现场面板 · 等待采样或终态";
+  }
+  if(feed) {
+    source=trialName[feed.trial]+"　"+feed.phase;
+    if(!historyMode&&feed.samples.length)source+=feed.source==="wrist_trace"?"　已核对完整记录":"　面板抽样";
+    if(result) {
+      const passed=result.reason==="complete"&&result.phase===(feed.trial==="jog"?"done":"held")&&result.disabled===true;
+      verdict=result.reason==="response_unresolved"?"往返未通过 · 位移反馈不足":
+              passed?"主控报告试验完成":"主控未确认试验完成";
+      if(result.reason)source+=" / "+result.reason;
+      if(Number.isFinite(result.peak_deg))source+="　主控正向峰值 "+sign(result.peak_deg)+"°";
+      source+=result.disabled===true?"　当时已确认失能":"　失能未确认";
+      if(!passed&&!historyMode)color="#a62c38";
+    } else if(!verdict)verdict=busy?"正在接收现场面板数据":"尚无试验结果";
+  }
+  $("status").textContent=label;
+  $("summary").style.setProperty("--tone",color);
+  $("time").textContent=feed?"记录于 "+new Date(feed.timestamp*1000).toLocaleString("zh-CN",{hour12:false}):"";
+  $("source").textContent=source;
+  $("verdict").textContent=verdict;
+  $("verdict").classList.toggle("bad",!!result&&(result.reason!=="complete"||result.disabled!==true));
+  $("saved").textContent=historyMode?" 当前为历史记录，现场数据已暂停。":"";
+  slider.disabled=busy;
+  $("hint").textContent=busy?"跟随最新样本":"移动光标或拖动滑块逐帧查看";
+}
+async function poll(id) {
+  if(id!==token)return;
+  const controller=new AbortController(), abort=setTimeout(()=>controller.abort(),850);
+  try {
+    const res=await fetch(historyMode?"/api/trial":"/api/live",{signal:controller.signal,cache:"no-store"});
+    if(!res.ok)throw Error();
+    const data=res.status===204?null:await res.json();
+    if(id!==token)return;
+    if(historyMode!==(data?.source==="archive"))throw Error();
+    const changed=data?.timestamp!==feed?.timestamp||data?.active!==feed?.active||data?.samples.length!==feed?.samples.length;
+    feed=data;
+    describe();
+    if(changed){
+      selected=feed?.samples.length?feed.samples.length-1:0;
+      if(historyMode)feed.samples.forEach((r,i)=>{
+        if(r.xout_deg>feed.samples[selected].xout_deg)selected=i;
+      });
+      paint();
+    }
+  } catch {
+    if(id!==token)return;
+    feed=null;paint();describe("观测服务或数据不可用，当前状态未知");
+  } finally {
+    clearTimeout(abort);
+    if(id===token&&!historyMode)timer=setTimeout(()=>poll(id),busy?55:180);
+  }
+}
+function mode(saved) {
+  clearTimeout(timer);historyMode=saved;
+  $("live").setAttribute("aria-pressed",!saved);$("archive").setAttribute("aria-pressed",saved);
+  feed=null;paint();describe();
+  if(saved){$("status").textContent="历史试验";$("verdict").textContent="正在读取归档";}
+  poll(++token);
+}
+slider.oninput=()=>show(Number(slider.value));
+$("live").onclick=()=>mode(false);
+$("archive").onclick=()=>mode(true);
+window.addEventListener("resize",paint);
+mode(false);
+</script>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>J6 与 J5 双编码器门限对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f6;color:#163248;font:15px/1.55 system-ui,sans-serif}main{max-width:1020px;margin:24px auto;padding:0 16px}h1{font-size:26px;margin:0}small{color:#516c7e}header,.toolbar,.switch,.key{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header,.toolbar{justify-content:space-between}.tag{border-radius:8px;background:#d7ede8;color:#115c55;padding:6px 12px}section{background:#fff;border:1px solid #d9e3eb;border-radius:14px;margin:14px 0;padding:18px}button{white-space:nowrap;font:inherit;padding:6px 16px;border:1px solid #ccdbe3;border-radius:7px;background:white;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#16566b;color:white;border-color:#16566b}.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.numbers div{background:#f2f6f9;padding:10px 14px;border-radius:9px}.numbers b{font:600 23px/1.55 system-ui,sans-serif;display:block;font-variant-numeric:tabular-nums}.key span:before{content:"";display:inline-block;width:17px;height:3px;vertical-align:middle;background:currentColor;margin-right:6px}svg{width:100%;display:block;font-family:inherit}input{accent-color:#16566b;vertical-align:middle;width:100%}#details{font-variant-numeric:tabular-nums;min-height:24px}#notice{padding:12px;background:#fff2d9;color:#754007;border-radius:7px;margin-top:10px}.line{display:flex;align-items:center;gap:15px}.line input{flex:1;min-width:45px}.line label,.line output{white-space:nowrap;font-weight:600}p{margin:8px 0}output{font-variant-numeric:tabular-nums}#sim{font-size:16px;font-weight:600;margin:12px 0 4px}@media(max-width:680px){.numbers{grid-template-columns:repeat(2,1fr)}section{padding:12px}h1{font-size:22px}.line{gap:8px}}
+</style>
+<main>
+<header><h1>腕部双编码器门限对比</h1><span class="tag">离线分析 · 不连接机械臂</span></header>
+<section>
+<div class="line"><label for="level">假设门限</label><input type="range" id="level" min="0.10" max="2.00" step="0.01" value="2.00"><output id="setting"></output><button id="reset">按本次配置</button><button id="wide">对比 2°</button></div>
+<div class="switch" id="checks">
+<label><input type="checkbox" id="segment" checked style="width:auto"> 回放单段检查</label>
+<label><input type="checkbox" id="cumulative" checked style="width:auto"> 回放跨段检查</label>
+<small>只影响本页，实机状态保留在下方</small>
+</div>
+<div id="sim"></div><small id="source"></small>
+</section>
+<section id="summary" hidden>
+<b id="comparison"></b>
+<div id="rest"></div>
+<small>每轴以各自测试前的静止窗口为基准，比较输出角与电机侧折算角的相对变化。下方曲线以各段起点为零。</small>
+</section>
+<section>
+<div class="toolbar"><div class="switch" id="tabs"></div><small id="status"></small></div>
+<p id="trip" hidden></p>
+<div class="numbers"><div>主控单段峰值<b id="peak"></b></div><div>回放单段峰值<b id="valid"></b></div><div>停稳后输出位移<b id="out"></b></div><div>停稳后单段差值<b id="gap"></b></div></div>
+<div id="notice"></div>
+<div id="tracking" style="color:#a23530;font-weight:600;margin:8px 0" hidden></div>
+<div class="key"><span style="color:#677788">指令</span><span style="color:#265bc1">电机侧折算</span><span style="color:#00806e">输出轴</span><span style="color:#b44915">位移差绝对值</span></div>
+<svg id="plot" viewBox="0 0 930 369" role="img" aria-label="两路相对角位移和差值随时间变化"></svg>
+<input id="tick" type="range" min="0" step="1" aria-label="选取有效采样">
+<div id="details"></div>
+<small id="replies"></small>
+</section>
+<p>两路都以动作开始时为零，电机侧已换算为输出轴角度。控制周期为 8 毫秒。往返测试的去程和回程读数取自两段 160 毫秒的停留窗口。面板偏移取两次快照之差，卡片中的停稳位移取前后两段失能观测的中位数之差。</p>
+</main>
+<script>
+const logs=/*DATA*/[], $=id=>document.getElementById(id), fmt=(x,d=3)=>x.toFixed(d)+'°';
+let log, samples, X;
+const rest=/*REST*/null;
+function showRest(t){
+ if(!rest)return;
+ $('summary').hidden=false;
+ $('rest').replaceChildren();
+ $('comparison').textContent='六轴失能后 '+rest.seconds.toFixed(0)+' 秒 · '+rest.count+' 组读数';
+ for(const a of rest.axes){
+  const row=document.createElement('div');
+  row.textContent='J'+a.axis+'　跨段中位数 '+fmt(a.median)+'　范围 '+fmt(a.low)+' 至 '+fmt(a.high)+'　超过 0.45° 共 '+a.above+' 组　超过 '+fmt(t,2)+' 共 '+a.values.filter(x=>x>t).length+' 组';
+  row.style.color=a.above?'#994510':'#00665a';
+  $('rest').appendChild(row);
+ }
+}
+function choose(i){
+ log=logs[i];samples=log.samples;
+ [...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ const label=log.advance?'复位段':log.target?'往返':'保持';
+ $('status').textContent='J'+log.axis+' '+label+(log.response?'未确认':log.reason==='complete'?'完成':'保护停止')+' · 六轴失能';
+ const trip=log.trip;
+ $('trip').hidden=!trip;
+ if(trip){
+  const signed=x=>(x>0?'+':'')+fmt(x);
+  $('trip').textContent='去程指令 '+signed(log.target)+'，电机侧 '+signed(trip.motor)+'，输出轴 '+signed(trip.output)+'。输出轴回程 '+signed(trip.reverse)+'。'+
+   (trip.panel_delta==null?'':'面板停稳偏移 '+signed(trip.panel_delta)+'。');
+ }
+ $('peak').textContent=fmt(log.peak,5);$('valid').textContent=fmt(Math.max(...samples.map(r=>r[4])),5);
+ $('out').textContent=fmt(log.after_output);$('gap').textContent=fmt(log.after_gap);
+ const warning=log.cumulative_peak!=null?'J5 跨段峰值 '+fmt(log.cumulative_peak,5)+'，限值 '+fmt(log.entry_limit,2)+(log.reason==='cumulative_encoders'?'，主控停机。':'。'):'';
+ const missing=log.missing===null?'':(log.missing/1000).toFixed(3)+' 秒的故障帧没有 J'+log.axis+' 输出角，该帧的同周期差值未知。';
+ const mode=log.segment_log_only?'单段差仅记录，指令跟随限值 '+fmt(log.tracking_limit,2)+'。':'单段差限值 '+fmt(log.segment_limit,2)+'。';
+ $('notice').textContent=(log.response?log.response+'。':'')+mode+warning+missing+'停稳后输出角 '+fmt(log.end)+'，本段电机侧折算位移 '+fmt(log.after_motor)+'。';
+ if(log.stop_text && !log.progress && log.reason!=='tracking'){
+  $('notice').textContent+=' 主控报告 '+log.stop_text+'。';
+ }
+ if(log.post_stop_error){
+  $('notice').textContent+=' 失能复查 J'+log.post_stop_error.axis+' 报 '+log.post_stop_error.error+'。';
+ }
+ if(log.reason!=='complete' && log.off_delta!=null){
+  $('notice').textContent+=' 最后有效输出位移 '+fmt(samples.at(-1)[3])+'，主控失能复查位移 '+fmt(log.off_delta)+'。';
+ }
+ const stop=$('tracking'), end=samples.at(-1);
+ stop.hidden=log.reason!=='tracking';
+ stop.textContent='主控因跟随偏差停机。';
+ if(!stop.hidden && log.tracking_limit!=null && log.missing===null){
+  const delta=end[3]-end[1];
+  const hit=Math.abs(delta)>log.tracking_limit;
+  stop.textContent='停机帧 '+(end[0]/1000).toFixed(3)+' 秒，指令 '+fmt(end[1],5)+'，输出轴 '+fmt(end[3],5)+'。'+
+   (hit?'输出轴读数'+(delta>0?'超前':'落后')+fmt(Math.abs(delta),5)+'，跟随限值 '+fmt(log.tracking_limit,2)+'。':'主控报告跟随偏差超限。');
+ }
+ $('source').textContent=(log.drive?.length?'差值取控制和状态回包相对输出轴的较大值，蓝线显示最后一次有效回包。':log.paired?'主控在同一周期检查两次电机回包，曲线每周期保留一组。':'旧固件可能使用上一周期的输出角。')+'回放仅覆盖已采集数据，停机后的运动未知。';
+ if(log.progress){
+  const p=log.progress;
+  stop.hidden=false;
+  stop.textContent=(log.reason==='no_progress'?'净位移不足':'净位移过大')+'，主控于 '+(end[0]/1000).toFixed(3)+' 秒停机。'+
+   '浅橙色区域是最后 512 毫秒，从 '+(p.start_ms/1000).toFixed(3)+' 秒开始。指令增量 '+fmt(p.ref,5)+
+   '，电机位置寄存器增量 '+fmt(p.motor,5)+'，输出轴净位移 '+fmt(p.output,5)+'，输出轴最大值与最小值相差 '+fmt(p.span,5)+'。'+
+   (p.longer==null?'':'离线回看最后 '+p.confirm_ms+' 毫秒，输出轴净位移为 '+fmt(p.longer,5)+'。')+
+   (p.signed?'单端窗口允许范围为 ±'+fmt(p.limit,2)+'。'+
+    (p.longer_motor==null?'':'最后 '+p.confirm_ms+' 毫秒的电机侧净位移为 '+fmt(p.longer_motor,5)+'。')+
+    (log.reason==='no_progress'?p.detail||'主控已报告进度不足。':''):
+    log.reason==='rapid_motion'?'单端上限为 '+fmt(p.limit,2)+'，取电机位置寄存器与输出轴两者中较大的净位移。':
+    p.negative_output_stop?'512 毫秒内的输出轴净位移读数为负，主控直接停机，未执行 768 毫秒复核。单端位移上限 '+fmt(p.limit,2)+' 未触发。':
+    p.confirm?'此次固件对输出端小于 0.06° 的非负净位移同时检查短窗波动幅度和长窗进度。':'当时的固件要求两端在 512 毫秒内各前进 0.06° 至 0.80°。');
+  if(log.reason==='rapid_motion'){
+   const over=(p.signed?Math.max(Math.abs(p.output),Math.abs(p.motor)):Math.max(p.output,p.motor))-p.limit;
+   if(over>.00001)stop.textContent+='超出 '+fmt(over,5)+'。';
+  }
+ }
+ $('cumulative').disabled=log.cumulative_peak==null;
+ $('tick').max=samples.length-1;$('tick').value=samples.length-1;reset();
+}
+function reset(){
+ $('level').value=log.cumulative_peak==null?log.segment_limit:log.entry_limit;
+ $('segment').checked=!log.segment_log_only;$('cumulative').checked=log.cumulative_peak!=null;draw();
+}
+function draw(){
+ const t=Number($('level').value), last=samples.at(-1)[0]||1;
+ showRest(t);
+ X=x=>75+827*x/last;const positions=samples.flatMap(r=>r.slice(1,4));
+ const low=Math.min(0,Math.floor(Math.min(...positions)*2)/2), high=Math.max(0,Math.ceil(Math.max(...positions)*2)/2);
+ const ceiling=Math.max(.5,Math.ceil(2*Math.max($('segment').checked?t:0,log.peak))/2);
+ const span=Math.max(.5,high-low), Y=y=>24+155*(high-y)/span, G=g=>325-112*g/ceiling;
+ let svg='';
+ if(log.progress){
+  const x=X(log.progress.start_ms);
+  svg+='<rect x="'+x+'" y="18" width="'+(X(last)-x)+'" height="307" fill="#fff1db"/>';
+  if((log.progress.negative_output_stop || log.progress.confirm_ms===1024) && log.progress.longer!=null){
+   const start=X(last-log.progress.confirm_ms);
+   svg+='<rect x="'+start+'" y="18" width="'+(x-start)+'" height="307" fill="#e7f1fe"/>';
+  }
+ }
+ function line(x,y,x2,y2,c='#dce4eb',d=''){svg+='<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-dasharray="'+d+'"/>'}
+ function axisText(x,y,s){svg+='<text x="'+x+'" y="'+y+'" font-size="14" text-anchor="end" fill="#486174">'+s+'</text>'}
+ for(let i=0;i<=5;i++){const x=X(last*i/5);line(x,18,x,325);axisText(x+14,351,(last*i/5000).toFixed(2)+' s')}
+ for(let i=0;i<=4;i++){const y=high-span*i/4;line(75,Y(y),902,Y(y));axisText(65,Y(y)+5,fmt(y,2))}
+ for(const a of [0,ceiling/2,ceiling]){line(75,G(a),902,G(a));axisText(65,G(a)+5,fmt(a,2))}
+ if($('segment').checked)line(75,G(t),902,G(t),'#a23530','6 4');
+ ['#677788','#265bc1','#00806e','#b44915'].forEach((color,j)=>{
+ let pts=samples.map(r=>X(r[0]).toFixed(2)+','+(j===3?G(r[4]):Y(r[j+1])).toFixed(2)).join(' ');
+ svg+='<polyline points="'+pts+'" stroke="'+color+'" stroke-width="2.2" fill="none"/>'});
+ if(log.progress && log.missing===null){
+  for(const row of [samples.at(-65),samples.at(-1)]){
+   svg+='<circle cx="'+X(row[0])+'" cy="'+Y(row[3])+'" r="4.5" fill="white" stroke="#00806e" stroke-width="2"/>';
+  }
+ }
+ if(log.reason==='tracking' && log.missing===null){
+  const r=samples.at(-1), x=X(r[0]);
+  line(x,18,x,325,'#a23530','5 4');
+  for(const y of [r[1],r[3]])svg+='<circle cx="'+x+'" cy="'+Y(y)+'" r="5" fill="white" stroke="#a23530" stroke-width="2.5"/>';
+ }
+ $('plot').innerHTML=svg+'<line id="cursor" y1="15" y2="325" stroke="#163248" stroke-width="1.5"/>';
+ $('setting').textContent=fmt(t,2);
+ const hits=samples.filter(r=>r[4]>t);
+ const cross=log.cumulative_peak==null?'本段不涉及跨段检查。':!$('cumulative').checked?'跨段只记录。':'主控跨段峰值 '+fmt(log.cumulative_peak,5)+(log.cumulative_peak>t?' 超出':' 未超出')+'假设门限。';
+ const segment=$('segment').checked?'单段有 '+hits.length+' / '+samples.length+' 组超过假设门限'+(hits.length?'，首次在 '+(hits[0][0]/1000).toFixed(3)+' 秒。':'。'):'单段只记录。';
+ const other=!log.progress&&log.reason!=='complete'&&(!['encoders','cumulative_encoders'].includes(log.reason)||log.failed_axis!==log.axis);
+ $('sim').textContent='J'+log.axis+'　'+segment+'　'+cross+(other?'　另有停机原因 '+log.reason:'');
+ cursor();
+}
+function cursor(){
+ const index=+$('tick').value, r=samples[index], drive=log.drive?.[index];
+ for(let attr of ['x1','x2'])$('cursor').setAttribute(attr,X(r[0]));
+ $('details').textContent=(r[0]/1000).toFixed(3)+' s　指令 '+fmt(r[1])+'　电机 '+fmt(r[2])+'　输出 '+fmt(r[3])+'　单段差 '+fmt(r[4],5)+'　输出减指令 '+fmt(r[3]-r[1],5);
+ $('replies').textContent=drive?['控制回包','状态回包','PM 寄存器'].map((name,j)=>name+' '+(j<drive.length?fmt(drive[j],5):'未采到')).join('　'):'';
+}
+const count={};
+logs.forEach((r,i)=>{let b=document.createElement('button'), k='J'+r.axis+(r.advance?' 复位':' 往返');count[k]=(count[k]||0)+1;b.textContent=k+count[k]+' · '+(r.target>0?'+':'')+fmt(r.target,1);b.onclick=()=>choose(i);$('tabs').appendChild(b)});
+$('segment').onchange=$('cumulative').onchange=draw;
+$('level').oninput=draw;$('tick').oninput=cursor;$('reset').onclick=reset;$('wide').onclick=()=>{$('level').value=2;draw()};choose(logs.length-1);
+</script></html>

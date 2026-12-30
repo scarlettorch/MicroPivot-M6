@@ -1,0 +1,170 @@
+{
+  "boot_at": "2026-12-23T17:17:43.555363+08:00",
+  "actuation": false,
+  "drive_power_isolated": false,
+  "pre_flash_scans": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "previous_result": {
+    "ok": true,
+    "source": "wrist",
+    "phase": "fault",
+    "trial": "jog",
+    "seq": 0,
+    "disabled": true,
+    "reason": "response_unresolved",
+    "peak_deg": 0.01792,
+    "peak_nm": 0.02198,
+    "last_deg": 0.00635
+  },
+  "bytes": 1048576,
+  "app_bytes": 115472,
+  "sector_indices": [
+    1,
+    7
+  ],
+  "before_sha256": "a190c041e0ce010c043df7e25be3a7df405bc69700dc7b7dd86c322e9b6a9dfc",
+  "after_sha256": "cf7216026dc4ba9819e475fb7c55eaf0c42874bad5ecbfd699c5fae950483bd5",
+  "matches_expected": true,
+  "boot_and_settings_preserved": true,
+  "signature_verified": true,
+  "debug_control_restored": true,
+  "boot": {
+    "checked_at": "2026-12-23T17:17:43.555363+08:00",
+    "info": {
+      "ok": true,
+      "source": "can_readonly",
+      "bitrate": 1000000,
+      "api": 9,
+      "actuation": true,
+      "firmware": "wrist-v13",
+      "wrist_axis": 6,
+      "wrist_phase": "locked",
+      "timeout_setup": true,
+      "bench_six": true,
+      "lift_audit": true,
+      "bench_cycle19": true,
+      "bench_feedback_detail": true,
+      "wrist_trace": true,
+      "wrist_live": true,
+      "wrist_encoding": "nearest-p-pd24-v1",
+      "bus_error": 0,
+      "estop": true,
+      "heartbeat_ms": 750
+    },
+    "wrist_result": {
+      "ok": true,
+      "source": "wrist",
+      "phase": "locked",
+      "trial": "hold",
+      "seq": 0,
+      "disabled": false,
+      "reason": "none",
+      "peak_deg": 0.0,
+      "peak_nm": 0.0,
+      "last_deg": 0.0
+    },
+    "trace_index_0": {
+      "ok": false,
+      "source": "wrist",
+      "error": "trace_unavailable",
+      "id": 0
+    },
+    "info_after": {
+      "ok": true,
+      "source": "can_readonly",
+      "bitrate": 1000000,
+      "api": 9,
+      "actuation": true,
+      "firmware": "wrist-v13",
+      "wrist_axis": 6,
+      "wrist_phase": "locked",
+      "timeout_setup": true,
+      "bench_six": true,
+      "lift_audit": true,
+      "bench_cycle19": true,
+      "bench_feedback_detail": true,
+      "wrist_trace": true,
+      "wrist_live": true,
+      "wrist_encoding": "nearest-p-pd24-v1",
+      "bus_error": 0,
+      "estop": true,
+      "heartbeat_ms": 750
+    }
+  },
+  "post_flash_check_at": "2026-12-23T17:17:48.248835+08:00",
+  "post_flash_scans": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "timeout_ticks": [
+    2000,
+    2000,
+    2000,
+    2000,
+    2000,
+    2000
+  ],
+  "bench": {
+    "ok": true,
+    "source": "can_readonly",
+    "actuation": false,
+    "reads_per_cycle": 19,
+    "cycles": 120,
+    "budget_us": 5000,
+    "min_us": 4487,
+    "mean_us": 4498,
+    "max_us": 4503,
+    "overruns": 0,
+    "max_delta_deg": 0.0406,
+    "status_only_proxy": true,
+    "max_start_late_us": 2,
+    "max_period_jitter_us": 1,
+    "max_elapsed_us": 4504
+  }
+}

@@ -1,0 +1,7 @@
+/* MCU_Main H1.7 (PE2) to H1.9 (GND) via an isolated NC auxiliary
+ * contact. Open circuit reads high. No software-controlled power output. */
+/ {
+	zephyr,user {
+		aux-stop-gpios = <&gpioe 2 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+	};
+};

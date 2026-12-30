@@ -1,0 +1,153 @@
+<style>
+#liftCheck {padding:16px 20px;margin:0 0 16px;border:1px solid #cbdbe0}
+#liftCheck h2 {margin:0}
+#liftCheck button {position:static;background:#026e68;border:none;padding:10px 15px;font-weight:600}
+#liftCheck button:disabled {background:#708492;cursor:default}
+#liftCheck p {margin:6px 0 0}
+#liftCheck .top {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+#liftCheck summary {cursor:pointer;padding:8px 0;color:#06635c}
+#liftCheck .scroll {overflow-x:auto}
+#liftCheck table {min-width:500px;margin:0}
+#liftCheck .caution {color:#854708}
+#liftCheck #liftCodes {min-width:0;table-layout:fixed}
+#liftCodes th:first-child {width:45%}
+#liftCodes caption {text-align:left;color:#526b7e;font-size:13px;margin-top:8px}
+</style>
+<section id="liftCheck">
+  <div class="top">
+    <div><h2>整臂上抬检查　<small>裸快换座 · 保持朝向 · API 9 查询</small></h2>
+    <p id="liftNote" role="status">读取六轴反馈后可计算上移 5 mm 时各连杆的位移。</p></div>
+    <button type="button" id="liftTest" disabled>主控验算 ↑ 5 mm</button>
+  </div>
+  <div id="liftReport" hidden>
+    <p class="caution" id="liftFlag"></p>
+    <p class="caution" id="liftMixed"></p>
+    <p class="caution" id="liftRim"></p>
+    <details><summary>六个连杆的模型位移（mm）</summary>
+    <div class="scroll"><table>
+      <thead><tr><th>连杆</th><th>起点最低 Z</th><th>终点最低 Z</th><th>局部最大下移</th><th>最大水平位移</th></tr></thead>
+      <tbody id="liftRows"></tbody>
+    </table></div>
+    <small>最低 Z 相对底座安装面。位移比较每个 CAD 顶点和自身初始位置。只检查采样点，无法测量实际间隙、支撑受力、线缆或制动距离。</small>
+    </details>
+    <details><summary>六轴角度与电机位置编码</summary>
+    <div class="scroll"><table>
+      <thead><tr><th>轴</th><th>关节变化 °</th><th>电机 PM 变化 °</th><th>规划峰速 °/s</th><th>超时计数</th></tr></thead>
+      <tbody id="liftMotors"></tbody>
+    </table></div>
+    <p id="liftEncoding"></p>
+    <table id="liftCodes">
+      <caption>上位机按两种 MIT 位置编码方式复算 TCP 位移（mm）</caption>
+      <thead><tr><th scope="col">整组更新</th><th scope="col">截断</th><th scope="col">取最近整数</th></tr></thead>
+      <tbody id="liftCodeRows"></tbody>
+    </table>
+    <p id="liftCoupler"></p>
+    <small>角度和速度为取整前的规划值。混合检查考虑相邻周期中部分轴使用新位置码、其余轴仍使用旧码的组合，同时计算 TCP 和快换座网格最低点。未计入连续运动、反馈误差及接触变形。六轴库尚未上板，模型结果不能判断实际离桌距离。</small>
+    </details>
+  </div>
+</section>
+<script>
+(()=>{
+ const el=id=>document.getElementById("lift"+id);
+ let state=null, latest=null, busy=false, epoch=0;
+ const button=el("Test"), note=el("Note");
+ function valid(s){
+   return s?.source==="can_readonly" && s.api===9 && s.estop===true && s.points_mm &&
+     s.zone_config_ok===true && (s.zone_revision===null || typeof s.zone_revision==="string") &&
+     s.tool?.id===0 && s.tool.mass_g===null && s.tool.tcp.every(x=>x===0);
+ }
+ function matches(s,r){
+   return valid(s) && s.zone_revision===r.zone_revision &&
+          s.q_deg.every((a,i)=>Math.abs(a-r.plan.start_deg[i])<=0.15) &&
+          s.axes.every((a,i)=>a.timeout_ticks===r.timeout_ticks[i] && a.drive_state===0 &&
+            a.mode_id===1 && a.mos_c<55 && a.motor_c<55 &&
+            Math.abs(a.pm_rad-r.motor_audit.pm_rad[i])<=0.15*Math.PI/180);
+ }
+ function clear(msg){
+   latest=null; el("Report").hidden=true;
+   for(const id of ["Rows","Motors","CodeRows"])el(id).replaceChildren();
+   for(const id of ["Flag","Mixed","Rim","Encoding","Coupler"])el(id).textContent="";
+   note.textContent=msg;
+ }
+ window.addEventListener("m6-state",({detail:s})=>{
+   if(!valid(s)){
+     if(state)epoch++;
+     state=null; clear(s?.zone_config_ok===false?"现场区域配置不可读，请核对后重新验算。":"需API 9 查询、主控锁定、裸快换座和六轴静止失能反馈。");
+   }else{
+     if(state && state.zone_revision!==s.zone_revision){
+       epoch++; clear("已保存区域发生变化，请重新验算。");
+     }else if(!state || (latest && !matches(s,latest)))clear("按实测起点计算，电机不会上力。");
+     state=s;
+   }
+   button.disabled=busy||!state;
+ });
+ const maxBy=(list,k)=>list.reduce((a,b)=>a[k]>b[k]?a:b);
+ const fmt=x=>x.toFixed(2);
+ const metrics=[
+   ["终点升高","end_dz_mm"],["最低 Z 相对起点","min_dz_mm"],
+   ["最大横移","max_xy_mm"],["单步最大下降","max_backstep_mm"]
+ ];
+ function mm(x){
+   if(!Number.isFinite(x))throw Error();
+   return x!==0 && Math.abs(x)<0.0005?x.toPrecision(2):x.toFixed(3);
+ }
+ function showCodes(m,c){
+   const available=c?.samples===601 && c.samples===m.samples &&
+     Number.isSafeInteger(c.combinations) && c.combinations>0 && typeof c.above_start==="boolean" &&
+     [...metrics.map(([,key])=>key),"min_mixed_dz_mm","coupler_min_z_mm","coupler_min_dz_mm"]
+       .every(key=>Number.isFinite(c[key]));
+   el("Encoding").textContent="每 "+m.period_ms+" ms 取样，共 "+m.samples+" 点。位置编码使用实测电机位置和规划关节增量。";
+   for(const [label,key] of metrics){
+     const row=el("CodeRows").insertRow();
+     for(const t of [label,mm(m[key]),available?mm(c[key]):"—"])row.insertCell().textContent=t;
+   }
+   if(!available){
+     el("Mixed").textContent="未取得有效的最近整数位置码检查结果，仅显示截断结果。";
+     return;
+   }
+   const outcome=c.above_start && c.min_mixed_dz_mm>=0?"TCP 混合端点均通过起点高度检查":"TCP 混合端点未全部通过起点高度检查";
+   el("Mixed").textContent="六轴库仅在上位机验算，尚未上板。按最近整数取码，"+c.combinations+" 组新旧位置码组合中，TCP 最低 Z 相对起点为 "+
+     mm(c.min_mixed_dz_mm)+" mm。"+outcome+"，未执行动作。";
+   const rim=c.coupler_mixed_min_dz_mm;
+   el("Rim").textContent=Number.isFinite(rim)?
+     (rim<0?"部分轴先响应时，模型中的快换座底缘可能先下移 "+mm(-rim)+" mm。":"检查的组合中未见快换座底缘下移。")+
+     "无法确认支撑是否受力，未开放实机上抬。":"缺少快换座混合端点检查，实际净空未知。";
+   el("Coupler").textContent="整组更新时，裸快换座最低点相对底座安装面的最小 Z 为 "+
+     mm(c.coupler_min_z_mm)+" mm，相对实测起点姿态的最小高度变化为 "+mm(c.coupler_min_dz_mm)+" mm。";
+ }
+ button.onclick=async()=>{
+   if(!state||busy)return;
+   const gen=epoch;
+   busy=true; button.disabled=true; clear("正在复读六轴，由主控验算定姿直线…");
+   try{
+     const res=await fetch("/lift-check",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}",signal:AbortSignal.timeout(5000)});
+     const r=await res.json();
+     if(gen!==epoch)return;
+     if(r.ok===false && r.error==="line_failed"){
+       clear("主控定姿直线规划失败。即使末点有逆解，也未必能保持朝向沿直线到达。未下发运动指令。");
+       return;
+     }
+     if(!r.ok||r.actuation!==false||r.source!=="can_readonly"||!matches(state,r)) throw Error();
+     latest=r;
+     const p=r.plan, down=maxBy(r.links,"max_drop_mm"), xy=maxBy(r.links,"max_xy_mm");
+     note.textContent=new Date(r.checked_at).toLocaleString()+" 验算 · Z "+fmt(p.start_tcp[2])+" → "+fmt(p.end_tcp[2])+" mm，"+r.samples+" 个采样点。未执行运动。";
+     const timeout=r.timeout_ticks.every(v=>v===2000)?"":"通信超时未全部设为 100 ms。";
+     const zone=r.zone_check===null?"检查时没有已保存区域。":r.zone_check.ok?"当时已保存的区域未检出越界。":"当时已保存的区域内模型受限。";
+     el("Flag").textContent="连杆 "+down.link.slice(4)+" 局部下移 "+fmt(down.max_drop_mm)+" mm，连杆 "+xy.link.slice(4)+" 水平移动 "+fmt(xy.max_xy_mm)+" mm。"+timeout+zone+"不含未保存的草稿，实际净空未确认。";
+     for(const a of r.links){
+       const tr=el("Rows").insertRow();
+       for(const t of [a.link.slice(4),fmt(a.start_min_z_mm),fmt(a.end_min_z_mm),fmt(a.max_drop_mm),fmt(a.max_xy_mm)])tr.insertCell().textContent=t;
+     }
+     const m=r.motor_audit;
+     for(let i=0;i<6;++i){
+       const tr=el("Motors").insertRow();
+       const signed=x=>Math.abs(x)<0.0005?"0.000":x.toFixed(3);
+       for(const t of ["J"+(i+1),signed(m.delta_deg[i]),signed(m.pm_delta_deg[i]),m.peak_deg_s[i].toFixed(3),r.timeout_ticks[i]])tr.insertCell().textContent=t;
+     }
+     showCodes(m,r.code_audit);
+     el("Report").hidden=false;
+   }catch{if(gen===epoch)clear("未获得有效上抬结果，请核对主控、工具和反馈。未下发运动。")}
+   finally{busy=false;button.disabled=!state}
+ };
+})();
+</script>

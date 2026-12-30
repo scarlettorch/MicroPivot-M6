@@ -1,0 +1,1040 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MicroPivot-M6 控制协议 v1 请求",
+  "description": "本 Schema 仅检查请求结构。还需检查字节长度、重复键、外层单播地址、工具几何一致性、区域语义、会话、能力和设备状态。",
+  "$defs": {
+    "uint": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295
+    },
+    "token": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    },
+    "joint": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        {
+          "type": "number",
+          "minimum": -75,
+          "maximum": 75
+        },
+        {
+          "type": "number",
+          "minimum": -120,
+          "maximum": 120
+        },
+        {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      ],
+      "items": false,
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "xyz": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1000,
+        "maximum": 1000
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "rpy": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -180,
+        "maximum": 180
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "tool": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "type": {
+          "$ref": "#/$defs/token",
+          "maxLength": 32,
+          "description": "上位机识别出的末端类型，如 bare、suction、probe、gripper；ASCII 标识符，最长 32 字符。"
+        },
+        "height_mm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 80,
+          "description": "工作参考点在固件 flange 系内的轴向高度，必须等于 center_mm[2]。"
+        },
+        "center_mm": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -80,
+              "maximum": 80
+            },
+            {
+              "type": "number",
+              "minimum": -80,
+              "maximum": 80
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 80
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "工作点在固件 flange 系内的 XYZ，吸盘取顶部圆形小孔中心。"
+        },
+        "tcp": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -80,
+              "maximum": 80
+            },
+            {
+              "type": "number",
+              "minimum": -80,
+              "maximum": 80
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 80
+            },
+            {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            }
+          ],
+          "items": false,
+          "minItems": 6,
+          "maxItems": 6
+        },
+        "radius_mm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2000,
+          "description": "用于工位碰撞检查的保守工具回转半径；非裸工具应大于 0。"
+        },
+        "mass_g": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "height_mm",
+        "center_mm",
+        "tcp",
+        "radius_mm",
+        "mass_g"
+      ],
+      "additionalProperties": false,
+      "description": "语义另需校验 center_mm[2] == height_mm、tcp XYZ == center_mm、XYZ 模长 ≤80 mm；非裸工具 radius_mm > 0。"
+    },
+    "zone": {
+      "type": "object",
+      "properties": {
+        "bounds": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -2000,
+                "maximum": 2000
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "max": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -2000,
+                "maximum": 2000
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "min",
+            "max"
+          ],
+          "additionalProperties": false
+        },
+        "keepouts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -2000,
+                  "maximum": 2000
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "max": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -2000,
+                  "maximum": 2000
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "not": {
+                  "const": "bounds"
+                }
+              }
+            },
+            "required": [
+              "min",
+              "max",
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "margin_mm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "tool_radius_mm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2000
+        }
+      },
+      "required": [
+        "bounds",
+        "keepouts",
+        "margin_mm",
+        "tool_radius_mm"
+      ],
+      "additionalProperties": false,
+      "description": "另需校验 min < max、名称可打印且去除首尾空白后非空、唯一且不为 bounds。"
+    },
+    "time": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 120
+    },
+    "plan": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "MOVEJ"
+            },
+            "q_deg": {
+              "$ref": "#/$defs/joint"
+            },
+            "tool_rev": {
+              "$ref": "#/$defs/id"
+            },
+            "zone_rev": {
+              "$ref": "#/$defs/id"
+            },
+            "duration_s": {
+              "$ref": "#/$defs/time"
+            }
+          },
+          "required": [
+            "kind",
+            "q_deg",
+            "tool_rev",
+            "zone_rev"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "MOVEP"
+            },
+            "xyz_mm": {
+              "$ref": "#/$defs/xyz"
+            },
+            "rpy_deg": {
+              "$ref": "#/$defs/rpy"
+            },
+            "tool_rev": {
+              "$ref": "#/$defs/id"
+            },
+            "zone_rev": {
+              "$ref": "#/$defs/id"
+            },
+            "duration_s": {
+              "$ref": "#/$defs/time"
+            }
+          },
+          "required": [
+            "kind",
+            "xyz_mm",
+            "rpy_deg",
+            "tool_rev",
+            "zone_rev"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "MOVEL"
+            },
+            "xyz_mm": {
+              "$ref": "#/$defs/xyz"
+            },
+            "tool_rev": {
+              "$ref": "#/$defs/id"
+            },
+            "zone_rev": {
+              "$ref": "#/$defs/id"
+            },
+            "rpy_deg": {
+              "$ref": "#/$defs/rpy"
+            },
+            "duration_s": {
+              "$ref": "#/$defs/time"
+            },
+            "approach_mm": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 80
+            }
+          },
+          "required": [
+            "kind",
+            "xyz_mm",
+            "tool_rev",
+            "zone_rev"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "empty": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "op": {
+          "const": "HELLO"
+        },
+        "args": {
+          "$ref": "#/$defs/empty"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "op",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "op": {
+          "const": "STATE"
+        },
+        "session": {
+          "$ref": "#/$defs/token"
+        },
+        "args": {
+          "$ref": "#/$defs/empty"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "op",
+        "session",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "op": {
+          "const": "GET_TOOL"
+        },
+        "session": {
+          "$ref": "#/$defs/token"
+        },
+        "args": {
+          "$ref": "#/$defs/empty"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "op",
+        "session",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "op": {
+          "const": "GET_ZONE"
+        },
+        "session": {
+          "$ref": "#/$defs/token"
+        },
+        "args": {
+          "$ref": "#/$defs/empty"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "op",
+        "session",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "op": {
+          "const": "ENABLE"
+        },
+        "session": {
+          "$ref": "#/$defs/token"
+        },
+        "args": {
+          "$ref": "#/$defs/empty"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "op",
+        "session",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "op": {
+          "const": "HEARTBEAT"
+        },
+        "session": {
+          "$ref": "#/$defs/token"
+        },
+        "args": {
+          "$ref": "#/$defs/empty"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "op",
+        "session",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "op": {
+          "const": "STOP"
+        },
+        "session": {
+          "$ref": "#/$defs/token"
+        },
+        "args": {
+          "$ref": "#/$defs/empty"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "op",
+        "session",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "op": {
+          "const": "ESTOP"
+        },
+        "session": {
+          "$ref": "#/$defs/token"
+        },
+        "args": {
+          "$ref": "#/$defs/empty"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "op",
+        "session",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "op": {
+          "const": "DISABLE"
+        },
+        "session": {
+          "$ref": "#/$defs/token"
+        },
+        "args": {
+          "$ref": "#/$defs/empty"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "op",
+        "session",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "op": {
+          "const": "CLEAR_FAULT"
+        },
+        "session": {
+          "$ref": "#/$defs/token"
+        },
+        "args": {
+          "$ref": "#/$defs/empty"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "op",
+        "session",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "op": {
+          "const": "AXIS"
+        },
+        "session": {
+          "$ref": "#/$defs/token"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "axis": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6
+            }
+          },
+          "required": [
+            "axis"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "op",
+        "session",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "op": {
+          "const": "FK"
+        },
+        "session": {
+          "$ref": "#/$defs/token"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "q_deg": {
+              "$ref": "#/$defs/joint"
+            },
+            "tool_rev": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "q_deg",
+            "tool_rev"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "op",
+        "session",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "op": {
+          "const": "IK"
+        },
+        "session": {
+          "$ref": "#/$defs/token"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "xyz_mm": {
+              "$ref": "#/$defs/xyz"
+            },
+            "rpy_deg": {
+              "$ref": "#/$defs/rpy"
+            },
+            "tool_rev": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "xyz_mm",
+            "rpy_deg",
+            "tool_rev"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "op",
+        "session",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "op": {
+          "const": "SET_TOOL"
+        },
+        "session": {
+          "$ref": "#/$defs/token"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "$ref": "#/$defs/tool"
+            },
+            "expected_rev": {
+              "$ref": "#/$defs/uint"
+            }
+          },
+          "required": [
+            "tool",
+            "expected_rev"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "op",
+        "session",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "op": {
+          "const": "SET_ZONE"
+        },
+        "session": {
+          "$ref": "#/$defs/token"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "spec": {
+              "$ref": "#/$defs/zone"
+            },
+            "expected_rev": {
+              "$ref": "#/$defs/uint"
+            }
+          },
+          "required": [
+            "spec",
+            "expected_rev"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "op",
+        "session",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "op": {
+          "const": "PLAN"
+        },
+        "session": {
+          "$ref": "#/$defs/token"
+        },
+        "args": {
+          "$ref": "#/$defs/plan"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "op",
+        "session",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "op": {
+          "const": "SUBSCRIBE"
+        },
+        "session": {
+          "$ref": "#/$defs/token"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "period_ms": {
+              "anyOf": [
+                {
+                  "const": 0
+                },
+                {
+                  "type": "integer",
+                  "minimum": 50,
+                  "maximum": 1000
+                }
+              ]
+            }
+          },
+          "required": [
+            "period_ms"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "op",
+        "session",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "op": {
+          "const": "EXECUTE"
+        },
+        "session": {
+          "$ref": "#/$defs/token"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "plan_id": {
+              "$ref": "#/$defs/token"
+            }
+          },
+          "required": [
+            "plan_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "op",
+        "session",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "op": {
+          "const": "TASK"
+        },
+        "session": {
+          "$ref": "#/$defs/token"
+        },
+        "args": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "task_id": {
+                  "$ref": "#/$defs/token"
+                }
+              },
+              "required": [
+                "task_id"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "execute_id": {
+                  "$ref": "#/$defs/id"
+                }
+              },
+              "required": [
+                "execute_id"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "op",
+        "session",
+        "args"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

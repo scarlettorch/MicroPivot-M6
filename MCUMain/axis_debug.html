@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单轴维修 · MicroPivot M6</title>
+<style>
+* {box-sizing:border-box}
+:root {--ink:#163347;--dim:#546c7b;--teal:#007971;--line:#dbe4e9;--mist:#f2f7f9}
+body {margin:0;background:#edf2f5;color:var(--ink);font:15px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main {margin:auto;max-width:1120px;padding:24px}
+header,.row,.spread,footer {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.spread,footer {justify-content:space-between}
+a {color:#006e68;text-underline-offset:4px}
+h1,h2,p,dl,dd {margin:0}
+h1 {font-size:22px} h1 span {color:var(--teal)}
+h2 {font-size:17px} small,dt,footer {font-size:13px;color:var(--dim)}
+[hidden] {display:none!important}
+button {font:inherit;font-weight:600;cursor:pointer;color:inherit;border:1px solid var(--line);background:white;border-radius:10px}
+button:not(:disabled):hover {border-color:var(--teal)}
+button:focus-visible,a:focus-visible {outline:3px solid #0a92bb;outline-offset:3px}
+button:disabled {cursor:default}
+#source,#mode {border-radius:20px;font-size:14px;padding:5px 13px;background:#dce7ee;color:#3c5d71;font-weight:600}
+#source.online,#mode.active {color:#006257;background:#caf0e7}
+#source.error,#fault {color:#8c3618;background:#ffeadf}
+#fault {padding:12px 16px;border-radius:10px;margin-top:14px;overflow-wrap:anywhere}
+section {background:white;border-radius:16px;padding:20px 22px;min-width:0}
+.overview,.layout {margin-top:16px}
+#axes {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:12px}
+#axes button {padding:10px 13px;text-align:left;display:grid;grid-template-columns:1fr auto;align-items:center}
+#axes small {font-weight:400}
+#axes strong {font-size:21px;grid-column:1/-1}
+#axes [aria-pressed=true] {color:white;background:var(--ink);border-color:var(--ink)}
+#axes [aria-pressed=true] small {color:#a5ebdc}
+.layout {display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.position {margin:16px 0;color:white;background:#153447;border-radius:12px;padding:16px 20px}
+.position small {color:#b8cfd9}
+.position strong {display:block;font-size:clamp(30px,4vw,40px);line-height:1.35;letter-spacing:-.02em}
+.position .target {text-align:right;font-size:20px;font-weight:600}
+.position .target small {display:block;font-weight:400}
+.scale {margin:20px 0 8px;position:relative;height:14px;background:repeating-linear-gradient(to right,#547386 0 1px,transparent 1px 5%);border-right:1px solid #547386}
+.scale::before {content:"";position:absolute;left:0;right:0;height:2px;top:6px;background:#668596}
+#mark {position:absolute;top:-5px;width:4px;height:24px;border-radius:2px;transform:translateX(-50%);background:#73f1d6}
+dl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}
+dd {font-size:17px;font-weight:600}
+.info {border-top:1px solid var(--line);padding-top:12px;margin-top:16px;font-size:14px;color:var(--dim)}
+#hint {margin:12px 0;color:var(--dim);min-height:3.2em}
+.actions,.directions {display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.actions button,.directions button {height:48px}
+#hold {background:var(--teal);color:white}
+#disable {color:#a13521;border-color:#df9b87}
+.actions button:disabled,.directions button:disabled {color:#768b99!important;background:var(--mist)!important;border-color:var(--line)!important}
+.directions {margin:10px 0}
+.directions button {touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;height:66px;font-size:18px;border-color:#66b7b1;color:#006c67;background:#edf9f7}
+.directions [aria-pressed=true] {color:white;background:#006a62}
+.jogtitle {margin-top:22px}
+#readonly {background:#fff7e8;color:#804914}
+#readonly p {margin:14px 0}
+#readonly a {display:inline-block;margin-top:6px}
+footer {margin-top:14px;gap:8px}
+@media(max-width:900px){
+  main {padding:14px} .layout {grid-template-columns:1fr} #axes {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #hint {min-height:0} .position {margin:12px 0}
+}
+@media(max-width:520px){
+  main {padding:12px} header {gap:8px} h1 {font-size:19px} section {padding:14px}
+  #axes {gap:6px} #axes button {padding:6px;column-gap:3px} #axes strong {font-size:17px}
+  #axes small {font-size:12px} .position {padding:12px} dd {font-size:15px} dl {gap:10px}
+  .layout,.overview {gap:12px;margin-top:12px} .jogtitle {margin-top:14px}
+}
+</style>
+<main>
+  <header>
+    <div class="row"><h1>MicroPivot <span>M6</span>　单轴维修</h1><span id="source">正在读取</span></div>
+    <a id="home" href="/" hidden>返回总览 ↗</a>
+  </header>
+  <p id="fault" role="alert" hidden></p>
+  <section class="overview">
+    <div class="spread"><h2>六轴概览</h2><small>选择关节查看反馈</small></div>
+    <div id="axes" role="group" aria-label="选择关节"></div>
+  </section>
+  <div class="layout">
+    <section>
+      <div class="spread"><h2 id="title">J1 反馈</h2><span id="drive">—</span></div>
+      <div class="position">
+        <div class="spread">
+          <div><small>关节角度</small><strong id="angle">—</strong></div>
+          <div class="target" id="targetBox" hidden><small>目标角度</small><span id="target">—</span></div>
+        </div>
+        <div class="scale"><i id="mark" hidden></i></div>
+        <div class="spread"><small id="low">—</small><small>模型角度范围</small><small id="high">—</small></div>
+      </div>
+      <dl>
+        <div><dt>角速度 · rad/s</dt><dd id="speed">—</dd></div>
+        <div><dt>力矩 · N·m</dt><dd id="effort">—</dd></div>
+        <div><dt>电流 · A</dt><dd id="current">—</dd></div>
+        <div><dt>MOS 温度 · °C</dt><dd id="mos">—</dd></div>
+        <div><dt>电机温度 · °C</dt><dd id="motor">—</dd></div>
+        <div><dt>驱动模式</dt><dd id="driveMode">—</dd></div>
+      </dl>
+      <div class="info spread"><span>电机 TIMEOUT</span><b id="timeout">—</b></div>
+    </section>
+    <section id="readonly" hidden>
+      <h2>实机只读</h2>
+      <p>此页仅展示电机反馈。主控无法确认外部支撑和末端接触情况，单轴保持、点动和失能均未开放。</p>
+      <p id="readonlyReason"></p>
+      <a href="http://127.0.0.1:8767/axis-debug" target="_blank" rel="noopener">打开独立仿真页 ↗</a>
+    </section>
+    <section id="controls" hidden>
+      <div class="spread"><h2 id="controlTitle">J1 仿真控制</h2><span id="mode">—</span></div>
+      <p id="hint" role="status"></p>
+      <div class="actions">
+        <button id="hold" disabled>原位保持</button>
+        <button id="disable" disabled>失能</button>
+      </div>
+      <div class="spread jogtitle"><b>按住点动</b><small>1°/s　每次最多 2°</small></div>
+      <div class="directions">
+        <button id="negative" disabled aria-pressed="false">− 负向</button>
+        <button id="positive" disabled aria-pressed="false">＋ 正向</button>
+      </div>
+      <small>松开、移出或到限后回到保持。可用空格或回车按住方向键。</small>
+      <p class="info">切换关节或窗口失焦时请求失能。仿真服务连续 800 ms 未收到续期会自动失能。操作仅影响仿真。</p>
+      <small>其余轴由虚拟工装固定，失能后全部固定。未模拟地面接触或失能后的下坠。</small>
+    </section>
+  </div>
+  <footer><span>“—” 表示暂无数据，力矩与电流分开显示。</span><span id="updated">等待反馈</span></footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const reasons = {
+  jog_limit:'单次点动已达 2°，已回到保持。', joint_limit:'已到关节限位，请向相反方向点动。',
+  lease_expired:'仿真控制已超时失能，继续前请重新保持。', disabled:'已失能。',
+  live_readonly:'实机只读', feedback_fault:'反馈异常，请检查数据源。', invalid_request:'请求格式错误。',
+  stale_revision:'状态已变化，已停止本页操作。', axis_busy:'已有轴正在操作。', hold_required:'请先原位保持。',
+  readonly:'当前只读。', can_read:'未收到完整的六轴反馈。', usb_missing:'主控 USB 未连接。'
+};
+const modes = {disabled:'已失能', hold:'保持中', jog:'点动中'};
+const describe = code => Object.hasOwn(reasons, code) ? reasons[code] : String(code || '');
+const format = (x, places, unit='') => Number.isFinite(x) ? x.toFixed(places)+unit : '—';
+const drive = axis => !axis ? '—' : axis.drive_state===0 ? '失能' : axis.drive_state===1 ? '使能' : '状态 '+axis.drive_state;
+const axes = Array.from({length:6}, (_, i) => {
+  const button = document.createElement('button');
+  button.innerHTML = '<b>J'+(i+1)+'</b><small></small><strong></strong>';
+  button.onclick = () => selectAxis(i+1);
+  $('axes').append(button);
+  return button;
+});
+
+// Only an acknowledged hold issued here can create a lease. Polls never acquire one.
+let state = null, source = null, selected = 1, owned = false, busy = null;
+let pendingHold = false, pressed = null, closing = false, switchTo = null;
+let updated = 0, warning = '';
+const foreground = () => !document.hidden && document.hasFocus();
+const simulation = () => source==='mujoco' && state?.control==='simulation' && state.actuation===false;
+const ready = () => simulation() && foreground() && !closing && !pendingHold && busy!=='hold';
+const canHold = () => ready() && !owned && state.mode==='disabled' && state.reason!=='feedback_fault';
+const canJog = () => ready() && owned && state.mode==='hold' && !pressed && busy!=='jog' && busy!=='stop';
+
+function render() {
+  const sim = simulation();
+  $('source').className = state ? 'online' : warning ? 'error' : '';
+  $('source').textContent = state ? (sim ? 'MuJoCo · 独立仿真' : 'CAN · 实机只读') : warning ? '反馈中断' : '正在读取';
+  $('fault').hidden = !warning;
+  $('fault').textContent = warning;
+  $('updated').textContent = state ? '反馈时间　'+new Date(updated).toLocaleTimeString('zh-CN',{hour12:false}) : '等待反馈';
+  axes.forEach((button,i) => {
+    const axis = state?.axes[i];
+    button.disabled = !state || closing;
+    button.setAttribute('aria-pressed',i+1===selected);
+    button.querySelector('small').textContent = drive(axis);
+    button.querySelector('strong').textContent = format(axis?.q_deg,2,'°');
+  });
+  const axis = state?.axes[selected-1];
+  $('title').textContent = 'J'+selected+' 反馈';
+  $('drive').textContent = '驱动状态　'+drive(axis);
+  $('angle').textContent = format(axis?.q_deg,3,'°');
+  $('speed').textContent = format(axis?.velocity_rad_s,4);
+  $('effort').textContent = format(axis?.effort_nm,3);
+  $('current').textContent = format(axis?.current_a,3);
+  $('mos').textContent = format(axis?.mos_c,0);
+  $('motor').textContent = format(axis?.motor_c,0);
+  $('driveMode').textContent = axis?.mode_id===1 ? 'MIT' : format(axis?.mode_id,0);
+  $('timeout').textContent = axis?.timeout_ticks===0 ? '0 · 未启用' :
+    Number.isInteger(axis?.timeout_ticks) ? (axis.timeout_ticks/20)+' ms · '+axis.timeout_ticks+' 计数' : '—';
+  $('home').hidden=!state;
+  $('home').href=sim?'http://127.0.0.1:8766/axis-debug':'/';
+  $('home').textContent=sim?'查看实机反馈 ↗':'返回总览 ↗';
+  $('targetBox').hidden = !sim;
+  $('target').textContent = format(state?.selected===selected ? state.target_deg : null,3,'°');
+  const [low,high] = state?.limits_deg[selected-1] ?? [];
+  $('low').textContent = format(low,1,'°');
+  $('high').textContent = format(high,1,'°');
+  $('mark').hidden = !axis;
+  if (axis) $('mark').style.left = Math.min(100,Math.max(0,(axis.q_deg-low)/(high-low)*100))+'%';
+  $('readonly').hidden = source!=='can_readonly';
+  $('readonlyReason').textContent = state?.reason && state.reason!=='live_readonly' ? describe(state.reason) : '';
+  $('controls').hidden = !sim;
+  $('hold').disabled = !canHold();
+  $('disable').disabled = !sim || !owned || closing;
+  for (const button of [$('positive'),$('negative')]) {
+    const active = pressed?.button===button;
+    button.disabled = !active && !canJog();
+    button.setAttribute('aria-pressed',active);
+  }
+  if (!sim) return;
+  $('controlTitle').textContent = 'J'+selected+' 仿真控制';
+  $('mode').className = owned ? 'active' : '';
+  $('mode').textContent = closing ? '正在失能' : busy==='hold' ? '正在保持' :
+    !owned && state.mode!=='disabled' ? '仅查看' : modes[state.mode];
+  let hint;
+  if (closing) hint = '等待当前关节确认失能。';
+  else if (!owned && state.mode!=='disabled') hint = 'J'+state.selected+' 已由其他会话控制。本页只查看反馈，不接管操作。';
+  else if (state.reason && state.reason!=='disabled') hint = describe(state.reason);
+  else if (!owned) hint = '点击「原位保持」锁定当前角度，随后可按住下方按钮点动。';
+  else if (state.mode==='jog') hint = '正在点动，松开按钮即回到保持。';
+  else hint = '正在保持当前目标角度。按住方向按钮点动，点击「失能」解除保持。';
+  if ($('hint').textContent!==hint) $('hint').textContent = hint;
+}
+
+function selectAxis(id) {
+  if (!state || selected===id || closing) return;
+  if (owned || busy==='hold') {
+    switchTo = id;
+    disarm();
+  } else {
+    pendingHold = false;
+    selected = id;
+    render();
+  }
+}
+
+function disarm() {
+  pendingHold = false;
+  pressed = null;
+  closing = owned || busy==='hold';
+  render();
+  pump();
+}
+
+function valid(data) {
+  if (!data || data.ok!==true || data.actuation!==false || !Number.isSafeInteger(data.revision)
+      || !Array.isArray(data.axes) || data.axes.length!==6
+      || !data.axes.every((axis,i) => axis?.id===i+1 && Number.isFinite(axis.q_deg))
+      || !Array.isArray(data.limits_deg) || data.limits_deg.length!==6
+      || !data.limits_deg.every(p => Array.isArray(p) && p.length===2 && p.every(Number.isFinite) && p[0]<p[1])) return false;
+  if (data.source==='can_readonly') return data.control==='readonly' && data.mode==='readonly';
+  return data.source==='mujoco' && data.control==='simulation' &&
+    (data.mode==='disabled' || (['hold','jog'].includes(data.mode) && data.axes.some(a=>a.id===data.selected)));
+}
+
+async function exchange(action, direction) {
+  const read = action==='read';
+  if (!read && !simulation()) throw Error('无仿真控制权限。');
+  const abort = new AbortController();
+  const timeout = setTimeout(()=>abort.abort(),read ? 1800 : 450);
+  try {
+    const options = {cache:'no-store',redirect:'error',signal:abort.signal};
+    if (!read) {
+      const payload = {action,axis:selected,revision:state.revision};
+      if (action==='jog') payload.direction = direction;
+      options.method = 'POST';
+      options.headers = {'Content-Type':'application/json'};
+      options.body = JSON.stringify(payload);
+      options.keepalive = action==='disable';
+    }
+    const response = await fetch(read ? '/axis-debug/state' : '/axis-debug',options);
+    const data = await response.json();
+    if (data?.ok===false) throw Error(describe(data.error) || '操作被拒绝。');
+    if (!response.ok || !valid(data) || (source && data.source!==source)) {
+      // Never write to an endpoint whose identity is uncertain.
+      source = 'locked';
+      throw Error('反馈格式或来源变化，已锁定操作，请重新加载。');
+    }
+    source = data.source;
+    return data;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+// One request at a time. Release and disarm take priority even during an in-flight jog.
+async function pump(tick=false) {
+  if (busy) return;
+  if (owned && (!foreground() || Date.now()-updated>550)) closing = true;
+  let action;
+  if (closing && owned) action = 'disable';
+  else if (pendingHold && foreground() && state?.mode==='disabled') action = 'hold';
+  else if (owned && !pressed && state.mode==='jog') action = 'stop';
+  else if (owned && pressed && !pressed.sent && state.mode==='hold') action = 'jog';
+  else if (tick && !document.hidden) action = owned ? 'refresh' : 'read';
+  else return;
+  busy = action;
+  pendingHold = false;
+  if (action==='jog') pressed.sent = true;
+  if (action==='hold' || action==='disable') render();
+  let recheck = false;
+  try {
+    const next = await exchange(action,pressed?.direction);
+    if (action==='disable' && next.mode!=='disabled') throw Error('未确认失能，已停止续期。');
+    if (action==='hold' && (next.mode!=='hold' || next.selected!==selected)) throw Error('未确认原位保持。');
+    if (action==='refresh' && next.revision!==state.revision &&
+        !(state.mode==='jog' && next.mode==='hold' && next.revision===state.revision+1 &&
+          ['joint_limit','jog_limit'].includes(next.reason))) throw Error(describe('stale_revision'));
+    if (owned && next.mode!=='disabled' && next.selected!==selected) throw Error(describe('stale_revision'));
+    state = next;
+    updated = Date.now();
+    if (action==='hold') { owned = true; warning = ''; }
+    if (action==='read' && !recheck && warning.startsWith('读取失败')) warning = '';
+    if (state.mode==='disabled') {
+      owned = false;
+      closing = false;
+      pressed = null;
+      if (switchTo!==null) { selected = switchTo; switchTo = null; }
+    } else if (!owned) pendingHold = false;
+    if (state.mode==='hold' && pressed?.sent) pressed = null;
+  } catch (error) {
+    const release = simulation() && (owned || action==='hold') && action!=='disable';
+    owned = pendingHold = closing = false;
+    pressed = switchTo = null;
+    warning = (action==='read' ? '读取失败，' : '操作中断，已停止续期。')+error.message;
+    if (release) {
+      try { await exchange('disable'); } catch { /* Never retry with another page's revision. */ }
+    }
+    state = null;
+    recheck = action!=='read';
+  } finally {
+    busy = null;
+    render();
+    pump(recheck);
+  }
+}
+
+$('hold').onclick = () => {
+  if (!canHold()) return;
+  pendingHold = true;
+  pump();
+};
+$('disable').onclick = () => { if (owned) disarm(); };
+
+function release(input) {
+  if (pressed && pressed.input===input) {
+    pressed = null;
+    render();
+    pump();
+  }
+}
+function start(button, direction, input) {
+  if (!canJog()) return;
+  pressed = {button,direction,input,sent:false};
+  render();
+  pump();
+}
+for (const [button,direction] of [[$('negative'),-1],[$('positive'),1]]) {
+  button.oncontextmenu = e => e.preventDefault();
+  button.onpointerdown = e => {
+    if (!e.isPrimary || e.button!==0 || !canJog()) return;
+    button.setPointerCapture(e.pointerId);
+    start(button,direction,e.pointerId);
+  };
+  button.onpointermove = e => {
+    const r = button.getBoundingClientRect();
+    if (!e.buttons || e.clientX<r.left || e.clientX>=r.right || e.clientY<r.top || e.clientY>=r.bottom) release(e.pointerId);
+  };
+  button.onpointerleave = button.onpointerup = button.onpointercancel = button.onlostpointercapture = e => release(e.pointerId);
+  button.onkeydown = e => {
+    if (![' ','Enter'].includes(e.key)) return;
+    e.preventDefault();
+    if (!e.repeat) start(button,direction,e.key);
+  };
+  button.onkeyup = e => release(e.key);
+  button.onblur = () => { if (pressed?.button===button) release(pressed.input); };
+}
+document.addEventListener('visibilitychange',()=>document.hidden ? disarm() : pump(true));
+window.addEventListener('blur',disarm);
+window.addEventListener('pagehide',disarm);
+window.addEventListener('focus',()=>{ render(); pump(true); });
+window.addEventListener('keydown',e=>{ if (e.key==='Escape') disarm(); });
+render();
+pump(true);
+setInterval(()=>pump(true),200);
+</script>
+</html>

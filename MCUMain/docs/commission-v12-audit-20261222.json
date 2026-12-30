@@ -1,0 +1,76 @@
+{
+  "checked_at": "2026-12-22T23:07:52.083684+08:00",
+  "info": {
+    "ok": true,
+    "source": "can_readonly",
+    "bitrate": 1000000,
+    "api": 9,
+    "actuation": false,
+    "firmware": "commission-v12",
+    "timeout_setup": true,
+    "bench_six": true,
+    "lift_audit": true,
+    "bus_error": 0,
+    "estop": true,
+    "heartbeat_ms": 750
+  },
+  "audit": {
+    "ok": true,
+    "source": "timeout_setup",
+    "actuation": false,
+    "samples": 601,
+    "period_ms": 5,
+    "timeout_ticks": [
+      2000,
+      2000,
+      2000,
+      2000,
+      2000,
+      2000
+    ],
+    "start_deg": [
+      -8.58507,
+      -42.30658,
+      86.0252,
+      1.74657,
+      51.61008,
+      -55.98328
+    ],
+    "delta_deg": [
+      0.0,
+      1.74718,
+      0.03135,
+      -0.03972,
+      1.71504,
+      0.06519
+    ],
+    "pm_delta_deg": [
+      0.0,
+      1.74718,
+      0.03135,
+      -0.03972,
+      -1.71504,
+      0.06519
+    ],
+    "peak_deg_s": [
+      0.00017,
+      1.09283,
+      0.03688,
+      0.02484,
+      1.07234,
+      0.04166
+    ],
+    "min_dz_mm": 0.0,
+    "max_xy_mm": 0.05599,
+    "end_dz_mm": 4.99008,
+    "max_backstep_mm": 0.03787,
+    "estimated_free_arm_nm": [
+      0.0,
+      2.09473,
+      -0.97382,
+      0.00783,
+      -0.00021,
+      0.0
+    ]
+  }
+}

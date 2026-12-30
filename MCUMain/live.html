@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MicroPivot M6 · 数字孪生</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#edf2f5;color:#173046;font:15px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main {max-width:1300px;margin:auto;padding:24px}
+header,footer {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header {margin-bottom:20px}h1 {font-size:23px;margin:0}b {color:#057971}
+.live-links {display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px}
+.live-links a {text-decoration:none;color:#006d69}
+.live-links a:hover {text-decoration:underline}
+#badge {padding:7px 14px;color:#08665c;background:#cdeae3;border-radius:20px;font-weight:600}
+.grid {display:grid;grid-template-columns:1.14fr 1fr;gap:18px}
+section {min-width:0;background:white;border-radius:15px;overflow:hidden}
+figure {margin:0;position:relative;background:#152633;color:white}
+img {display:block;width:100%;aspect-ratio:4/3;cursor:grab;touch-action:none}
+aside {position:absolute;left:18px;top:16px;color:#81ebda;font-size:13px}
+button {background:#142939c9;border:1px solid #8092a2;color:white;padding:7px 12px;border-radius:8px;cursor:pointer;position:absolute;bottom:12px;right:12px}
+.pad {padding:18px 20px}
+h2 {font-size:17px;margin:0 0 12px}
+small,footer {font-size:13px;color:#526b7e}
+#pose {display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font:600 18px system-ui}
+#pose small {display:block;font-weight:400}
+table {width:100%;border-collapse:collapse;margin:12px 0 19px}
+th,td {padding:11px 2px;border-bottom:1px solid #dae3e9;text-align:right}
+th {font-size:13px;color:#526b7e;font-weight:500}
+th:first-child,td:first-child {text-align:left;font-weight:600}
+.notice {background:#fff2dc;color:#85511d;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.7}
+p {line-height:1.7}
+footer {margin:16px 0}
+.stale .grid {opacity:.35}
+.stale .grid img {visibility:hidden}
+.stale .grid aside {color:#fff}
+#diagnosis {margin:0 0 14px}
+#commissioning {background:#f8fbfc;border:1px solid #dbe6eb;border-radius:12px;padding:12px 16px;margin:0 0 14px}
+#commissioning strong {font-size:15px}
+#commissioning p {margin:5px 0 0;font-size:14px}
+#commissioning [data-issue] {color:#9d4110}
+#commissioning small {display:block;margin-top:5px}
+#wristArea a {color:#006d69;white-space:nowrap}
+#wristGeometry {overflow-wrap:anywhere}
+.stale #badge {color:#9a301f;background:#ffded6}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}main{padding:12px}.pad{padding:14px}table{font-size:13px}th{font-size:12px}}
+</style>
+<main class="stale" data-live>
+<header><h1>MicroPivot <b>M6</b>　数字孪生</h1><nav class="live-links" aria-label="本机功能"><a href="/axis-debug">单轴维修 · 只读</a><a href="#verifyArm">实机只读验证</a><a href="#localCamera">现场相机</a><a href="/replay" target="_blank" rel="noopener">慢动作仿真回放 ↗</a></nav><div id="badge">等待主控数据</div></header>
+<!--STOPBAR-->
+<div id="diagnosis" class="notice" role="status">正在读取主控和六轴反馈，暂不显示实机位置。</div>
+<div id="commissioning" hidden>
+  <strong id="boardMode">主控联调</strong>
+  <p id="wristStatus" hidden></p>
+  <p id="wristArea" hidden><span id="wristGeometry"></span>　<a href="#workcell">核对现场工作区 ↓</a></p>
+  <p id="postureStatus" hidden></p>
+  <p id="watchdogStatus"></p>
+  <small id="siteStatus"></small>
+</div>
+<!--VERIFY-->
+<!--CAMERA-->
+<!--LIFT-->
+<!--WORKSPACE-->
+<div class="grid">
+<section>
+<figure><img id="view" draggable="false" alt="机械臂实测关节角的 MuJoCo 镜像"><aside>实测姿态　/　半透明为预演</aside><button onclick="camera(105,-18,.62)">复位视角</button></figure>
+<div class="pad">
+<h2>末端位姿　<small id="tool"></small></h2>
+<div id="pose"></div>
+</div>
+</section>
+<section class="pad">
+<h2>六轴反馈</h2><small>输出轴编码器 · 角度按原工程方向换算</small>
+<table><thead><tr><th>轴</th><th>角度 °</th><th>rad/s</th><th>N·m</th><th>电机 °C</th><th>MOS °C</th><th>状态</th></tr></thead><tbody id="rows"></tbody></table>
+<h2>驱动器配置</h2>
+<p id="config"></p>
+<p class="notice" id="warning"></p>
+<p id="lease"></p>
+<small>实测电流不可用。工具长度、机械零位和方向仍需对照实物。末端位置由模型推算，不代表实际离桌距离。</small>
+</section>
+</div>
+<footer><span id="stamp"></span><span>拖动旋转 · 滚轮缩放 · 区域编辑与预演无电机输出</span></footer>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+let angles=[105,-18,.62],last=0;
+async function camera(a,e,d){
+ angles=[a%360,Math.min(-2,Math.max(-89,e)),Math.min(1.6,Math.max(.3,d))];
+ await fetch("/command",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(angles)});
+}
+const view=get("view");
+view.onpointerdown=e=>view.setPointerCapture(e.pointerId);
+view.onpointermove=e=>{if(view.hasPointerCapture(e.pointerId))camera(angles[0]-.4*e.movementX,angles[1]-.4*e.movementY,angles[2])};
+view.onwheel=e=>{e.preventDefault();camera(angles[0],angles[1],angles[2]+.0006*e.deltaY)};
+let issue="";
+function stale(reason){
+ if(reason!==undefined)issue=reason;
+ stopBar.offline();
+ document.querySelector("main").className="stale";
+ get("badge").textContent="数据中断 · 未确认驱动状态";
+ get("diagnosis").hidden=false;
+ get("commissioning").hidden=true;
+ get("watchdogStatus").textContent="";
+ get("siteStatus").textContent="";
+ get("diagnosis").textContent=issue==="usb_missing"
+   ?"未发现主控 USB 数据口。请检查主控直连电脑的数据线。J-Link 的串口不能提供六轴反馈。"
+   :issue==="can_read"
+   ?"主控已响应，CAN 查询失败。请保持驱动失能，检查驱动器通信条件和总线。"
+   :"未取得有效反馈。请检查主控 USB、固件身份和 CAN 连接。";
+ document.querySelector("figure aside").textContent="实测姿态不可用";
+ for(const id of ["pose","tool","rows","config","warning","lease","stamp"])get(id).replaceChildren();
+}
+function show(s){
+ issue="";
+ get("diagnosis").hidden=true;
+ document.querySelector("figure aside").textContent="实测姿态　/　半透明为预演";
+ stopBar.update(s);
+ window.dispatchEvent(new CustomEvent("m6-state",{detail:s}));
+ document.querySelector("main").className="";
+ get("badge").textContent=s.drive_state.every(x=>x===0)?"在线 · 六轴未使能":"在线 · 请检查驱动状态";
+ get("tool").textContent="基座系 · 工具 "+s.tool_mm+" mm";
+ get("lease").textContent=s.heartbeat_ms===750
+   ?"USB 心跳　停止接收 750 ms 后主控重新锁定工具设置。仅手动解锁的前台页面发送心跳。"
+   :"USB 心跳未确认 · 已禁用网页解锁";
+ get("pose").innerHTML=s.tcp.map((n,i)=>'<div><small>'+["X mm","Y mm","Z mm","Rx °","Ry °","Rz °"][i]+'</small>'+n.toFixed(2)+'</div>').join("");
+ get("rows").innerHTML=s.axes.map((a,i)=>'<tr>'+["J"+a.id,s.q_deg[i].toFixed(2),s.velocity_rad_s[i].toFixed(3),s.effort_nm[i].toFixed(3),a.motor_c,a.mos_c,["失能","使能"][s.drive_state[i]]||"异常 "+s.drive_state[i]].map(x=>'<td>'+x+'</td>').join("")+'</tr>').join("");
+ get("config").textContent="CAN 1 Mbps · ID 1–6　｜　模式 "+s.axes.map(a=>["","MIT","POS_VEL","VEL","PVT"][a.mode_id]||a.mode_id).join(" / ")+"　｜　减速比 "+s.axes.map(a=>a.ratio).join(" / ");
+ const ticks=s.axes.map(a=>a.timeout_ticks);
+ const wrist=s.firmware==="wrist-v13";
+ get("commissioning").hidden=!wrist && s.firmware!=="commission-v12";
+ get("boardMode").textContent=wrist?"J6 调试版 v13　·　网页仅监看与预演":"联调版 v12　·　无运动输出";
+ get("wristStatus").hidden=!wrist;
+ get("wristArea").hidden=!wrist;
+ get("postureStatus").hidden=true;
+ if(wrist){
+   const w=s.wrist_geometry,g=w?.geometry;
+   let message="J6 扫掠未核算，请核对主控、裸座位姿和工作区。";
+   if(w?.status==="no_workcell")message="尚无实测边界，无法核算 J6 往返时与桌面、工装的间隙。";
+   else if(w?.actuation===false&&w.motion_permitted===false&&s.zone_config_ok===true&&
+       s.zone_revision&&s.zone_revision===w.revision&&Number.isFinite(g?.clearance_mm)&&
+       typeof g.link==="string"&&typeof g.zone==="string"&&
+       ((w.status==="model_clear"&&g.ok===true&&g.clearance_mm>0)||
+        (w.status==="restricted"&&g.ok===false&&g.clearance_mm<=0))){
+     const area=g.zone==="bounds"?"工作区边界":g.zone;
+     message="J6 往返模型"+(g.ok?"未检出越界":"受限")+"，"+g.link+" 与"+area+
+       "的最小模型余量 "+g.clearance_mm.toFixed(2)+" mm。未核实线缆及实际净空，无运动许可。";
+   }
+   get("wristGeometry").textContent=message;
+   const pose=s.posture;
+   get("postureStatus").hidden=!pose;
+   if(pose){
+     const note=pose.near_singularity?"　·　模型接近奇异位形，部分方向的末端运动受限。无需将手臂竖直。":"";
+     get("postureStatus").textContent="J6 轴线与竖直向上夹角 "+pose.j6_from_up_deg.toFixed(1)+"°　·　裸座沿自身轴线旋转，不能靠 J6 抬高末端"+note;
+     get("postureStatus").toggleAttribute("data-issue",pose.near_singularity);
+   }
+   const barriers=[];
+   if(s.wrist_phase==="done")barriers.push("本次启动的试验已结束");
+   if(s.drive_state.some(x=>x!==0))barriers.push("驱动未全部失能");
+   if(!s.estop)barriers.push("工具设置未锁定");
+   if(!s.zone_config_ok || !s.zone_revision)barriers.push("工作区未保存");
+   if(s.tool_mm!==0 || s.tool?.id!==0 || s.tool?.mass_g!==null || s.tool?.tcp?.some(x=>x!==0))barriers.push("需要裸快换座");
+   if(s.tcp[2]<=20)barriers.push("模型 Z "+s.tcp[2].toFixed(1)+" mm ≤ 20 mm，主控拒绝上力");
+   if(ticks.some(v=>v!==2000))barriers.push("超时配置不符");
+   get("wristStatus").toggleAttribute("data-issue",barriers.length>0);
+   get("wristStatus").textContent=(barriers.length?barriers.join("。")+"。":"")+"J6 仅限本机卸载试验。主控无法判断离桌间隙，快换座接触支撑时禁止点动。";
+ }
+ if(!get("commissioning").hidden){
+   const missing=ticks.flatMap((v,i)=>v===0?["J"+(i+1)]:[]);
+   const other=ticks.flatMap((v,i)=>v!==0&&v!==2000?["J"+(i+1)]:[]);
+   const issues=[];
+   if(missing.length)issues.push(missing.join("、")+" 未启用 CAN 超时");
+   if(other.length)issues.push(other.join("、")+" 与 100 ms 设置不符");
+   get("watchdogStatus").toggleAttribute("data-issue",issues.length>0);
+   get("watchdogStatus").textContent=issues.length?issues.join("。")+"。保持失能，重新核对驱动配置。":
+     "六轴 CAN 超时均为 100 ms。驱动重新上电后须复查，页面不会自动写入。";
+   const region=s.zone_config_ok?(s.zone_revision?"工作区已保存到本机":"工作区未设置"):"工作区读取异常";
+   get("siteStatus").textContent=region+"　·　独立断电和支撑承重均无主控反馈　·　超时回读无法确认实际停机时间";
+ }
+ const timeout=ticks.every(v=>v===ticks[0]) ? "六轴均为 "+ticks[0]/20+" ms" : ticks.map(v=>v/20).join(" / ")+" ms";
+ get("warning").textContent=(s.firmware==="commission-v12"?"联调 v12 · 无运动输出　":"")+"CAN 超时　"+timeout+"（"+ticks.join(" / ")+" 计数）"+
+   (ticks.some(v=>!v)?"　超时值为 0 的电机不可依赖通信超时自动失能。":
+     "　仅使能时生效，实际停机行为未验证。电机重新上电后请复核。");
+ get("stamp").textContent="上次读取 "+new Date().toLocaleTimeString()+"　·　主控与 MuJoCo 位置差 "+s.fk_error_mm.toFixed(5)+" mm";
+ last=Date.now()
+}
+async function poll(){
+ try{
+  if(!document.hidden){
+   const generation=stopBar.generation;
+   const started=performance.now();
+   const s=await (await fetch("/state",{signal:AbortSignal.timeout(1500)})).json();
+   if(!s.ok||performance.now()-started>=1500){stale(s.error||"timeout");return}
+   if(generation===stopBar.generation&&!stopBar.pending)show(s);
+   const img=await (await fetch("/view",{signal:AbortSignal.timeout(1000)})).blob(),old=view.src;
+   view.src=URL.createObjectURL(img);
+   if(old)URL.revokeObjectURL(old);
+  }
+ }catch{stale("connection")}
+ finally{setTimeout(poll,document.hidden?500:issue?1000:120)}
+}
+setInterval(()=>{if(Date.now()-last>1500)stale()},500);
+poll();
+</script>
+</html>

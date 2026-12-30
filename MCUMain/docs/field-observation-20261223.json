@@ -1,0 +1,13 @@
+{
+  "reference_from_time": "2026-12-23T11:56:46.908667+08:00",
+  "source": "现场人员口述，按同一底板基准和测量单姿态作近似比较，未同步采样",
+  "approximate": true,
+  "a_mm": 97,
+  "b_mm": 148,
+  "c_mm": null,
+  "instrument_division_mm": null,
+  "tab_description": "拨片目前没有朝向底座，大概在 10 点钟方向",
+  "clock_hour": 10,
+  "view": "从桌面照片的另一侧侧视",
+  "base_hour_in_view": null
+}

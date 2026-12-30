@@ -1,0 +1,834 @@
+{
+  "note": "实机只读部分为 12 月 23 日现场反馈，simulation 为使用同一姿态快照在 MuJoCo 中执行的单轴请求和应答。",
+  "live": {
+    "ok": true,
+    "source": "can_readonly",
+    "actuation": false,
+    "motion_permitted": false,
+    "control": "readonly",
+    "axes": [
+      {
+        "id": 1,
+        "q_deg": -18.88531,
+        "velocity_rad_s": -0.00244,
+        "effort_nm": -0.03419,
+        "current_a": null,
+        "drive_state": 0,
+        "timeout_ticks": 2000,
+        "mode_id": 1,
+        "mos_c": 28,
+        "motor_c": 25
+      },
+      {
+        "id": 2,
+        "q_deg": -63.33374,
+        "velocity_rad_s": -0.00244,
+        "effort_nm": -0.08889,
+        "current_a": null,
+        "drive_state": 0,
+        "timeout_ticks": 2000,
+        "mode_id": 1,
+        "mos_c": 27,
+        "motor_c": 24
+      },
+      {
+        "id": 3,
+        "q_deg": 47.69975,
+        "velocity_rad_s": -0.00244,
+        "effort_nm": 0.03419,
+        "current_a": null,
+        "drive_state": 0,
+        "timeout_ticks": 2000,
+        "mode_id": 1,
+        "mos_c": 27,
+        "motor_c": 24
+      },
+      {
+        "id": 4,
+        "q_deg": 3.42511,
+        "velocity_rad_s": -0.00733,
+        "effort_nm": -0.00244,
+        "current_a": null,
+        "drive_state": 0,
+        "timeout_ticks": 2000,
+        "mode_id": 1,
+        "mos_c": 25,
+        "motor_c": 24
+      },
+      {
+        "id": 5,
+        "q_deg": 70.33576,
+        "velocity_rad_s": -0.00733,
+        "effort_nm": 0.00244,
+        "current_a": null,
+        "drive_state": 0,
+        "timeout_ticks": 2000,
+        "mode_id": 1,
+        "mos_c": 26,
+        "motor_c": 23
+      },
+      {
+        "id": 6,
+        "q_deg": -54.25217,
+        "velocity_rad_s": -0.00733,
+        "effort_nm": -0.00733,
+        "current_a": null,
+        "drive_state": 0,
+        "timeout_ticks": 2000,
+        "mode_id": 1,
+        "mos_c": 26,
+        "motor_c": 23
+      }
+    ],
+    "selected": null,
+    "mode": "readonly",
+    "target_deg": null,
+    "revision": 0,
+    "reason": "live_readonly",
+    "limits_deg": [
+      [
+        -180.0,
+        180.0
+      ],
+      [
+        -75.0,
+        75.0
+      ],
+      [
+        -120.0,
+        120.0
+      ],
+      [
+        -180.0,
+        180.0
+      ],
+      [
+        -90.0,
+        90.0
+      ],
+      [
+        -180.0,
+        180.0
+      ]
+    ]
+  },
+  "simulation": [
+    {
+      "ms": 0,
+      "request": null,
+      "response": {
+        "ok": true,
+        "source": "mujoco",
+        "actuation": false,
+        "motion_permitted": false,
+        "control": "simulation",
+        "axes": [
+          {
+            "id": 1,
+            "q_deg": -18.92318,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 2,
+            "q_deg": -63.394740000000006,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 3,
+            "q_deg": 47.70926,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 4,
+            "q_deg": 3.4341900000000005,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 5,
+            "q_deg": 70.40859,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 6,
+            "q_deg": -54.23528,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          }
+        ],
+        "selected": null,
+        "mode": "disabled",
+        "target_deg": null,
+        "revision": 515043910,
+        "reason": null,
+        "limits_deg": [
+          [
+            -180.0,
+            180.0
+          ],
+          [
+            -75.0,
+            75.0
+          ],
+          [
+            -120.0,
+            120.0
+          ],
+          [
+            -180.0,
+            180.0
+          ],
+          [
+            -90.0,
+            90.0
+          ],
+          [
+            -180.0,
+            180.0
+          ]
+        ]
+      }
+    },
+    {
+      "ms": 0,
+      "request": {
+        "axis": 2,
+        "revision": 515043910,
+        "action": "hold"
+      },
+      "response": {
+        "ok": true,
+        "source": "mujoco",
+        "actuation": false,
+        "motion_permitted": false,
+        "control": "simulation",
+        "axes": [
+          {
+            "id": 1,
+            "q_deg": -18.92318,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 2,
+            "q_deg": -63.394740000000006,
+            "velocity_rad_s": 0.0,
+            "effort_nm": -1.4777348155803338e-05,
+            "current_a": null,
+            "drive_state": 1,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 3,
+            "q_deg": 47.70926,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 4,
+            "q_deg": 3.4341900000000005,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 5,
+            "q_deg": 70.40859,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 6,
+            "q_deg": -54.23528,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          }
+        ],
+        "selected": 2,
+        "mode": "hold",
+        "target_deg": -63.39474105834961,
+        "revision": 515043911,
+        "reason": null,
+        "limits_deg": [
+          [
+            -180.0,
+            180.0
+          ],
+          [
+            -75.0,
+            75.0
+          ],
+          [
+            -120.0,
+            120.0
+          ],
+          [
+            -180.0,
+            180.0
+          ],
+          [
+            -90.0,
+            90.0
+          ],
+          [
+            -180.0,
+            180.0
+          ]
+        ]
+      }
+    },
+    {
+      "ms": 0,
+      "request": {
+        "axis": 2,
+        "revision": 515043911,
+        "action": "jog",
+        "direction": 1
+      },
+      "response": {
+        "ok": true,
+        "source": "mujoco",
+        "actuation": false,
+        "motion_permitted": false,
+        "control": "simulation",
+        "axes": [
+          {
+            "id": 1,
+            "q_deg": -18.92318,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 2,
+            "q_deg": -63.394740000000006,
+            "velocity_rad_s": 0.0,
+            "effort_nm": -1.4777348155803338e-05,
+            "current_a": null,
+            "drive_state": 1,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 3,
+            "q_deg": 47.70926,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 4,
+            "q_deg": 3.4341900000000005,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 5,
+            "q_deg": 70.40859,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 6,
+            "q_deg": -54.23528,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          }
+        ],
+        "selected": 2,
+        "mode": "jog",
+        "target_deg": -63.39474105834961,
+        "revision": 515043912,
+        "reason": null,
+        "limits_deg": [
+          [
+            -180.0,
+            180.0
+          ],
+          [
+            -75.0,
+            75.0
+          ],
+          [
+            -120.0,
+            120.0
+          ],
+          [
+            -180.0,
+            180.0
+          ],
+          [
+            -90.0,
+            90.0
+          ],
+          [
+            -180.0,
+            180.0
+          ]
+        ]
+      }
+    },
+    {
+      "ms": 200,
+      "request": {
+        "axis": 2,
+        "revision": 515043912,
+        "action": "refresh"
+      },
+      "response": {
+        "ok": true,
+        "source": "mujoco",
+        "actuation": false,
+        "motion_permitted": false,
+        "control": "simulation",
+        "axes": [
+          {
+            "id": 1,
+            "q_deg": -18.92318,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 2,
+            "q_deg": -63.20930302580038,
+            "velocity_rad_s": 0.016508126274241718,
+            "effort_nm": -0.027779693127740757,
+            "current_a": null,
+            "drive_state": 1,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 3,
+            "q_deg": 47.70926,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 4,
+            "q_deg": 3.4341900000000005,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 5,
+            "q_deg": 70.40859,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 6,
+            "q_deg": -54.23528,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          }
+        ],
+        "selected": 2,
+        "mode": "jog",
+        "target_deg": -63.194740295410156,
+        "revision": 515043912,
+        "reason": null,
+        "limits_deg": [
+          [
+            -180.0,
+            180.0
+          ],
+          [
+            -75.0,
+            75.0
+          ],
+          [
+            -120.0,
+            120.0
+          ],
+          [
+            -180.0,
+            180.0
+          ],
+          [
+            -90.0,
+            90.0
+          ],
+          [
+            -180.0,
+            180.0
+          ]
+        ]
+      }
+    },
+    {
+      "ms": 400,
+      "request": {
+        "axis": 2,
+        "revision": 515043912,
+        "action": "stop"
+      },
+      "response": {
+        "ok": true,
+        "source": "mujoco",
+        "actuation": false,
+        "motion_permitted": false,
+        "control": "simulation",
+        "axes": [
+          {
+            "id": 1,
+            "q_deg": -18.92318,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 2,
+            "q_deg": -63.00930279694884,
+            "velocity_rad_s": 0.016508752102435367,
+            "effort_nm": -0.23113997828670563,
+            "current_a": null,
+            "drive_state": 1,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 3,
+            "q_deg": 47.70926,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 4,
+            "q_deg": 3.4341900000000005,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 5,
+            "q_deg": 70.40859,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 6,
+            "q_deg": -54.23528,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          }
+        ],
+        "selected": 2,
+        "mode": "hold",
+        "target_deg": -63.00930404663086,
+        "revision": 515043913,
+        "reason": null,
+        "limits_deg": [
+          [
+            -180.0,
+            180.0
+          ],
+          [
+            -75.0,
+            75.0
+          ],
+          [
+            -120.0,
+            120.0
+          ],
+          [
+            -180.0,
+            180.0
+          ],
+          [
+            -90.0,
+            90.0
+          ],
+          [
+            -180.0,
+            180.0
+          ]
+        ]
+      }
+    },
+    {
+      "ms": 600,
+      "request": {
+        "axis": 2,
+        "revision": 515043913,
+        "action": "disable"
+      },
+      "response": {
+        "ok": true,
+        "source": "mujoco",
+        "actuation": false,
+        "motion_permitted": false,
+        "control": "simulation",
+        "axes": [
+          {
+            "id": 1,
+            "q_deg": -18.92318,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 2,
+            "q_deg": -63.00930404276612,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 3,
+            "q_deg": 47.70926,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 4,
+            "q_deg": 3.4341900000000005,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 5,
+            "q_deg": 70.40859,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          },
+          {
+            "id": 6,
+            "q_deg": -54.23528,
+            "velocity_rad_s": 0.0,
+            "effort_nm": 0.0,
+            "current_a": null,
+            "drive_state": 0,
+            "timeout_ticks": null,
+            "mode_id": null,
+            "motor_c": null,
+            "mos_c": null
+          }
+        ],
+        "selected": null,
+        "mode": "disabled",
+        "target_deg": null,
+        "revision": 515043914,
+        "reason": "disabled",
+        "limits_deg": [
+          [
+            -180.0,
+            180.0
+          ],
+          [
+            -75.0,
+            75.0
+          ],
+          [
+            -120.0,
+            120.0
+          ],
+          [
+            -180.0,
+            180.0
+          ],
+          [
+            -90.0,
+            90.0
+          ],
+          [
+            -180.0,
+            180.0
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "note": "info 是 2026-12-23 06:17 实机升级后的回复，legacy 是当天 06:06 旧版实机故障。synthetic 来自固件 C 代码注入测试，不能用于推断现场故障原因。",
+  "info": {
+    "ok": true,
+    "source": "can_readonly",
+    "bitrate": 1000000,
+    "api": 9,
+    "actuation": true,
+    "firmware": "wrist-v13",
+    "wrist_axis": 6,
+    "wrist_phase": "locked",
+    "timeout_setup": true,
+    "bench_six": true,
+    "lift_audit": true,
+    "bench_cycle19": true,
+    "bench_feedback_detail": true,
+    "bus_error": 0,
+    "estop": true,
+    "heartbeat_ms": 750
+  },
+  "legacy": {
+    "ok": false,
+    "source": "can_readonly",
+    "actuation": false,
+    "error": "feedback",
+    "id": 1,
+    "cycle": 118,
+    "rc": -5
+  },
+  "synthetic": [
+    {
+      "ok": false,
+      "source": "can_readonly",
+      "actuation": false,
+      "error": "feedback",
+      "id": 1,
+      "cycle": 118,
+      "rc": -5,
+      "step": 1,
+      "reg": "XOUT",
+      "reason": "q_delta_deg",
+      "value": -0.2,
+      "limit": 0.15000001,
+      "elapsed_us": 480,
+      "q0_rad": 0.0,
+      "pm0_rad": 0.007
+    },
+    {
+      "ok": false,
+      "source": "can_readonly",
+      "actuation": false,
+      "error": "feedback",
+      "id": 1,
+      "cycle": 118,
+      "rc": -5,
+      "step": 2,
+      "reg": "STATUS",
+      "reason": "pm_delta_deg",
+      "value": 0.25000003,
+      "limit": 0.15000001,
+      "elapsed_us": 720,
+      "q0_rad": 0.0,
+      "pm0_rad": 0.007
+    },
+    {
+      "ok": false,
+      "source": "can_readonly",
+      "actuation": false,
+      "error": "feedback",
+      "id": 1,
+      "cycle": 118,
+      "rc": -5,
+      "step": 13,
+      "reg": "STATUS",
+      "reason": "velocity_rad_s",
+      "value": 0.06,
+      "limit": 0.05,
+      "elapsed_us": 3360,
+      "q0_rad": 0.0,
+      "pm0_rad": 0.007
+    }
+  ]
+}

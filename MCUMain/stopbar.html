@@ -1,0 +1,178 @@
+<style>
+  #stopBar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #fff;
+    border: 1px solid #ced9de;
+    box-shadow: 0 3px 12px #2034430a;
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+  #stopBar[data-locked] { background: #fff5f2; border-color: #edb3aa; }
+  #stopBar[data-locked] strong { color: #a02420; }
+  #stopBar strong { font-size: 16px; }
+  #stopBar small { display: block; margin-top: 3px; color: #4c5e6a; line-height: 1.5; }
+  #stopBar button {
+    position: static;
+    font: 650 15px system-ui, sans-serif;
+    padding: 10px 15px;
+    background: white;
+    color: #263d4a;
+    border: 1px solid #b4c3cd;
+    white-space: nowrap;
+    min-height: 46px;
+  }
+  #stopBar #estop {
+    background: #bf251e;
+    color: white;
+    font-size: 17px;
+    border-color: #a0261f;
+    letter-spacing: .02em;
+    min-height: 52px;
+    padding-inline: 20px;
+  }
+  #stopBar #estop:hover { background: #a11b14; }
+  #stopBar kbd { font: 600 13px system-ui; padding: 2px 5px; border: 1px solid #ffffff90; border-radius: 4px; margin-left: 8px; }
+  #unlock { margin-left: auto; }
+  main button:disabled { opacity: .45; cursor: not-allowed; }
+  @media (max-width: 710px) {
+    #stopBar { flex-wrap: wrap; gap: 8px; padding: 10px; }
+    #stopBar div { order: 3; width: 100%; }
+    #stopBar #estop { flex: 1; padding-inline: 7px; }
+    #stopBar strong { font-size: 15px; }
+  }
+</style>
+<div id="stopBar">
+  <button id="estop" aria-keyshortcuts="Escape"><span id="stopLabel"></span><kbd>Esc</kbd></button>
+  <div>
+    <strong role="alert" id="latchStatus">等待连接</strong>
+    <small id="stopNote"></small>
+  </div>
+  <button id="unlock" disabled>手动解锁</button>
+</div>
+<script>
+  const stopBar = (() => {
+    const live = document.querySelector("main").hasAttribute("data-live");
+    const bar = document.getElementById("stopBar");
+    const lock = document.getElementById("estop");
+    const unlock = document.getElementById("unlock");
+    const status = document.getElementById("latchStatus");
+    if (live) unlock.textContent = "解锁工具设置";
+    document.getElementById("stopLabel").textContent = live ? "主控锁定" : "软件急停";
+    document.getElementById("stopNote").textContent = live
+      ? "此按钮仅锁定工具设置，无法制动或断电。独立断电和机械支撑状态无法从主控读取。"
+      : "仅作用于本页仿真。急停会取消轨迹，手动解锁后仍需重新发送运动指令。";
+    let generation = 0, pending = "", last = 0, failed = "";
+    let ownsLease = false, sendingHeartbeat = false;
+    async function heartbeat() {
+      if (!live || !ownsLease || pending || sendingHeartbeat) return;
+      if (document.hidden || Date.now() - last > 550) {
+        ownsLease = false;
+        return;
+      }
+      const id = generation;
+      sendingHeartbeat = true;
+      try {
+        const r = await fetch("/command", {
+          method: "POST", headers: {"Content-Type":"application/json"},
+          body: JSON.stringify("heartbeat"), signal: AbortSignal.timeout(400)
+        });
+        const reply = await r.json();
+        if (!r.ok || reply.ok !== true || reply.source !== "can_readonly" || reply.heartbeat_ms !== 750)
+          throw Error();
+      } catch {
+        if (generation === id) offline();
+      } finally {
+        sendingHeartbeat = false;
+      }
+    }
+    if (live) {
+      setInterval(heartbeat, 150);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) ownsLease = false;
+      });
+    }
+    function display(text, blocked, canReset = false) {
+      if (status.textContent !== text) status.textContent = text;
+      bar.toggleAttribute("data-locked", blocked);
+      unlock.disabled = !canReset;
+      if (!live) {
+        document.querySelectorAll("main .grid button:not(.camera button, #clearFault), .stop")
+          .forEach(b => b.disabled = blocked);
+      }
+    }
+    function offline() {
+      window.dispatchEvent(new CustomEvent("m6-state",{detail:null}));
+      ownsLease = false;
+      last = 0;
+      if (!pending) display("通信中断 · 锁定状态未确认", true);
+    }
+    function update(s) {
+      if (pending) return;
+      if (!s.ok || typeof s.estop !== "boolean" || s.source !== (live ? "can_readonly" : "mujoco"))
+        return offline();
+      last = Date.now();
+      if (s.estop) {
+        ownsLease = false;
+        const ready = live ? s.heartbeat_ms === 750 && s.drive_state.length === 6 && s.drive_state.every(x => x === 0) : s.mode === "idle";
+        const wait = live ? "请检查驱动状态" : s.mode === "fault" ? "请先排除并清除故障" : "等待稳定";
+        if (failed === "estop") failed = "";
+        const text = live ? "主控已确认软件锁定" : "软件急停已锁定";
+        display(text + (!ready ? " · " + wait : failed ? " · 解锁未确认" : ""), true, ready);
+      } else if (failed === "estop") {
+        display("锁定未生效 · 请重试", true);
+      } else {
+        failed = "";
+        display(live ? (ownsLease ? "主控未锁定 · 本页发送心跳" : "主控未锁定 · 本页未发送心跳") : "仿真急停未触发", false);
+      }
+    }
+    async function request(command) {
+      if (pending === "estop" || (command === "reset-estop" && (pending || unlock.disabled))) return;
+      if (command === "reset-estop" && !confirm(live
+        ? "确认解除主控软件锁定？仅恢复工具坐标设置，六轴不会使能。"
+        : "确认解除仿真急停？已取消的轨迹不会继续。")) return;
+      const id = ++generation;
+      ownsLease = false;
+      pending = command;
+      const stop = command === "estop";
+      display(stop ? "正在请求锁定 · 等待确认" : "正在请求解锁 · 等待确认", true);
+      try {
+        const response = await fetch("/command", {
+          method: "POST", headers: {"Content-Type":"application/json"},
+          body: JSON.stringify(command), signal: AbortSignal.timeout(4000)
+        });
+        const reply = await response.json();
+        if (generation !== id) return;
+        if (!response.ok || !reply.ok || reply.estop !== stop ||
+            reply.source !== (live ? "can_readonly" : "mujoco")) throw Error();
+        ownsLease = live && !stop && !document.hidden;
+        last = Date.now();
+        failed = "";
+        display(stop ? "已确认锁定 · 正在读取状态" : "已确认解锁 · 正在读取状态", true);
+      } catch {
+        if (generation !== id) return;
+        failed = command;
+        display(stop ? "锁定未确认 · 请检查连接" : "解锁未确认 · 请检查连接", true);
+      } finally {
+        if (generation === id) {
+          generation++;
+          pending = "";
+        }
+      }
+    }
+    lock.onclick = () => request("estop");
+    unlock.onclick = () => request("reset-estop");
+    window.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      if (!e.repeat) request("estop");
+    }, true);
+    setInterval(() => { if (Date.now() - last > 1800) offline(); }, 400);
+    return { update, offline, get ownsLease() { return ownsLease; }, get pending() { return pending; }, get generation() { return generation; } };
+  })();
+</script>

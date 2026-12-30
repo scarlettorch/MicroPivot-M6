@@ -1,0 +1,8 @@
+{
+  "name": "desk_level_50",
+  "station": "3eca5275db8349f69c56a0863d9ad514",
+  "tool": "bare",
+  "xyz_mm": [0, -130, 50],
+  "rpy_deg": [180, 0, -166],
+  "duration_s": 9
+}

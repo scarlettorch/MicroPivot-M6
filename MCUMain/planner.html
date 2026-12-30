@@ -1,0 +1,440 @@
+<style>
+  #planner {
+    --edge: #dce5e9;
+    --muted: #526b7e;
+    --accent: #00766e;
+    margin: 16px 0;
+    padding: 20px;
+    font: 14px/1.5 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    border: 1px solid var(--edge);
+  }
+  #planner [hidden] { display: none !important; }
+  #planner .columns { display: grid; grid-template-columns: 2fr 3fr; gap: 24px; }
+  #planner .columns > div { min-width: 0; }
+  #planner .columns > div + div { padding-left: 24px; border-left: 1px solid var(--edge); }
+  #planner .pair { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+  #planner .pair > :first-child { flex: 1; }
+  #planner h2 { font-size: 17px; margin: 0; white-space: nowrap; }
+  #planner small, #planner p, #planner label { font-size: 13px; color: var(--muted); }
+  #planner p { margin: 9px 0; line-height: 1.6; overflow-wrap: anywhere; }
+  #planner .hint { padding: 9px 12px; border-radius: 8px; background: #eef4f6; }
+  #planner button, #planner select, #planner input {
+    position: static;
+    background: white;
+    color: #173046;
+    padding: 7px 10px;
+    min-height: 36px;
+    border: 1px solid #c6d4dc;
+    border-radius: 8px;
+    font: 14px system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    min-width: 0;
+  }
+  #planner button { font-weight: 600; cursor: pointer; white-space: nowrap; }
+  #planner button:hover:not(:disabled) { border-color: var(--accent); }
+  #planner button:disabled { cursor: not-allowed; }
+  #planner .primary { color: white; background: var(--accent); border-color: var(--accent); padding-inline: 18px; }
+  #planner .fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 10px 0; }
+  #planner .duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #planner input:not([type=radio]), #planner select { margin-top: 4px; width: 100%; background: #f7fafb; }
+  #planner input[type=number] { text-align: right; padding-inline: 6px; }
+  #planner input[type=radio] { min-height: 0; width: 16px; height: 16px; vertical-align: middle; accent-color: var(--accent); }
+  #planner :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #planner [role=status] { color: var(--accent); margin-bottom: 0; }
+  #planner p.issue { color: #a23e22; }
+  #planner #planAxial { grid-template-columns: minmax(0,1fr); }
+  #planner td small { display: none; }
+  #planResults { margin-top: 16px; border-top: 1px solid var(--edge); padding-top: 6px; }
+  #planner .scroll { overflow-x: auto; margin: 10px 0; }
+  #planner table { width: 100%; min-width: 500px; margin: 0; font-size: 14px; }
+  #planner td, #planner th { padding: 8px; }
+  #planner tr:has(:checked) { background: #e4f5f2; color: #00675d; }
+  #planner tbody tr { cursor: pointer; }
+  #planner #planText { font: 13px monospace; text-align: left; }
+  @media (max-width: 840px) {
+    #planner { padding: 14px; }
+    #planner .columns { grid-template-columns: 1fr; gap: 18px; }
+    #planner .columns > div + div { border: 0; border-top: 1px solid var(--edge); padding: 14px 0 0; }
+  }
+  @media (max-width: 600px) {
+    #planner table, #planner tbody { display: block; min-width: 0; }
+    #planner thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    #planner tbody tr {
+      display: grid;
+      grid-template-columns: 44px repeat(3,minmax(0,1fr));
+      gap: 2px;
+      padding: 6px 4px;
+      border-top: 1px solid var(--edge);
+    }
+    #planner td { border: 0; padding: 2px; font-size: 13px; }
+    #planner td:first-child { grid-row: span 2; align-self: center; }
+    #planner td small { display: block; font-size: 11px; }
+    #planner #planResults .pair > small { flex: 1 1 100%; }
+    #planner #planResults button { flex: 1; }
+  }
+  @media (max-width: 400px) {
+    #planner .fields { gap: 6px; }
+    #planner input[type=number] { font-size: 13px; padding-inline: 3px; }
+  }
+</style>
+<section id="planner" aria-label="工具参数与位姿预演">
+  <div class="columns">
+    <div id="planEditor">
+      <div class="pair">
+        <h2>工具参数</h2>
+        <button id="planRead" disabled>读取当前工具</button>
+      </div>
+      <p class="hint" id="planActive">等待工具反馈</p>
+      <label>安装面至 TCP
+        <select id="planToolMode">
+          <option value="length">沿工具轴设置长度</option>
+          <option value="profile">编号与六维偏移</option>
+        </select>
+      </label>
+      <div id="planSimple">
+        <div class="fields" id="planAxial"></div>
+        <p>范围 0–80 mm。应用长度会清除原工具编号、偏转和质量。</p>
+      </div>
+      <div id="planProfile" hidden>
+        <div class="fields duo" id="planMeta"></div>
+        <div class="fields" id="planOffset"></div>
+        <p>按安装面坐标系输入，Z ≥ 0，总偏移 ≤ 80 mm。质量只作记录。</p>
+      </div>
+      <div class="pair">
+        <small id="planPermit">等待读取状态</small>
+        <button id="planApply" disabled>应用工具参数</button>
+      </div>
+      <p id="planToolStatus" role="status"></p>
+    </div>
+    <div id="planTarget">
+      <div class="pair">
+        <h2>位姿预演</h2>
+        <button id="planCurrent" disabled>读取当前位姿</button>
+      </div>
+      <p class="hint">目标为基座系 TCP，按已应用的工具计算。只求解，不执行运动。未检查碰撞或净空。</p>
+      <div class="fields" id="planPosition"></div>
+      <div class="fields duo">
+        <label>目标朝向
+          <select id="planOrient">
+            <option value="keep">保持当前朝向</option>
+            <option value="rpy">指定 RPY</option>
+            <option value="tilt">从竖直向下倾斜</option>
+          </select>
+        </label>
+        <div id="planDistance"></div>
+      </div>
+      <div class="fields" id="planAngles" hidden></div>
+      <div id="planIncline" hidden>
+        <div class="fields" id="planTiltAngles"></div>
+        <p>倾角 0° 指向下方。方位从基座 +X 朝 +Y 计，自转绕工具 +Z。</p>
+      </div>
+      <p>接近距离 0–80 mm。大于 0 时先到预备点，再沿目标工具 +Z 直线接近。</p>
+      <div class="pair">
+        <small id="planAvailability">等待反馈</small>
+        <button id="planPreview" class="primary" disabled>预演并求逆解</button>
+      </div>
+      <p id="planStatus" role="status"></p>
+    </div>
+  </div>
+  <div id="planResults" hidden>
+    <p id="planLine" class="hint"></p>
+    <p id="planEntry" hidden></p>
+    <p id="planGoal"></p>
+    <div class="scroll">
+      <table aria-label="目标关节角候选解，单位度">
+        <thead><tr><th>逆解</th><th>J1 °</th><th>J2 °</th><th>J3 °</th><th>J4 °</th><th>J5 °</th><th>J6 °</th></tr></thead>
+        <tbody id="planRows"></tbody>
+      </table>
+    </div>
+    <div class="pair">
+      <small>选择终点关节角不会更改直线预演。关节插补不保证沿预演路径运动。</small>
+      <button id="planCopy" disabled>复制关节角</button>
+      <button id="planUse" hidden disabled>填入仿真关节</button>
+    </div>
+    <input id="planText" aria-label="所选逆解" readonly>
+    <p id="planAction" role="status"></p>
+  </div>
+</section>
+<script>
+(() => {
+  const root = document.getElementById("planner");
+  const live = root.closest("main").hasAttribute("data-live");
+  const el = name => root.querySelector("#plan" + name);
+  const vec = v => Array.isArray(v) && v.length === 6 && v.every(Number.isFinite);
+  const fmt = v => v.map(x => +x.toFixed(3)).join(" / ");
+  const signature = s => JSON.stringify([s.api, s.tool_mm, s.tool]);
+  const near = (a,b) => a.every((v,i) => Math.abs(v - b[i]) <= 0.2);
+  const note = (id, message="", error=false) => {
+    el(id).textContent = message;
+    el(id).classList.toggle("issue",error);
+  };
+  function field(group, name, title, min, max, initial=0, step="any") {
+    const label = document.createElement("label"), input = document.createElement("input");
+    label.textContent = title;
+    Object.assign(input, {type:"number", id:"plan"+name, min, max, step, value:initial, required:initial !== ""});
+    label.append(input);
+    el(group).append(label);
+    return input;
+  }
+  const length = field("Axial","Length","长度 mm",0,80);
+  const id = field("Meta","Id","工具编号",0,65535,0,1);
+  const mass = field("Meta","Mass","质量 g · 可空",0,3e38,"");
+  const offset = ["X","Y","Z","Rx","Ry","Rz"].map((axis,i) =>
+    field("Offset",["Tx","Ty","Tz","Trx","Try","Trz"][i],axis+(i<3?" mm":" °"),
+      i===2 ? 0 : i<3 ? -80 : -180, i<3 ? 80 : 180));
+  const xyz = ["X","Y","Z"].map(axis => field("Position",axis,axis+" mm",-1000,1000));
+  const rpy = ["Rx","Ry","Rz"].map(axis => field("Angles",axis,axis+" °",-180,180));
+  const tilt = [field("TiltAngles","Tilt","倾角 °",0,180),field("TiltAngles","Az","方位 °",-360,360),
+                field("TiltAngles","Spin","自转 °",-360,360)];
+  const distance = field("Distance","Approach","接近距离 mm",0,80);
+  const toolMode = el("ToolMode"), orient = el("Orient");
+  const fill = (inputs, values) => inputs.forEach((input,i) => input.value = values[i]);
+  el("Use").hidden = false;
+  if (live) el("Use").textContent = "填入孪生目标";
+  if (!live) el("Copy").textContent = "复制仿真指令";
+
+  let current = null, updated = 0, generation = -1, busy = false, plan = null, selected = 0;
+  let draftTool = false, draftTarget = false, revision = 0;
+  const fresh = () => current && !document.hidden && Date.now() - updated < 1500 &&
+                       generation === stopBar.generation && !stopBar.pending;
+  function unavailable() {
+    if (!fresh()) return "等待读取最新反馈";
+    if (!live) return current.mode === "idle" ? "" : "请等待仿真就绪";
+    return current.mode === "readonly" && vec(current.drive_state) && current.drive_state.every(v=>v===0) &&
+           vec(current.velocity_rad_s) && current.velocity_rad_s.every(v=>Math.abs(v)<=0.05)
+      ? "" : "需六轴失能且静止";
+  }
+  function blocked() {
+    if (unavailable()) return unavailable();
+    if (current.estop !== false || (live && !stopBar.ownsLease) || document.getElementById("stopBar").hasAttribute("data-locked"))
+      return "需在本页顶部手动解锁";
+    if (live && current.api !== 9 && toolMode.value !== "length") return "当前固件仅支持长度";
+    return "";
+  }
+  function sync() {
+    el("Simple").hidden = toolMode.value !== "length";
+    el("Profile").hidden = toolMode.value !== "profile";
+    el("Angles").hidden = orient.value !== "rpy";
+    el("Incline").hidden = orient.value !== "tilt";
+    const reason = unavailable(), lock = blocked();
+    el("Read").disabled = el("Current").disabled = busy || !fresh();
+    el("Apply").disabled = busy || !!lock;
+    el("Preview").disabled = busy || !!reason;
+    el("Copy").disabled = el("Use").disabled = busy || !!reason || !plan;
+    el("Permit").textContent = lock || (live ? "仅更新主控 RAM，不驱动快换机构" : "仅更新当前仿真");
+    el("Availability").textContent = reason || (live ? "实机反馈 · 只读预演" : "仿真反馈 · 仅计算");
+  }
+  function readTool() {
+    const t = current.tool || {id:0, tcp:[0,0,current.tool_mm,0,0,0],mass_g:null};
+    toolMode.value = t.id || t.mass_g != null || t.tcp.some((v,i)=>i!==2 && v!==0) ? "profile" : "length";
+    length.value = current.tool_mm;
+    id.value = t.id;
+    mass.value = t.mass_g ?? "";
+    fill(offset,t.tcp);
+    draftTool = false;
+  }
+  function readPose() {
+    fill([...xyz,...rpy],current.tcp);
+    if (orient.value === "tilt") orient.value = "keep";
+    draftTarget = false;
+  }
+  function invalidate(message="") {
+    revision++;
+    plan = null;
+    el("Results").hidden = true;
+    note("Status",message);
+  }
+  function offline() {
+    current = null;
+    invalidate();
+    note("ToolStatus");
+    el("Active").textContent = "反馈中断 · 工具未确认";
+    sync();
+  }
+  window.addEventListener("m6-state", ({detail:s}) => {
+    const valid = s?.ok === true && s.source === (live ? "can_readonly" : "mujoco") &&
+      vec(s.tcp) && vec(s.q_deg) && Number.isFinite(s.tool_mm) && (!s.tool || vec(s.tool.tcp)) &&
+      typeof s.estop === "boolean";
+    if (!valid) return offline();
+    const changed = !current || signature(s) !== signature(current);
+    current = s;
+    generation = stopBar.generation;
+    updated = Date.now();
+    if (changed) {
+      invalidate();
+      const t = s.tool;
+      el("Active").textContent = t ?
+        "当前 #" + t.id + "　" + fmt(t.tcp.slice(0,3)) + " mm　" + fmt(t.tcp.slice(3)) +
+        " °　" + (t.mass_g == null ? "质量未知" : t.mass_g+" g") :
+        "当前长度 " + s.tool_mm + " mm · 此固件只支持轴向长度";
+      toolMode.options[1].disabled = live && s.api !== 9;
+      length.step = live && s.api !== 9 ? "0.001" : "any";
+      if (!draftTool) readTool();
+      else if (toolMode.options[1].disabled && toolMode.value === "profile") {
+        readTool();
+        note("ToolStatus","当前固件只支持轴向长度，已重新读取工具。");
+      }
+      if (!draftTarget) readPose();
+    }
+    if (plan && (unavailable() || !near(plan.start_deg,s.q_deg))) invalidate("反馈已变化，请重新预演。");
+    sync();
+  });
+  function checkAge() {
+    if (current && !fresh()) offline();
+  }
+  document.addEventListener("visibilitychange",checkAge);
+  setInterval(checkAge,300);
+  el("Editor").oninput = () => {
+    draftTool = true;
+    note("ToolStatus","参数尚未应用。预演仍使用当前工具。");
+    sync();
+  };
+  el("Target").oninput = () => { draftTarget = true; invalidate(); sync(); };
+  el("Read").onclick = () => { if (fresh()) {readTool(); note("ToolStatus"); sync();} };
+  el("Current").onclick = () => { if (fresh()) {readPose(); invalidate(); sync();} };
+
+  const errors = {
+    ik_failed:"未找到目标逆解，请调整坐标或朝向。",
+    line_failed:"未求得连续直线路径", duration:"规划时长超限", joint_limit:"关节超限",
+    estop:"软件锁定，请检查顶部状态。", requires_v9:"此固件只支持长度，最多三位小数。",
+    no_idle_feedback:"请等待反馈就绪。", feedback_changed:"关节反馈已变化，请重新预演。",
+    not_stationary_disabled:"请确认所有驱动失能并静止。", busy:"当前忙，请等待就绪。",
+    tool_invalid:"请检查工具编号、偏移和角度。", tool_length:"长度应为 0–80 mm。",
+    tool_mass:"质量应为非负值。", unconfirmed:"工具更新未确认，请先核对最新反馈。"
+  };
+  async function post(path, data) {
+    const res = await fetch(path,{method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(data),signal:AbortSignal.timeout(4000)});
+    if (!res.ok) throw Error();
+    const result = await res.json();
+    if (result.ok !== true) throw Error(errors[result.error] || "请求被拒绝，请核对参数和当前状态。");
+    return result;
+  }
+  const values = inputs => inputs.map(i=>i.valueAsNumber);
+  const valid = inputs => inputs.every(i=>i.reportValidity());
+  el("Apply").onclick = async () => {
+    if (busy || blocked()) return sync();
+    let profile;
+    if (toolMode.value === "length") {
+      if (!valid([length])) return;
+      profile = {length_mm:length.valueAsNumber};
+    } else {
+      if (!valid([id,mass,...offset])) return;
+      const tcp = values(offset);
+      if (Math.hypot(...tcp.slice(0,3)) > 80) return note("ToolStatus","总偏移应在 80 mm 内。",true);
+      profile = {id:id.valueAsNumber,tcp,mass_g:mass.value==="" ? null : mass.valueAsNumber};
+    }
+    busy = true;
+    invalidate();
+    note("ToolStatus","正在应用工具参数…");
+    const editor = el("Editor").querySelectorAll("input,select");
+    editor.forEach(i=>i.disabled=true);
+    sync();
+    try {
+      const result = await post("/tool",profile);
+      if (!fresh() || result.source !== (live ? "can_readonly" : "mujoco")) throw Error();
+      draftTool = false;
+      note("ToolStatus","工具参数已应用。请核对当前工具和目标位姿。");
+    } catch(e) {
+      note("ToolStatus",e.message && Object.values(errors).includes(e.message) ? e.message : errors.unconfirmed,true);
+    } finally {
+      busy = false;
+      editor.forEach(i=>i.disabled=false);
+      sync();
+    }
+  };
+  function choose(i) {
+    selected = i;
+    const q = plan.solutions_deg[i];
+    el("Text").value = live ? JSON.stringify(q) : "movej " + q.join(" ");
+    note("Action");
+  }
+  function render(result) {
+    const line = result.line;
+    const source = result.planner === "can_readonly" ? "主控逆解" : "本机逆解";
+    note("Status",source + " · 找到 " + result.solutions_deg.length + " 组目标关节角");
+    note("Goal","目标 XYZ　" + fmt(result.pose.slice(0,3)) + " mm　　RPY　" + fmt(result.pose.slice(3)) + " °");
+    el("Entry").hidden = true;
+    if (line.ok) {
+      const stages = line.segments.map((s,i)=>(s.source==="can_readonly" ? "主控" : "本机") +
+        (i===1 ? "接近 " : "直线 ") + s.duration_s.toFixed(3)+" s");
+      note("Line","直线预演可解　" + stages.join(" → ") + "　·　仅为模型计算时长");
+      if (line.segments.length === 2) {
+        note("Entry","预备点 XYZ　" + fmt(line.segments[0].end_tcp.slice(0,3)) +
+          " mm　　沿工具 +Z 接近 " + result.approach_mm + " mm");
+        el("Entry").hidden = false;
+      }
+    } else {
+      note("Line",(errors[line.error] || "直线预演失败") + "。目标仍有逆解，未验证到达路径。",true);
+    }
+    el("Rows").replaceChildren();
+    result.solutions_deg.forEach((q,i)=>{
+      const row = el("Rows").insertRow(), radio = document.createElement("input");
+      Object.assign(radio,{type:"radio",name:"planSolution",checked:i===0});
+      radio.setAttribute("aria-label","选择逆解 "+(i+1));
+      radio.onchange = () => choose(i);
+      row.insertCell().append(radio," "+(i+1));
+      row.onclick = e => { if (e.target !== radio) radio.click(); };
+      q.forEach((v,j) => {
+        const axis = document.createElement("small");
+        axis.textContent = "J"+(j+1)+" °";
+        row.insertCell().append(axis,v.toFixed(3));
+      });
+    });
+    plan = result;
+    choose(0);
+    el("Results").hidden = false;
+  }
+  el("Preview").onclick = async () => {
+    if (busy || unavailable()) return sync();
+    const angles = orient.value==="rpy" ? rpy : orient.value==="tilt" ? tilt : [];
+    if (!valid([...xyz,...angles,distance])) return;
+    const request = {xyz_mm:values(xyz),approach_mm:distance.valueAsNumber};
+    if (angles.length) request[orient.value+"_deg"] = values(angles);
+    busy = true;
+    invalidate("正在计算逆解和直线路径…");
+    const pending = revision;
+    sync();
+    try {
+      const result = await post("/plan",request);
+      if (pending !== revision) return;
+      if (unavailable() || result.input !== current.source || result.actuation !== false ||
+          !vec(result.start_deg) || !near(result.start_deg,current.q_deg) || !vec(result.pose) ||
+          !result.solutions_deg?.length || !result.solutions_deg.every(vec)) throw Error(errors.feedback_changed);
+      render(result);
+    } catch(e) {
+      if (pending === revision) note("Status",
+        Object.values(errors).includes(e.message) ? e.message : "未收到有效预演结果，请检查连接和参数。",true);
+    } finally { busy = false; sync(); }
+  };
+  el("Copy").onclick = async () => {
+    if (!plan || unavailable()) return;
+    try {
+      await navigator.clipboard.writeText(el("Text").value);
+      note("Action","已复制，未执行。");
+    } catch {
+      el("Text").select();
+      note("Action","浏览器未允许自动复制，请手动复制所选内容。");
+    }
+  };
+  el("Use").onclick = () => {
+    if (live) {
+      if (!plan || unavailable()) return;
+      window.dispatchEvent(new CustomEvent("twin-goal",{detail:plan.solutions_deg[selected].slice()}));
+      note("Action","所选逆解已填入关节目标。按关节插值预演，未发送运动指令。");
+      return;
+    }
+    if (!plan || unavailable()) return;
+    tab(0);
+    plan.solutions_deg[selected].forEach((v,i)=>{
+      const input = document.getElementById("v"+i);
+      input.value = v;
+      input.oninput();
+    });
+    note("Action","已填入仿真关节，未执行运动。");
+    document.getElementById("fields").scrollIntoView({block:"center"});
+  };
+  sync();
+})();
+</script>

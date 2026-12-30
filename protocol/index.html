@@ -1,0 +1,2350 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MicroPivot-M6 · 上下位机联调协议</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:85px}body{margin:0;background:#f4f7f9;color:#1b3446;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif}
+header{position:sticky;top:0;z-index:3;background:#102c3c;color:white;border-bottom:3px solid #20ada1}
+header div,.layout{max-width:1370px;margin:auto;display:flex;align-items:center;gap:20px;padding:0 26px}
+header div{min-height:67px}strong{color:#102f44}header b{font-size:20px;letter-spacing:.2px}header b span{color:#60dfcb}header small{margin-left:auto;color:#c4d8e0}
+button{border:1px solid #ffffff60;background:transparent;color:inherit;cursor:pointer;padding:5px 12px;border-radius:6px;font:inherit;font-size:13px}
+button:hover{background:#ffffff18}.layout{display:grid;align-items:start;grid-template-columns:223px minmax(0,1fr);gap:24px}
+aside{position:sticky;top:80px;max-height:calc(100vh - 100px);overflow:auto;padding:10px 0 22px}
+aside div{margin:0}aside .navhead{padding:7px 6px;display:block;font-weight:700;font-size:15px;color:#15374b}
+aside span{font:600 13px ui-monospace,monospace;color:#06847d;margin-right:10px}
+aside .sub a{display:block;font-size:13px;color:#557081;padding:3px 8px 3px 17px;margin-left:12px;border-left:1px solid #cbd8df}
+aside a:hover,aside .sub a:hover,aside .chosen{background:#dcefe9;color:#04675f}
+a{color:#006f85;text-underline-offset:3px}aside a{text-decoration:none}
+main{min-width:0}article{background:white;border:1px solid #dae4ea;padding:28px clamp(16px,3vw,40px) 33px;border-radius:14px;margin:21px 0;overflow-wrap:anywhere}
+.label{display:inline-block;font-weight:650;font-size:13px;color:#04685c;background:#dbf4ed;padding:2px 10px;border-radius:5px}
+.draft .label{color:#8a4803;background:#ffebce}.draft{border-top:3px solid #da923a}
+h1{font-size:27px;line-height:1.35;margin:9px 0 19px;letter-spacing:.2px}h2{font-size:21px;margin:32px 0 12px;padding-top:19px;border-top:1px solid #dfe8ec;line-height:1.45}h3{font-size:17px;margin:25px 0 8px}
+p{margin:11px 0}li+li{margin-top:5px}li{padding-left:4px}ol,ul{padding-left:23px}
+code{font: .93em/1.55 "SFMono-Regular",Consolas,"DejaVu Sans Mono",monospace;color:#11536a;background:#eef4f7;border-radius:4px;padding:2px 4px}
+.scroll{overflow:auto;margin:13px 0 19px;border:1px solid #dce6ed;border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65;min-width:525px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e2e9ed}
+th{font-weight:650;color:#224a5c;background:#e9f1f5;white-space:nowrap}td:first-child{min-width:100px}tr:last-child td{border:0}tr:nth-child(even){background:#f9fbfc}tr:hover{background:#f1f7fa}
+pre{background:#152f40;color:#e5f6f5;border-radius:9px;padding:14px 18px;position:relative;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-width:100%}
+pre code{background:transparent;color:inherit;font-size:13px;line-height:1.65;padding:0}pre button{float:right;font-size:12px;padding:2px 8px;margin:0 0 5px 10px;color:#c4efe7}
+footer{color:#637784;margin-bottom:40px;font-size:13px}
+@media(max-width:870px){header div,.layout{padding:0 12px;gap:10px}header small,.sub,header button{display:none}header b{font-size:17px}header div{min-height:55px}
+.layout{display:block}aside{position:static;max-height:none;padding:9px 0 0;display:flex;gap:4px;flex-wrap:wrap}aside .navhead{font-size:13px}article{padding:17px 14px;margin:13px 0}h1{font-size:23px}h2{font-size:19px}}
+@media print{header,aside,button,footer{display:none}body,.layout,main{background:white;display:block;font-size:10pt;padding:0}article{break-before:page;border:0!important;margin:0;padding:0}
+article:first-child{break-before:auto}article:first-child h1::before{content:"MicroPivot-M6 · 上下位机联调协议 / "}tr,pre{break-inside:avoid}h1,h2,h3{break-after:avoid}
+table{min-width:0;font-size:9pt}td,th{padding:5px}pre,code{background:#eef2f3;color:#123;white-space:pre-wrap}pre code{font-size:9pt}.scroll{overflow:visible}}
+</style></head><body>
+<header><div><b>MicroPivot <span>M6</span></b> 上下位机联调协议 <small>2026-12-27　/　第 18 版　·　离线手册</small><button onclick="print()">打印 / PDF</button></div></header>
+<div class="layout"><aside><div><a class="navhead" href="#doc0"><span>00</span>联调总览</a><div class="sub"><a href="#s0-0">从这里开始联调</a><a href="#s0-1">一次会话的最短流程</a><a href="#s0-2">r15、r16 与当前桌面实现</a><a href="#s0-3">离线验收</a><a href="#s0-4">历史镜像和虚拟端</a></div></div><div><a class="navhead" href="#doc1"><span>01</span>历史 USB v9</a><div class="sub"><a href="#s1-0">1. 建立会话</a><a href="#s1-1">2. 角度、坐标与反馈</a><a href="#s1-2">3. 快换工具与软件锁</a><a href="#s1-3">4. 逆解与路径预演</a><a href="#s1-4">5. CAN 查询计时</a><a href="#s1-5">6. 错误处理</a><a href="#s1-6">7. H723 联调版 v12 扩展</a><a href="#s1-7">8. v13 腕部调试版</a></div></div><div><a class="navhead" href="#doc2"><span>02</span>HTTP 与仿真</a><div class="sub"><a href="#s2-0">本机调试入口</a><a href="#s2-1">HTTP 约定</a><a href="#s2-2">单轴维修</a><a href="#s2-3">工具和位姿预演</a><a href="#s2-4">实机镜像的工作区与轨迹</a><a href="#s2-5">MuJoCo 与回环的文本命令</a><a href="#s2-6">本机摄像头与回放</a></div></div><div><a class="navhead" href="#doc3"><span>03</span>USB 帧格式</a><div class="sub"><a href="#s3-0">公共库已实现的 USB 封装</a><a href="#s3-1">M6 当前采用的约定</a><a href="#s3-2">桌面关节镜像的接入状态</a></div></div><div><a class="navhead" href="#doc4"><span>04</span>控制协议 v1</a><div class="sub"><a href="#s4-0">0. 电机控制边界</a><a href="#s4-1">1. 上位机如何选目标</a><a href="#s4-2">2. 会话、响应和重发</a><a href="#s4-3">3. 读写与规划</a><a href="#s4-4">4. 状态、执行与停止</a><a href="#s4-5">5. 异常与尚未定案的部分</a><a href="#s4-6">6. v1 虚拟执行与联调记录</a></div></div><div><a class="navhead" href="#doc5"><span>05</span>桌面 USB 联调指南</a><div class="sub"><a href="#s5-0">首轮联调的验收边界</a><a href="#s5-1">USB 接入与握手</a><a href="#s5-2">23 个操作速查</a><a href="#s5-3">状态判断与单位</a><a href="#s5-4">处理 aux_stop 和只预览</a><a href="#s5-5">查询原目标和附近可达点</a><a href="#s5-6">r25 临时工具解算</a><a href="#s5-7">吸盘和探针联调</a><a href="#s5-8">裸座任务时序与异常恢复</a><a href="#s5-9">运行当前工作区的客户端</a><a href="#s5-10">裸座复位与 Flash 限位</a><a href="#s5-11">r25 复位和到位判定</a><a href="#s5-12">抖动排查</a><a href="#s5-13">重新上电后排查 CAN</a><a href="#s5-14">构建和打包</a></div></div></aside><main><article id="doc0" class="current"><div class="label">r25 · H723 桌面版</div><h1>联调总览</h1><h2 id="s0-0">从这里开始联调</h2>
+<p><strong>接入顺序为枚举 → 握手 → 读取状态和配置 → 核对解算 → 规划 → 单独授权执行 → 查询结果。</strong> 首次连通可只做前四步。新 PC 客户端使用第二个 USB CDC，第一口保留 Shell。本文按 2026-12-29 工作区源码整理，板上能力以本次握手为准。线路上的应用版本仍为 1。r22 起自定义限位包含端点，r23 增加运行中关节越界的任务详情。r24 支持从模型范围外的失能静止起点直达有效的 Flash 复位角，并在 <code>STATE</code> 反馈失败时补充扫描错误。r25 新增只读 <code>SOLVE_TOOL</code> 和固定目标的电机侧到位条件 <code>done_pm_deg</code>。用 <code>HELLO.data.desk_rev</code> 区分版本。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>要做的事</th>
+<th>对照资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>解析 USB、验证 CRC 和 MASTER 标志</td>
+<td><a href="#doc3">03 · 帧格式</a> · <a href="examples/frame-codec.py">离线编解码器</a></td>
+</tr>
+<tr>
+<td>开发桌面客户端、查时序和限制</td>
+<td><a href="#doc5">05 · 桌面 USB 实现</a> · <a href="desk-v1.schema.json">桌面请求 Schema</a></td>
+</tr>
+<tr>
+<td>对照 23 个操作的字段</td>
+<td><a href="examples/joint-config-v1.json">4 个关节配置示例</a> · <a href="examples/desk-v1.json">37 组 C 分发器离线回包</a> · <a href="tool-catalog.json">末端目录</a></td>
+</tr>
+<tr>
+<td>临时末端试算</td>
+<td><a href="examples/solve-tool-r25.json">4 组 r25 主控解算结果</a> · 不改当前工具、无执行令牌</td>
+</tr>
+<tr>
+<td>处理不可达目标</td>
+<td><a href="examples/desk-reach-r22.json">J4 受限、保留位置并复查两个候选</a> · 选择后重新 PLAN，禁止自动替换目标</td>
+</tr>
+<tr>
+<td>比较模拟端和硬件端</td>
+<td><a href="#doc4">04 · 通用控制协议</a> · <a href="control-v1.schema.json">完整草案 Schema</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本轮可验收的范围</strong>　裸座的任务协议、吸盘和探针的参数同步、读回、FK、IK 和规划。当前桌面执行器在初次对齐时要求裸座变换，非裸末端会返回 <code>PLAN.data.preview_only=true</code>，<code>ENABLE</code> 报 <code>tool_unsupported</code>。本轮请将带末端联调停在规划回读。上位机换头采样、校准和后续执行的具体限制见 <a href="#doc5">05</a>。</p>
+<p><strong>卡在 aux_stop 或只预览</strong>　先查 <code>STATE.aux_state</code>。触点断开为 <code>open</code>，已闭合但锁存未确认是 <code>ack_required</code>。现场确认已释放、六轴失能并停稳后，显式发 <code>CLEAR_FAULT</code>。清除成功时正常显示 <code>LOCKED</code>，可以预览。只发 IK 或 PLAN 不会运动。人工确认后发 ENABLE，复查 STATE 为 READY，再执行刚确认的计划。详见 <a href="#doc5">排查步骤与两段实测</a>。</p>
+<h2 id="s0-1">一次会话的最短流程</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>PC 发什么</th>
+<th>按什么判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发现</td>
+<td>打开 <code>-if02</code>，广播空载荷 <code>ENUM_REQUEST</code></td>
+<td>从 <code>ENUM_RESPONSE</code> 取节点 ID，设备类型 2。应用帧改为单播，PC 始终为 MASTER</td>
+</tr>
+<tr>
+<td>握手</td>
+<td><code>HELLO</code>，不带 session</td>
+<td>核对 <code>device=MicroPivot-M6</code>、<code>source=hardware</code>、<code>profile=desk-posvel</code>、<code>axes=6</code>，保存响应顶层 session、data.ops 和 data.kinds</td>
+</tr>
+<tr>
+<td>只读</td>
+<td><code>STATE</code>、<code>AXIS</code>、<code>GET_TOOL</code>、<code>GET_ZONE</code></td>
+<td>读实时角度、驱动状态、工具和区域版本。工具类型与实物、工位与本地配置都要一致</td>
+</tr>
+<tr>
+<td>试算工具</td>
+<td><code>SOLVE_TOOL</code></td>
+<td>提交临时工具描述和基座系 TCP 位姿，核对 <code>end_tcp</code>。不会换头或生成计划</td>
+</tr>
+<tr>
+<td>换头</td>
+<td>物理对接并确认失能静止后，<code>GET_TOOL → SET_TOOL → GET_TOOL → STATE</code></td>
+<td><code>expected_rev</code> 取自读回，成功后版本加 1。核对完整工具对象、类型和 TCP，丢弃旧预览和计划</td>
+</tr>
+<tr>
+<td>坐标</td>
+<td><code>FK</code>、<code>IK</code>、可选 <code>REACHABILITY</code>、<code>PLAN</code></td>
+<td><code>MOVEJ</code> 给六轴绝对角，<code>MOVEP</code> 给工作点基座位姿。检查 <code>end_deg</code>、<code>end_tcp</code>、版本和时长。到这里未发运动指令</td>
+</tr>
+<tr>
+<td>裸座执行</td>
+<td>人工确认后 <code>ENABLE → STATE (READY) → EXECUTE</code>，期间按期发 <code>HEARTBEAT</code> 并轮询 <code>TASK</code></td>
+<td><code>ACCEPTED</code> 仅表示受理，等待 <code>DONE</code> 后核对 <code>STATE</code>。到位后继续保持，下一目标需重新 <code>PLAN → ENABLE → EXECUTE</code></td>
+</tr>
+<tr>
+<td>结束或异常</td>
+<td>保持时 <code>DISABLE</code>，中途 <code>STOP</code> 或 <code>ESTOP</code>，故障排除后显式 <code>CLEAR_FAULT</code></td>
+<td>等待有效的 <code>STATE</code> 及任务终态。确认失能要看 <code>enabled=false</code> 和六个 <code>drive_state=0</code>，连续停稳另查 <code>stop_state</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>时序速查</strong>　每帧最多 1024 字节 JSON。建议请求号从 1 开始严格递增。应用心跳 250 ms，执行许可 2000 ms，建议回复超时 3000 ms。会话空闲 30 秒，计划有效 30 秒。新握手会重置任务查询历史。丢失执行回执时，先在原会话按 <code>execute_id</code> 查询，禁止自动补发动作。</p>
+<p><strong>单位速查</strong>　J1 至 J6 为度。TCP 为 <code>[X,Y,Z,Rx,Ry,Rz]</code>，单位为 mm 和度，固定轴旋转 <code>Rz × Ry × Rx</code>。<code>STATE.tcp</code>、<code>FK.tcp</code> 和规划位姿用基座系，<code>tool.tcp</code> 用快换座外参考面局部系。协议用 <code>duration_s</code> 秒，PC 脚本的 <code>--ms</code> 用毫秒。</p>
+<h2 id="s0-2">r15、r16 与当前桌面实现</h2>
+<ul>
+<li>USB 帧和命令字保持兼容。r15 工具对象只有 <code>id/tcp/mass_g</code>，新版 <code>descriptor-v1</code> 还要求 <code>type/height_mm/center_mm/radius_mm</code>。旧三字段请求在当前固件会返回 <code>arguments</code>。先查 <code>HELLO</code> 回包的 <code>data.tool_contract</code> 和 <code>data.ops</code>，不能仅凭 <code>v=1</code> 认定支持换头。</li>
+<li>r18 桌面版新增 <code>REACHABILITY</code>。精确目标未通过时，PC 可按位置和角度容差获取最多 3 个备选点。由人选择后重新规划。新增 <code>aux_state</code> 和 <code>preview_only</code>，MOVEP 会依次检查多组逆解。</li>
+<li>r17 保留 r16 的七字段对象，补充了桌面专用 Schema、硬件握手示例、轮询时序和失败回包。桌面采用 <code>MOVEJ/MOVEP</code>，无 <code>MOVEL</code>、<code>SET_ZONE</code>、<code>SUBSCRIBE</code> 或任务推送。仿真样例中的事件和时间参数只适用于仿真。</li>
+<li>MCU 重启默认 <code>tool_rev=1</code>、<code>bare</code>，不会识别实际挂着的末端。每次重连先读回。换头检测、快换锁控制、吸盘开关、探针触发及独立校准命令均未在当前桌面协议中声明。</li>
+</ul>
+<h2 id="s0-3">离线验收</h2>
+<p>解压后在 <code>protocol/</code> 执行下列命令，均不打开串口。前三条只需 Python 3.10+ 标准库，最后一条另需支持 Draft 2020-12 的 <code>jsonschema</code>。</p>
+<pre><code class="language-sh">python3 examples/frame-codec.py --self-test
+python3 examples/check-desk.py
+python3 examples/check.py
+python3 examples/check.py --schema
+</code></pre>
+<p><a href="examples/desk-v1.json">桌面对话</a> 中的序号 1–7 覆盖握手和读取，8–16 覆盖裸座任务与保持释放，17–29 覆盖吸盘、探针、旧版本和失效计划，30–33 覆盖停止和清故障回包，34–37 恢复裸座并查询精确点与附近解。底层 I/O 与任务进度为模拟值，不能据此推断实际速度、停机行为或机械精度。<strong>不可将样例整段发送给实机。</strong></p>
+<p>联调反馈请附上固件握手、接口号、请求与原始回包、实测起点、工具和工位版本。遇到执行异常还需保留 <code>EXECUTE.id</code>、<code>task_id</code>、最后一次 <code>TASK</code> 和 <code>STATE</code>。共享日志前去除现场敏感信息。</p>
+<h2 id="s0-4">历史镜像和虚拟端</h2>
+<p>下文为旧接口和仿真资料。原生桌面版按前面的流程接入。</p>
+<p><strong>v12 联调扩展</strong>　新产品名为 <code>MicroPivot-M6 Commission</code>，<code>info.firmware</code> 为 <code>commission-v12</code>。保留 API 9 的查询、工具和预演功能。另有专用的 TIMEOUT 检查、失能时临时配置及六轴总线计时。普通上位机连接时不自动改写设置。详见 <a href="#doc1">USB 协议第 7 节</a>。</p>
+<p><strong>历史 v13 腕部版</strong>　USB 产品为 <code>MicroPivot-M6 Wrist</code>，仍返回 API 9，<code>info.actuation=true</code>。驱动输出仅供本机 J6 卸载面板，网页保留实机监看和预演。仅支持只读版的客户端应在 <code>info</code> 后退出。见 <a href="#doc1">USB 协议第 8 节</a> 和 <a href="examples/wrist-v13.json">实测应答</a>。</p>
+<p><strong>J6 双编码器记录</strong>　17:17 更新的试验版返回 <code>wrist_encoding=nearest-p-pd24-v1</code>。见 <a href="examples/wrist-pd24-hold.json">17:20 原位保持的实测应答</a>和 <a href="#doc1">USB 协议第 8.2 节</a>。该版本在完整记录中提供每周期 PM，往返检查要求 PM 和 XOUT 两路都出现去程和回程。</p>
+<p><strong>J6 现场观测</strong>　见 <a href="#doc1">USB 协议第 8.4 节</a>。同机上位机通过 <a href="examples/j6-read.py">只读示例</a> 获取实际输出角、量化目标和转矩。需要现场面板和支持 <code>wrist_live</code> 的固件。试验过程中不争用串口。</p>
+<p><strong>上位机快速联调</strong>　在解压后的 <code>protocol</code> 目录运行 <code>python3 examples/usb-v13-check.py</code>，默认离线验证<a href="examples/usb-v13-check.json">随包实机报文</a>。核对端口后，装有 <code>pyserial</code> 的 Linux 主机可用 <code>python3 examples/usb-v13-check.py --port /dev/ttyACM0</code> 独占已登记的主控，读取反馈并预演定姿上抬 1 mm。两种模式均输出 JSON。<a href="examples/usb-v13-check.py">检查脚本</a>不会解锁、改写参数或执行运动。详见 <a href="#doc1">USB 协议第 8.3 节</a>。</p>
+<p><strong>v13 可选记录接口</strong>　样机已于 12 月 23 日 10:55 刷入，见<a href="examples/wrist-trace-boot.json">启动与空记录实测</a>。仅在 <code>info.wrist_trace=true</code> 且试验结束、已确认失能后可用。详见 <a href="#doc1">USB 协议第 8.2 节</a>。</p>
+<p><strong>v1 虚拟联调</strong>　<a href="#doc4">控制流程</a>已有内存模拟实现，可以用<a href="examples/control-v1-virtual.json">三段慢动作完整通信记录</a>调试上位机。包含一次规划拒绝、三次虚拟执行、心跳、状态订阅与终态对账。全程不连接硬件。</p>
+<p><strong>六轴自动验证</strong>　实机镜像的 <a href="#doc2">HTTP 接口</a>新增只读 POST /verify-arm。见<a href="examples/verify-arm.json">实测摘要</a>，不会启动电机。</p>
+<p><strong>定姿上抬</strong>　<a href="#doc2">HTTP 检查与示例</a>说明如何识别末点有解但直线失败。主机返回的几何结果不授权任何运动。</p>
+<p><strong>v13 诊断更新</strong>　检查 <code>info.bench_feedback_detail</code>，按 <a href="#doc1">USB 协议第 8.1 节</a> 解析失败读数。附<a href="examples/wrist-feedback.json">旧版实机故障和新版离线注入样例</a>。</p>
+<p><strong>单轴维修</strong>　<a href="#doc2">HTTP 接口</a>新增单轴反馈和独立仿真。实机端口 8766 只接受单轴查询，8767 提供虚拟保持、点动、停止和失能。附<a href="examples/axis-debug.json">实机反馈与仿真动作样例</a>。</p>
+<h3>只读版与 v12 的串口联调</h3>
+<ol>
+<li>确认 USB 产品名为 <code>MicroPivot-M6 Read Only</code> 或 <code>MicroPivot-M6 Commission</code>。J-Link 也可能占用 <code>ttyACM0</code>，不要按端口序号猜测设备。实机网页服务和直接串口客户端只能选一个占用端口。</li>
+<li>使用 115200、8N1。先发送 <code>m6 info</code> 加一个回车，逐条读取单行 JSON。核对 <code>ok=true</code>、<code>source="can_readonly"</code>、<code>api=9</code> 和 <code>actuation=false</code>。来源或版本不符就停止套用本协议。</li>
+<li>发送 <code>m6 state</code>。显示 <code>q_deg</code> 和 <code>tcp</code>，保留 <code>current_a=null</code>。发送 <code>m6 tool-info</code> 核对实际工具。反馈异常、工具不符或已失联时，不沿用旧读数。</li>
+<li>六轴失能静止后，可发送 <code>m6 lift-plan</code>，检查 <code>actuation=false</code>、<code>start_tcp</code> 和 <code>end_tcp</code>。这一步仅对固定朝向上移 5 mm 做预演。上述操作全程无需解锁。</li>
+</ol>
+<h3>旧接口参考文件</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>入口</th>
+<th>状态与用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#doc1">01 · 实机 USB v9</a></td>
+<td>已实现，含全部文本指令、字段、错误、换头时序</td>
+</tr>
+<tr>
+<td><a href="#doc2">02 · 本机 HTTP 与回环</a></td>
+<td>已实现，含数字孪生、区域预演和仿真运动</td>
+</tr>
+<tr>
+<td><a href="examples/usb-v9.json">USB 报文</a> · <a href="examples/loopback.json">回环记录</a></td>
+<td>实机采集、重组、构造样例均有标记。包含失败回包</td>
+</tr>
+<tr>
+<td><a href="examples/control-v1.json">草案报文</a> · <a href="control-v1.schema.json">请求 Schema</a></td>
+<td>仅供离线开发和一致性测试，含应拒绝的用例</td>
+</tr>
+</tbody>
+</table></div>
+<p>在本目录执行 <code>python3 examples/check.py</code> 即可校验示例与帧测试向量。若环境有 Python 的 <code>jsonschema</code> 包，加 <code>--schema</code> 可用 JSON Schema 2020-12 校验草案请求。<strong>不要把样例文件逐行发给机械臂</strong>，其中含不同状态下的独立用例。</p>
+<h3>三个容易混淆的地方</h3>
+<ul>
+<li>现有固件的 API 9、公共帧版本 2、应用协议版本 1 各自编号。v9 接收 ASCII 命令，不能向它试发二进制帧。</li>
+<li>v9 的 <code>estop</code> 只锁定工具参数写入。上位机软件按钮、几何预演和通信超时均不能替代独立的现场防护。模型 Z 值不能判定工具是否接触支撑。</li>
+<li>实机 <code>state</code> 由 MCU 返回。HTTP <code>/state</code> 还会加入上位机缓存和投影字段。只要顶层 <code>ok=false</code> 就按失败处理，不能用上一次的成功结果代替。</li>
+</ul>
+<h3>历史版与回环验收清单</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>用例</th>
+<th>应观察到的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v13 的 <code>wrist_phase=fault</code>、<code>reason=response_unresolved</code>，且六轴反馈均失能</td>
+<td>显示 J6 往返响应不足，禁止实机执行。即使逆解和预演成功也保留故障</td>
+</tr>
+<tr>
+<td>v9 识别、串口首行为空、回复被拆成数段</td>
+<td>忽略空行，收齐 LF 后再解析并核对来源。设备错误时不继续</td>
+</tr>
+<tr>
+<td><code>axis 5</code> 和 <code>state</code></td>
+<td>已按关节方向换算，J5 不重复反号。电流缺失显示“不可用”</td>
+</tr>
+<tr>
+<td>工具偏移为 [1,0,80]、无有效工具写入权限</td>
+<td>前者向量超长，后者锁定。可分别使用离线用例测试。无写入权限时固件优先返回 estop</td>
+</tr>
+<tr>
+<td>HTTP 规划终点有解、直线失败</td>
+<td>仍能查看候选解，明确提示直线失败，不自动改走关节路径</td>
+</tr>
+<tr>
+<td>禁入区覆盖活动连杆</td>
+<td><code>/trace</code> 可能返回顶层 ok=true 和 check.ok=false。显示受限位置，不放行</td>
+</tr>
+<tr>
+<td>回环运动中再次请求运动</td>
+<td>收到 busy，首段继续，第二条未排队</td>
+</tr>
+<tr>
+<td>草案端缺少动力能力或配置版本过期</td>
+<td>分别显示 unsupported、stale_config。不能把预演、受理或心跳当成完成</td>
+</tr>
+</tbody>
+</table></div>
+<p>联调反馈建议附上所用接口、固件身份、工具参数、原始请求及完整回包、预期行为、实际结果和时间。分享前去除本机路径、设备序列号和现场敏感数据。</p></article><article id="doc1" class="draft"><div class="label">旧版镜像</div><h1>历史 USB v9</h1><p><a href="examples/usb-v9.json">可供解析测试的报文</a></p>
+<p>适用于 H723 的 <code>MicroPivot-M6 Read Only</code> 固件。上位机能读取真实六轴反馈、更新 MCU 内存中的工具参数、提交末端位姿做逆解和直线预演。<strong>v9 没有六轴运动、使能、制动、换头机构驱动或电机参数写入接口。</strong> <code>estop</code> 只锁定工具参数写入。成功预演不会排队或执行运动。</p>
+<p>新产品 <code>MicroPivot-M6 Commission</code> 仍使用 API 9，额外功能按第 7 节独立识别。主控软件锁在锁定状态下也允许专用的 TIMEOUT 维护命令，<code>estop</code> 不承担独立停机功能。</p>
+<p>遇到 <code>MicroPivot-M6 Wrist</code> 或 <code>info.actuation=true</code> 时先查看第 8 节。禁止按只读固件自动接管。</p>
+<h2 id="s1-0">1. 建立会话</h2>
+<ol>
+<li>独占 USB CDC ACM 端口并置 DTR 有效。参考客户端使用 115200、8N1、无流控。开发板 VID/PID 为 <code>2FE3:000D</code>，多个构建共用，需用 <code>info</code> 核对固件。</li>
+<li>发送 ASCII 文本 <code>m6 &lt;子命令&gt; [参数...]</code>。命令区分大小写，使用小写、单个空格、十进制有限数和小数点。下文方括号表示可选参数。每条命令含 <code>m6</code> 最多 254 字节，另加一个 CR（<code>0x0D</code>）。固件也接受 LF。示例里的 <code>\r</code>、<code>\n</code> 表示实际控制字符。</li>
+<li>等待单行 JSON 对象，以 LF 截止，允许前面有 CR。打开 DTR 时可能有空行。无回显、无主动推送、无请求序号、无采样时间戳。<strong>同一时间只发一条请求</strong>，收齐并核对回复后再发下一条。</li>
+</ol>
+<pre><code class="language-text">→ m6 info\r
+← {&quot;ok&quot;:true,&quot;source&quot;:&quot;can_readonly&quot;,&quot;bitrate&quot;:1000000,&quot;api&quot;:9,&quot;actuation&quot;:false,&quot;bus_error&quot;:0,&quot;estop&quot;:true,&quot;heartbeat_ms&quot;:750}\r\n
+</code></pre>
+<p>基础 v9 命令的成功回复均有 <code>ok: true</code> 和 <code>source: "can_readonly"</code>。下文只列其余字段。失败回复有 <code>ok: false</code> 和字符串 <code>error</code>，不带 <code>source</code>。扩展命令的来源和错误格式见第 7、8 节。按字段名和 JSON 类型解析，浮点数可能以整数或指数形式输出。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><code>m6 info</code> 字段</th>
+<th>类型</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>api</code>、<code>actuation</code></td>
+<td>整数、布尔</td>
+<td>分别为 <code>9</code>、<code>false</code>。缺失、不同或来源不符时不能按本协议继续</td>
+</tr>
+<tr>
+<td><code>bitrate</code></td>
+<td>整数</td>
+<td>电机侧经典 CAN 速率，1 000 000 bit/s</td>
+</tr>
+<tr>
+<td><code>bus_error</code></td>
+<td>整数</td>
+<td>CAN 初始化或发送的错误码。0 表示未记录此类错误，六轴在线情况另查 <code>axis</code> 或 <code>state</code></td>
+</tr>
+<tr>
+<td><code>estop</code>、<code>heartbeat_ms</code></td>
+<td>布尔、整数</td>
+<td>工具写入是否锁定、每次解锁或续期的有效期 750 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>info</code> 不访问电机。常规只读联调顺序为 <code>info</code> → <code>axis 1</code> 至 <code>axis 6</code> → <code>tool-info</code> → <code>state</code>，之后按需轮询 <code>state</code>。这里和下文省略的 <code>m6</code> 前缀在串口上必须发送。</p>
+<p>参考客户端每次写超时 1 s，每次读行超时 3 s、上限 1024 字节，最多跳过两个前导空行。半帧、超时、无效 JSON 或回复结构与请求不匹配时，结束本次会话。重新连接后先核对身份、锁和工具状态。写入超时后结果未知，避免自动重发。</p>
+<h2 id="s1-1">2. 角度、坐标与反馈</h2>
+<ul>
+<li>关节数组固定按 J1 至 J6 排列。模型零位为机械臂直立，关节局部正向轴依次为 <code>+Z, −Y, +Y, +Z, +Y, +Z</code>。规划软件范围依次为 ±180°、±75°、±120°、±180°、±90°、±180°。</li>
+<li>位姿为六个数 <code>[x,y,z,rx,ry,rz]</code>，前三项单位 mm，后三项为固定轴 XYZ 欧拉角，单位 °。按列向量计算，旋转矩阵为 <code>Rz(rz) × Ry(ry) × Rx(rx)</code>。等价姿态可有不同角度表示，核对朝向时可比较旋转矩阵。</li>
+<li>基座原点是 J1 轴线与底座安装面的交点。顶层 <code>tcp</code>、规划目标和起终点位姿均在基座系表达。嵌套的 <code>tool.tcp</code> 在裸快换座外侧安装面中心表达。<code>T基座→TCP = T基座→快换座 × T快换座→TCP</code>。顶层 Z 是模型高度，不能当作实际离地间隙。</li>
+</ul>
+<h3><code>m6 state</code> 读取六轴</h3>
+<p>以下是实机记录的一次解码结果。六轴依次采样，各轴采样时刻有差异。任一轴读取失败，整次查询返回错误。</p>
+<pre><code class="language-json">{
+  &quot;ok&quot;: true,
+  &quot;source&quot;: &quot;can_readonly&quot;,
+  &quot;mode&quot;: &quot;readonly&quot;,
+  &quot;q_deg&quot;: [0.75199, -46.96196, 75.8869, 2.5616, 58.93467, -55.63395],
+  &quot;tcp&quot;: [175.51222, 5.96388, 11.301, 177.29193, 0.75519, -124.98805],
+  &quot;tool_mm&quot;: 0.0,
+  &quot;tool&quot;: {
+    &quot;id&quot;: 0,
+    &quot;tcp&quot;: [0, 0, 0, 0, 0, 0],
+    &quot;mass_g&quot;: null
+  },
+  &quot;velocity_rad_s&quot;: [-0.00244, -0.00244, -0.00244, 0.02198, -0.00733, -0.00733],
+  &quot;effort_nm&quot;: [0.06154, -0.00684, -0.03419, -0.00244, 0.00244, 0.00244],
+  &quot;current_a&quot;: null,
+  &quot;current_source&quot;: &quot;none&quot;,
+  &quot;drive_state&quot;: [0, 0, 0, 0, 0, 0],
+  &quot;estop&quot;: true
+}</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code>、<code>estop</code></td>
+<td>字符串、布尔</td>
+<td>固定 <code>"readonly"</code>，以及回复时的工具写入锁状态</td>
+</tr>
+<tr>
+<td><code>q_deg</code></td>
+<td>6 个数</td>
+<td>输出编码器得到的关节角，°</td>
+</tr>
+<tr>
+<td><code>tcp</code></td>
+<td>6 个数</td>
+<td>用本次关节角和当前工具正解得到的工作点位姿</td>
+</tr>
+<tr>
+<td><code>tool</code>、<code>tool_mm</code></td>
+<td>对象、数</td>
+<td>工具记录及平移向量长度，mm。详见第 3 节</td>
+</tr>
+<tr>
+<td><code>velocity_rad_s</code>、<code>effort_nm</code></td>
+<td>各 6 个数</td>
+<td>已转换至关节正方向的角速度 rad/s、反馈转矩 N·m</td>
+</tr>
+<tr>
+<td><code>drive_state</code></td>
+<td>6 个整数</td>
+<td>驱动器状态码，0 表示失能。非零时保留原码，不满足失能条件</td>
+</tr>
+<tr>
+<td><code>current_a</code>、<code>current_source</code></td>
+<td>null、字符串</td>
+<td>固定为 <code>null</code>、<code>"none"</code>。没有实测电流，不能将缺失值填成 0 或把转矩当作电流</td>
+</tr>
+</tbody>
+</table></div>
+<p>USB 的 <code>state</code> 不含 <code>api</code>、<code>axes</code>、<code>target_deg</code> 或网页端的误差统计。应用需要轴配置和温度时单独请求 <code>axis</code>。</p>
+<h3><code>m6 axis N</code> 读取单轴</h3>
+<p><code>N</code> 为单个数字 1 至 6。每次刷新该轴完整配置、位置和反馈。<code>state</code> 首次读取缺失的配置，随后复用配置缓存，每次重新读 XOUT 和反馈。</p>
+<pre><code class="language-text">→ m6 axis 5\r
+← {&quot;ok&quot;:true,&quot;source&quot;:&quot;can_readonly&quot;,&quot;id&quot;:5,&quot;sign&quot;:-1,&quot;master&quot;:0,&quot;mode_id&quot;:1,&quot;timeout_ticks&quot;:2000,&quot;ratio&quot;:10,&quot;pvt_max&quot;:[12.5,30,10],&quot;pm_rad&quot;:-1.0395465,&quot;xout_rad&quot;:-1.0285077,&quot;q_deg&quot;:58.92915,&quot;velocity_rad_s&quot;:0.0073261,&quot;effort_nm&quot;:0.0024424,&quot;current_a&quot;:null,&quot;drive_state&quot;:0,&quot;mos_c&quot;:26,&quot;motor_c&quot;:24}
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code>、<code>master</code>、<code>sign</code></td>
+<td>整数</td>
+<td>电机 ID 1–6、反馈 CAN ID 0、方向符号。仅 J5 为 −1，其余为 +1</td>
+</tr>
+<tr>
+<td><code>mode_id</code>、<code>ratio</code></td>
+<td>整数、数</td>
+<td>驱动模式编号（实测 1 为 MIT）及减速比</td>
+</tr>
+<tr>
+<td><code>timeout_ticks</code></td>
+<td>整数</td>
+<td>电机 TIMEOUT 寄存器，每计数 50 µs。2000 对应 100 ms，0 表示未启用。易失设置在电机重新上电后需逐轴复读</td>
+</tr>
+<tr>
+<td><code>pvt_max</code></td>
+<td>3 个数</td>
+<td>位置、速度、转矩报文映射范围，依次为 rad、rad/s、N·m，不能当作运动限值</td>
+</tr>
+<tr>
+<td><code>pm_rad</code>、<code>xout_rad</code></td>
+<td>数</td>
+<td>驱动器坐标下的控制位置 PM 和输出编码器位置 XOUT，rad</td>
+</tr>
+<tr>
+<td><code>q_deg</code>、<code>velocity_rad_s</code>、<code>effort_nm</code></td>
+<td>数</td>
+<td>与 <code>state</code> 相同的量，每项仅返回此轴的单值</td>
+</tr>
+<tr>
+<td><code>drive_state</code>、<code>current_a</code></td>
+<td>整数、null</td>
+<td>单轴状态码及不可用的电流</td>
+</tr>
+<tr>
+<td><code>mos_c</code>、<code>motor_c</code></td>
+<td>整数</td>
+<td>功率管和电机温度，°C</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>q_deg = sign × remainder(xout_rad, 2π) × 180 / π</code>，按单圈归一化，不累计跨圈。上位机无需再除以减速比或对 J5 再次反号。方向与零位取自当前模型，报文不包含现场标定结果。</p>
+<h2 id="s1-2">3. 快换工具与软件锁</h2>
+<p>上位机完成工具识别后提交参数。MCU 重启时恢复裸快换座和锁定状态。工具写入只更新 RAM 中的整份记录及运动学模型。重新锁定会保留该记录。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>请求</th>
+<th>固件行为</th>
+<th>成功回复的其他字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>m6 tool-info</code></td>
+<td>从 RAM 读当前工具，无需查询电机</td>
+<td><code>tool</code>、<code>tool_um</code></td>
+</tr>
+<tr>
+<td><code>m6 reset-estop</code></td>
+<td>仅锁定时可用。重新读取六轴，全部 <code>drive_state=0</code> 才解锁</td>
+<td><code>estop=false</code></td>
+</tr>
+<tr>
+<td><code>m6 heartbeat</code></td>
+<td>仅在解锁有效期内续期</td>
+<td><code>heartbeat_ms=750</code></td>
+</tr>
+<tr>
+<td><code>m6 tool z</code></td>
+<td>沿安装面局部 +Z 设置 0–80 mm。ID 和其他五个分量归零，质量恢复未知。<code>tool 0</code> 恢复裸座</td>
+<td><code>tool</code>、<code>tool_um</code></td>
+</tr>
+<tr>
+<td><code>m6 tool id x y z rx ry rz [mass_g]</code></td>
+<td>设置完整工具。写入前和提交前均检查解锁状态</td>
+<td><code>tool</code>、<code>tool_um</code></td>
+</tr>
+<tr>
+<td><code>m6 estop</code></td>
+<td>立即锁定，可重复，无 CAN 写入</td>
+<td><code>estop=true</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>两种 <code>tool</code> 写入均要求六轴报告失能，且各轴角速度绝对值 ≤ 0.05 rad/s。有效期从 MCU 成功解锁或处理有效心跳起算 750 ms。普通查询、写工具和 USB 连接本身均不续期。到期自动锁定，过期心跳无法解锁。这个时间与驱动器的 <code>timeout_ticks</code>、串口读写超时相互独立。</p>
+<p>工具对象含整数 <code>id</code>（0–65535）、六个数的 <code>tcp</code> 和质量 <code>mass_g</code>。要求 <code>z ≥ 0</code>、<code>√(x²+y²+z²) ≤ 80 mm</code>、各安装角在 ±180° 内。质量为非负克数，仅作记录。未知时省略最后一个参数，回复中为 <code>null</code>。<code>tool_um</code> 是平移向量长度换成 μm 后四舍五入得到的整数，偏心工具的长度可大于 z。</p>
+<p>以下示例用虚构的 42 号工具，展示已解锁情况下的写入回执。</p>
+<pre><code class="language-text">→ m6 tool 42 3 -2 34 0 15 25 75\r
+← {&quot;ok&quot;:true,&quot;source&quot;:&quot;can_readonly&quot;,&quot;tool&quot;:{&quot;id&quot;:42,&quot;tcp&quot;:[3,-2,34,0,15,25],&quot;mass_g&quot;:75},&quot;tool_um&quot;:34191}
+</code></pre>
+<p>换头时先读 <code>info</code>、<code>state</code>。手动解锁后，在有效期内写入工具，必要时用 <code>heartbeat</code> 续期。收到成功回复后用 <code>tool-info</code> 和 <code>state</code> 核对完整记录及正解，最后用 <code>estop</code> 锁定。通信失败后重新读回确认。仅查看工具或预演位姿时可一直保持锁定。</p>
+<h2 id="s1-3">4. 逆解与路径预演</h2>
+<p>三条命令都重新读六轴，以当次关节角为起点。要求六轴失能、各轴角速度绝对值 ≤ 0.05 rad/s，且起点在模型范围内。成功回复都有 <code>actuation=false</code> 和六个数的 <code>start_deg</code>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>请求</th>
+<th>计算方式</th>
+<th>其他回复字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>m6 solutions x y z rx ry rz</code></td>
+<td>求指定末端位姿的关节解，按距起点的关节欧氏距离升序排列</td>
+<td><code>solutions_deg</code> 为 1–8 组关节角，每组 6 个数，°</td>
+</tr>
+<tr>
+<td><code>m6 plan-line x y z rx ry rz</code></td>
+<td>TCP 直线插值，朝向沿最短旋转插值，逐段求连续关节解</td>
+<td><code>end_deg</code>、<code>start_tcp</code>、<code>end_tcp</code>、<code>duration_s</code>、<code>segments</code></td>
+</tr>
+<tr>
+<td><code>m6 lift-plan</code></td>
+<td>保持当前朝向，沿基座 +Z 预演 5 mm，固定 3 s</td>
+<td>同 <code>plan-line</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>前两条必须传齐六个数，XYZ 各分量绝对值 ≤ 10000 mm，角度各分量绝对值 ≤ 360°。这是输入校验范围。若要保持朝向，可把最近一次 <code>state.tcp</code> 的后三项填到目标中。若要斜向到达，填入所需的绝对姿态。USB 不直接接收倾角、接近距离、候选解编号或指定时长。</p>
+<pre><code class="language-text">→ m6 solutions 175.48219 6.01843 16.21884 177.2892 0.74986 -124.97115\r
+→ m6 plan-line 175.48219 6.01843 16.21884 177.2892 0.74986 -124.97115\r
+</code></pre>
+<p>上面是两次独立请求，需分别等待回复。逆解成功只说明找到候选终点。直线预演独立求解，可能得到不同的关节终点或失败。路径结果不含碰撞、支撑接触或工作区检查。</p>
+<p><code>end_deg</code> 为六个关节角，<code>start_tcp</code> 和 <code>end_tcp</code> 为起点、终点正解，各 6 个数。<code>segments</code> 为分段数（整数 1–128），不含逐点轨迹。<code>duration_s</code> 为规划秒数，普通直线按估计最短时间向上取整到毫秒，上限 120 s。以下为一次实机预演的解码结果。</p>
+<pre><code class="language-text">→ m6 lift-plan\r
+← {&quot;ok&quot;:true,&quot;source&quot;:&quot;can_readonly&quot;,&quot;actuation&quot;:false,&quot;start_deg&quot;:[0.75146,-46.97194,75.88158,2.55586,58.92888,-55.6418],&quot;end_deg&quot;:[0.75146,-45.40457,75.81892,2.5138,60.5573,-55.55834],&quot;start_tcp&quot;:[175.52042,5.95393,11.27932,177.29585,0.75219,-124.97779],&quot;end_tcp&quot;:[175.52034,5.95393,16.27933,177.29587,0.7522,-124.97781],&quot;duration_s&quot;:3.0,&quot;segments&quot;:3}
+</code></pre>
+<h2 id="s1-4">5. CAN 查询计时</h2>
+<p><code>m6 bench-fast</code> 每轮读取 6 次驱动反馈，依据初始 PM 和 XOUT 及反馈位置变化估算关节角。<code>m6 bench-full</code> 每轮另读 6 次 XOUT。两者均要求工具写入锁定、各轴失能且角速度绝对值 ≤ 0.05 rad/s、MIT 模式、<code>timeout_ticks=2000</code>，并能通过 5 mm 虚拟抬升预演。</p>
+<p>每次命令连续运行 120 轮，期间占用串口命令处理线程，约 0.6 s 后一次性回复。统计包含 CAN 读取、正解与虚拟轨迹采样计算，不含初始预检、等待下一周期或 USB 往返。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>成功回复字段</th>
+<th>类型与含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reads_per_cycle</code>、<code>cycles</code>、<code>budget_us</code></td>
+<td>整数，每轮查询 6 或 12 次，共 120 轮，预算 5000 µs</td>
+</tr>
+<tr>
+<td><code>min_us</code>、<code>mean_us</code>、<code>max_us</code>、<code>overruns</code></td>
+<td>整数，最小、平均、最大耗时（µs）以及耗时 ≥ 预算的轮数</td>
+</tr>
+<tr>
+<td><code>max_delta_deg</code></td>
+<td>数，各轴相对起点的最大绝对角偏差，°</td>
+</tr>
+<tr>
+<td><code>measured_tcp</code>、<code>virtual_tcp</code></td>
+<td>各 6 个数，最后一轮反馈和虚拟路径终点的基座系位姿</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s1-5">6. 错误处理</h2>
+<pre><code class="language-text">→ m6 tool 50\r
+← {&quot;ok&quot;:false,&quot;error&quot;:&quot;estop&quot;}
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><code>error</code></th>
+<th>含义与附加字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>starting</code></td>
+<td>主控通信尚未就绪</td>
+</tr>
+<tr>
+<td><code>readonly</code></td>
+<td>未识别或未开放的子命令、部分参数格式错误。示例为 <code>axis 7</code></td>
+</tr>
+<tr>
+<td><code>arguments</code>、<code>number</code></td>
+<td>参数数量不符或规划参数无法解析、非有限、超出输入范围</td>
+</tr>
+<tr>
+<td><code>can_read</code></td>
+<td>读取失败，附整数 <code>id</code>、<code>reg</code>、<code>rc</code>。见下方说明</td>
+</tr>
+<tr>
+<td><code>estop</code>、<code>not_latched</code></td>
+<td>锁定时尝试写工具或续期，或已解锁时重复解锁</td>
+</tr>
+<tr>
+<td><code>not_disabled</code></td>
+<td>解锁时发现驱动状态非零</td>
+</tr>
+<tr>
+<td><code>not_stationary_disabled</code></td>
+<td>写工具或预演时发现驱动状态非零或速度超限</td>
+</tr>
+<tr>
+<td><code>tool_invalid</code>、<code>unconfirmed</code></td>
+<td>工具格式或范围无效，或生成工具回复失败、提交前权限已到期</td>
+</tr>
+<tr>
+<td><code>joint_limit</code>、<code>ik_failed</code></td>
+<td>起点超出关节范围，或未找到满足限制的逆解</td>
+</tr>
+<tr>
+<td><code>line_failed</code>、<code>duration</code>、<code>buffer</code></td>
+<td>无法生成连续路径或分段超限，估计时长异常或超限，规划回复缓冲区不足</td>
+</tr>
+<tr>
+<td><code>lock_required</code>、<code>preflight</code>、<code>preview_ik</code></td>
+<td>计时测试未锁定、轴预检未通过（附整数 <code>id</code>）或虚拟抬升规划失败</td>
+</tr>
+<tr>
+<td><code>feedback</code></td>
+<td>计时过程中状态、速度或偏差异常，附整数 <code>id</code> 和从 0 开始的轮次 <code>cycle</code>。偏差限值为 0.20°</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>can_read.id</code> 通常为轴号，<code>rc</code> 为固件负错误码。<code>reg</code> 在 JSON 中为十进制整数，−1 表示驱动反馈查询，7/8/9/10 对应 Master/电机 ID/TIMEOUT/模式，20/21/22/23 对应减速比和 P/V/T 映射范围，80/81 对应 PM/XOUT。回复缓冲区不足也可能返回 <code>can_read</code>，此时 <code>reg=0</code>，整组错误可带 <code>id=0</code>。CAN 发送失败会锁存总线错误并停止总线，单次未收到匹配回包则可能仍有 <code>info.bus_error=0</code>。</p>
+<h2 id="s1-6">7. H723 联调版 v12 扩展</h2>
+<p>仅在产品名为 <code>MicroPivot-M6 Commission</code> 且 <code>m6 info</code> 返回下列身份时使用。这里的 v12 为签名程序版本，USB 文本协议仍为 API 9。查询接口保留原来源名，<code>actuation=false</code> 表示没有运动输出。普通客户端仅发查询，禁止连接时自动改参数。</p>
+<pre><code class="language-json">{
+  &quot;ok&quot;: true,
+  &quot;source&quot;: &quot;can_readonly&quot;,
+  &quot;bitrate&quot;: 1000000,
+  &quot;api&quot;: 9,
+  &quot;actuation&quot;: false,
+  &quot;firmware&quot;: &quot;commission-v12&quot;,
+  &quot;timeout_setup&quot;: true,
+  &quot;bench_six&quot;: true,
+  &quot;lift_audit&quot;: true,
+  &quot;bus_error&quot;: 0,
+  &quot;estop&quot;: true,
+  &quot;heartbeat_ms&quot;: 750
+}</code></pre>
+<p>以下四个命令均无参数，需要软件锁定、无总线异常且驱动失能。设备返回单行 JSON。维护接口避免与孪生页面同时占用串口。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>回复与行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>m6 timeout-status</code></td>
+<td>两轮读取六轴。回复来源为 <code>commission</code>，<code>operation=check</code>。六个 <code>timeout_ticks</code> 依 J1 到 J6 排列。每计数 50 µs，0 代表本项目按保护关闭处理。</td>
+</tr>
+<tr>
+<td><code>m6 set-timeout-100ms</code></td>
+<td>仅限现场专门授权的失能维护。对 0 值逐轴设为 2000，已是 2000 的轴跳过，其他非零值阻止写入。逐轴核对回显及独立回读，最后复读全组。<code>operation=ram</code>，未发保存，电机掉电后重新检查。</td>
+</tr>
+<tr>
+<td><code>m6 bench-six</code></td>
+<td>需六轴 2000 计数。120 轮，每轮 6 组 XOUT 和反馈查询，再查 6 次反馈。返回 <code>source=can_readonly</code>、<code>reads_per_cycle=18</code>、<code>budget_us=5000</code> 及耗时统计。<code>status_only_proxy=true</code> 表示没有测量 MIT 目标响应。</td>
+</tr>
+<tr>
+<td><code>m6 lift-audit</code></td>
+<td>只读核对裸座定姿上抬 5 mm 的轨迹与位置编码。回复来源为 <code>timeout_setup</code>。重力值是模型估算。该命令按裸座计算，装有工具时不适用。</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>before_zero_mask</code> 和 <code>conflict_mask</code> 的 bit 0 到 5 对应 J1 到 J6。成功读完并不表示超时设置正确，需检查 <code>verified_100ms</code> 和六个计数。成功写入后另发 <code>timeout-status</code> 和 <code>axis N</code> 核对。超时、掉线、<code>timeout_check</code> 或 <code>reread_required</code> 表示结果未确认，可能已有部分轴修改。结束本次会话，重新连接后只读复核，禁止自动重发。<code>budget</code>、<code>deadline</code> 或其他计时错误不能视为通过。见<a href="examples/commission-v12.json">去掉设备标识的实测应答</a>。</p>
+<h2 id="s1-7">8. v13 腕部调试版</h2>
+<p>USB 产品 <code>MicroPivot-M6 Wrist</code> 的 <a href="examples/wrist-v13.json">实机应答</a> 保留 <code>api=9</code>。普通客户端先检查 <code>info.firmware=wrist-v13</code>、<code>actuation=true</code>、<code>wrist_axis=6</code>、<code>bus_error=0</code>。数据来源 <code>can_readonly</code> 和 <code>state.mode=readonly</code> 描述诊断通路，不能据此判断固件没有电机输出。以 <code>info</code> 核对固件能力，各诊断回复的 <code>actuation=false</code> 只说明本次命令不产生运动。</p>
+<ul>
+<li>只有空闲且串口未被现场面板占用时才做诊断。启动为 <code>wrist_phase=locked</code>。第一轮结束并确认失能后为 <code>held</code>，第二轮结束为 <code>done</code>。任何试验中的无关请求都可能中止试验。遇到故障、忙、失联或失能未确认时停止轮询，交给现场人员处理。</li>
+<li>保留 API 9 的读取、工具与预演，也支持第 7 节的联调功能。新增 <code>m6 bench-cycle19</code>，120 轮，每轮在 18 笔查询前轮流核对一轴 TIMEOUT。返回 <code>max_start_late_us</code>、<code>max_period_jitter_us</code>、<code>max_elapsed_us</code>。计时不含真实的 MIT 目标。网页没有电机命令或驱动参数写入口。</li>
+<li><code>wrist-check-off</code> 是在六轴已静止失能时发给 J6 的真实失能帧测试。它会发 CAN 控制帧，普通客户端不得自动执行。回复 <code>reply_us</code> 仅是这笔收发用时，<code>quiet_ms</code> 是随后复查前的静默间隔。该测试不验证运动中停车。</li>
+<li>专用本机面板独占串口，分原位保持和往返两轮，分别需要现场持续按住。准备、续期和试验应答使用 <code>source=wrist</code>，不可经网页或业务客户端透传、记录许可令牌或自动重放。阶段依次为 <code>ready</code>、<code>starting</code>、<code>active</code>、<code>stopping</code>，最终进入 <code>held</code>、<code>done</code> 或 <code>fault</code>。未通过预检时直接拒绝。低位返回 <code>low_tcp</code>，预检失效后不恢复。试验期间 <code>estop</code> 会撤销许可，空闲时仍只锁定工具设置。它不切断硬件电源。</li>
+<li><code>wrist-result</code> 无参数，读取阶段、轮次、原因、J6 正向峰值、末次偏差和反馈转矩绝对峰值。仅在已执行的本轮终态检查 <code>disabled</code>。初始 <code>locked</code> 时它为 false，表示没有试验后的失能确认，并不表示驱动正在使能。读取实时状态以六轴 <code>drive_state</code> 为准。本版没有通用 MOVEJ、MOVEL 或整机跟随。</li>
+</ul>
+<h3>8.1 识别 19 笔检查的反馈异常</h3>
+<p>2026-12-23 的诊断更新仍使用 API 9 和 <code>wrist-v13</code>。以 <code>info.bench_feedback_detail=true</code> 识别新增能力。见<a href="examples/wrist-feedback.json">实测版本信息、旧版故障和新版离线注入样例</a>。</p>
+<p>仅对 <code>m6 bench-cycle19</code> 的 <code>ok=false, error=feedback</code> 解析以下字段。主控在首次判定失败后立即退出，保留当时的读数。上位机应保存原始回复并结束本轮。旧版只有 <code>id</code>、<code>cycle</code>、<code>rc=-5</code> 等基础信息，须显示“触发项未知”。不要自动重试或以之后的正常读数补填。总线读取失败、TIMEOUT 改变和周期超时分别报告 <code>can_read</code>、<code>timeout_changed</code>、<code>deadline</code>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code>、<code>cycle</code></td>
+<td>轴号 1–6。计时循环编号从 0 到 119，例 <code>118</code> 为第 119 轮。</td>
+</tr>
+<tr>
+<td><code>step</code>、<code>reg</code></td>
+<td>触发检查前最后一笔查询。0 读轮值轴 TIMEOUT，1–12 按 J1 至 J6 交替读 XOUT、STATUS，13–18 依次读六轴 STATUS。整轴前扫和后扫使用 <code>-1</code>、<code>FULL</code>，对应 <code>cycle=0</code> 和 <code>120</code>。</td>
+</tr>
+<tr>
+<td><code>reason</code>、<code>value</code>、<code>limit</code></td>
+<td>首个未通过的检查、带符号的读数和判定基准。部分检查使用该轴已有的最近读数，应以 <code>reason</code> 判断异常项。非有限浮点值为 JSON <code>null</code>。</td>
+</tr>
+<tr>
+<td><code>elapsed_us</code></td>
+<td>从当轮计划开始到失败的微秒数，含启动延迟。前扫和后扫为 0。</td>
+</tr>
+<tr>
+<td><code>q0_rad</code>、<code>pm0_rad</code></td>
+<td>该轴前扫的关节角和 PM 位置基准，单位 rad。</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><code>reason</code></th>
+<th>通过条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lock</code>、<code>bus</code>、<code>not_ready</code>、<code>timeout</code>、<code>mode</code>、<code>drive_state</code></td>
+<td>分别要求软件锁定、总线无错误、轴已就绪、2000 计数、MIT 模式、失能，读数与基准相等。</td>
+</tr>
+<tr>
+<td><code>mos_c</code>、<code>motor_c</code></td>
+<td>温度低于 55 °C。</td>
+</tr>
+<tr>
+<td><code>velocity_rad_s</code></td>
+<td>速度绝对值 ≤ 0.05 rad/s。</td>
+</tr>
+<tr>
+<td><code>position_rad</code>、<code>effort_nm</code></td>
+<td>反馈位置与转矩的绝对值分别严格小于该轴映射上限。</td>
+</tr>
+<tr>
+<td><code>pm_delta_deg</code>、<code>q_delta_deg</code>、<code>pm_register_delta_deg</code></td>
+<td>反馈位置、关节角、PM 寄存器位置相对各自基准的偏移绝对值 ≤ 0.15°。</td>
+</tr>
+</tbody>
+</table></div>
+<p>以主控返回的 <code>ok</code> 为准，显示时的浮点舍入可能掩盖越界。成功也只表明本轮只读检查通过。</p>
+<h3>8.2 J6 试验结束后读取逐周期记录</h3>
+<p>此能力属于可选诊断版，仍使用 API 9。<a href="examples/wrist-trace-boot.json">样机实测</a>中，启动后两次查询均为 <code>wrist_trace=true</code>、<code>wrist_phase=locked</code>，空记录查询返回 <code>trace_unavailable</code>。旧版无此字段，无法补取旧试验的过程数据。业务客户端不要自动探测、轮询或在现场面板占用串口时查询。试验中无关命令会撤销许可。</p>
+<ol>
+<li>现场试验结束且串口已释放后，专用诊断客户端独占串口。检查 <code>m6 info</code> 的 <code>wrist_trace=true</code>、<code>firmware=wrist-v13</code>、<code>wrist_axis=6</code>、<code>estop=true</code>、<code>bus_error=0</code>，并确认 <code>wrist_phase</code> 为 <code>held</code>、<code>done</code> 或 <code>fault</code>。</li>
+<li>查询 <code>m6 wrist-result</code>，核对同一终态、<code>seq=0</code> 和 <code>disabled=true</code>。故障轮次只供诊断。<code>response_unresolved</code> 表示往返反馈不足。所有版本要求 XOUT 正向峰值至少 0.06°，<code>nearest-p-pd24-v1</code> 还要求双编码器确认去程和回程。仅凭该错误无法定位机械原因。</li>
+<li>发送 <code>m6 wrist-trace 0</code>，按应答的 <code>count</code> 依次查询至 <code>count-1</code>，一问一答。索引为无符号十进制，不带前导零。复核索引、轮次、总数、初始值和时间顺序，最后复读 <code>info</code>、<code>wrist-result</code>。异常或中断时停止导出。</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>单条记录字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ok=true</code>、<code>source=wrist_trace</code>、<code>actuation=false</code></td>
+<td>从主控 RAM 读出，不发 CAN 帧，不改变试验阶段。</td>
+</tr>
+<tr>
+<td><code>trial</code>、<code>count</code>、<code>index</code></td>
+<td><code>hold</code> 最多 60 条，<code>jog</code> 最多 160 条，每周期 5 ms。索引从 0 开始。故障时可能只有部分已完成的周期。</td>
+</tr>
+<tr>
+<td><code>t_us</code></td>
+<td>从本轮发送使能前的计时起点到本周期 MIT 目标回复通过检查的微秒数。</td>
+</tr>
+<tr>
+<td><code>target_code</code></td>
+<td>实际发送并取得回复的 MIT 目标位置码，0 至 65535。按该轴 ±12.5 rad 映射，位置为 <code>target_code × 25 / 65535 − 12.5</code> rad。</td>
+</tr>
+<tr>
+<td><code>pm0_rad</code>、<code>mit_rad</code></td>
+<td>使能前 PM 基准与本周期 MIT 回复位置，单位 rad。</td>
+</tr>
+<tr>
+<td><code>pm_rad</code></td>
+<td>仅 <code>nearest-p-pd24-v1</code>。同周期 J6 XOUT 及 STATUS 之后读取的 0x50 电机侧折算位置，单位 rad。请与 <code>pm0_rad</code> 相减。</td>
+</tr>
+<tr>
+<td><code>xout0_rad</code>、<code>xout_rad</code></td>
+<td>使能前关节角基准与 MIT 回复之后独立读取的 XOUT 关节角，单位 rad。</td>
+</tr>
+<tr>
+<td><code>torque_nm</code></td>
+<td>本周期 MIT 目标回复的有符号反馈转矩，单位 N·m。</td>
+</tr>
+</tbody>
+</table></div>
+<p>只保留最近一次试验，准备下一轮成功或复位时失效。非法索引返回 <code>trace_index</code>，未满足读取条件、无记录或超出本轮条数返回 <code>trace_unavailable</code>，格式化失败返回 <code>trace_buffer</code>。错误使用 <code>source=wrist</code>、<code>ok=false</code>。读取不会授予运动许可。</p>
+<h3>8.3 v13 上位机只读联调</h3>
+<p>在解压后的 <code>protocol</code> 目录运行<a href="examples/usb-v13-check.py">检查脚本</a>。默认读取同目录的<a href="examples/usb-v13-check.json">实机报文</a>，离线检查不打开串口。</p>
+<pre><code class="language-sh">python3 examples/usb-v13-check.py
+</code></pre>
+<p>现场试验已结束、面板和网页服务均已释放串口时，可在安装了 <code>pyserial</code> 的 Linux 主机上执行一次实机检查。先核对设备，以下端口仅为示例。脚本按 USB 产品名 <code>MicroPivot-M6 Wrist</code> 和已登记的序列号识别样机。</p>
+<pre><code class="language-sh">python3 examples/usb-v13-check.py --port /dev/ttyACM0
+</code></pre>
+<p>脚本以 JSON 输出结果。用 <code>info</code> 核对身份和阶段，试验终态再查 <code>wrist-result</code>。用 <code>state</code>、<code>axis 1</code> 至 <code>axis 6</code> 和 <code>tool-info</code> 对照六轴读数和工具状态。目标取本轮 <code>state.tcp</code>，将基座系 Z 增加 1 mm，保持 X、Y 和姿态角不变。用 <code>solutions</code> 查候选关节角，再用 <code>plan-line</code> 查直线规划。两次查询各自读取起点，允许静止反馈有微小差异。脚本不解锁、不写参数、不启动运动。</p>
+<p><strong>故障处理</strong>　业务客户端检测到 <code>wrist_phase=fault</code> 应停用实机执行并停止自动轮询。本次 J6 往返记录为 <code>response_unresolved</code> 且 <code>disabled=true</code>，专用脚本可在核对终态后单次只读复核。界面应分别显示试验结论、六轴失能状态和规划结果。即使规划成功，故障仍然保留。<code>info.actuation=true</code> 仅说明 v13 具备 J6 专项试验能力，六轴运动接口尚未接入。</p>
+<p>本包记录来自 12 月 23 日 15:48 的样机，共 15 组请求与应答。使用裸快换座，六轴为 MIT、失能，TIMEOUT 均为 2000。脚本仅适用于这一样机配置，关节读数变化超过 0.15° 会中止。保存的是解码后的 JSON 对象和带有 CR 的请求字符串。耗时是主机观测值。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>上位机应显示的内容</th>
+<th>本轮记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通信及预演</td>
+<td><code>usb_check_ok=true</code>，4 组逆解，1 段直线，预计 0.281 s</td>
+</tr>
+<tr>
+<td>本次动作</td>
+<td><code>actuation=false</code>，<code>motion_permitted=false</code></td>
+</tr>
+<tr>
+<td>板上试验终态</td>
+<td><code>phase=fault</code>，<code>reason=response_unresolved</code>，原试验确认失能</td>
+</tr>
+<tr>
+<td>六轴实时反馈</td>
+<td><code>drive_state</code> 全为 0，<code>current_a=null</code> 代表没有电流数据，<code>effort_nm</code> 为转矩</td>
+</tr>
+<tr>
+<td>数据来源</td>
+<td><code>mode=usb_readonly</code> 表示实机采样，<code>offline_replay</code> 表示离线重放</td>
+</tr>
+</tbody>
+</table></div>
+<p>主机若要显示运动流程、进度和停车结果，请在独立仿真端使用 <a href="examples/control-v1-virtual.json">v1 虚拟联调报文</a>。本固件不接受业务客户端的 <code>MOVEJ</code>、<code>MOVEL</code> 或 <code>EXECUTE</code> 实机运动请求。</p>
+<h3>8.4 可选 J6 实测观测</h3>
+<p>在同一台 Linux 主机运行的业务上位机可以从 <code>http://127.0.0.1:8768/</code> 查看现场面板的抽样。下表描述这个独立只读服务。使用前检查固件能力，旧版 <code>wrist-v13</code> 缺少 <code>wrist_live</code> 时不会提供实时曲线。现场面板独占串口，业务客户端不得同时打开 USB。无控制、续期和重启接口。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>路径</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/live</code></td>
+<td>未收到面板快照时 HTTP 204。有数据时 HTTP 200 且 <code>schema=1</code>。损坏时 HTTP 503。</td>
+</tr>
+<tr>
+<td><code>GET /api/trial</code></td>
+<td>固定 2026-12-23 11:07 的 160 帧实机历史记录，带 <code>source=archive</code>。不会自动切换到现场。</td>
+</tr>
+</tbody>
+</table></div>
+<p>现场 JSON 中 <code>source=panel</code> 表示本机面板抽样，<code>source=wrist_trace</code> 表示终态确认失能并与同一轮抽样核对后的完整记录。每次读取返回本轮截至当前的全量数据，直接替换，勿累加。可按 100 ms 间隔查询。HTTP 错误、断开、<code>timestamp</code> 与本机 Unix 秒相差超过 1 秒且无终态时，显示状态未知。禁止用目标填充缺失读数。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>timestamp</code>、<code>phase</code>、<code>trial</code>、<code>active</code></td>
+<td>上位机生成快照时的 Unix 秒、阶段、保持或点动、是否处于现场采样。无数据或未更新时无法推断实际使能。</td>
+</tr>
+<tr>
+<td><code>samples[].ms</code></td>
+<td>从本轮开始至 MIT 应答的毫秒数。XOUT 在同周期稍后读取。</td>
+</tr>
+<tr>
+<td><code>samples[].target_deg</code></td>
+<td>量化后的位置目标相对起始 PM 的角度。</td>
+</tr>
+<tr>
+<td><code>samples[].xout_deg</code></td>
+<td>实际输出轴角相对起始 XOUT 的角度。</td>
+</tr>
+<tr>
+<td><code>samples[].torque_nm</code></td>
+<td>有符号反馈转矩，单位 N·m，无实测电流。</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td>尚无结果时为 null。有结果时核对 <code>phase</code>、<code>reason</code>、<code>disabled</code> 和 <code>peak_deg</code>。只在本轮终态正确且 <code>reason=complete</code>、<code>disabled=true</code> 时显示主控完成。</td>
+</tr>
+</tbody>
+</table></div>
+<p>已验证的实时观测格式对应 <code>info.wrist_live=true</code>，<code>wrist_encoding</code> 为 <code>nearest-p-v1</code> 或 <code>nearest-p-pd24-v1</code>。合法的现场按住应答处于 active 且已有完整样本时才附带 <code>live</code> 对象，含整数 <code>us</code>、<code>xout_udeg</code>、<code>target_udeg</code>、<code>torque_unm</code>。单位为微秒、微度、微度和微牛米。初帧可无数据。抽样可能漏掉峰值，试验结论以主控完整记录为准。业务上位机只读取本机 HTTP，不发按住命令。</p>
+<p>在 <code>nearest-p-pd24-v1</code> 的 160 帧往返记录中，分别计算 XOUT 和 PM 的第 0–19、70–89、140–159 帧角度均值，索引从 0 开始。两路的中段减首段、中段减末段都必须至少为 0.06°。原有峰值、回位和停机检查仍适用。PM 仅在失能后的完整记录里提供，HTTP 实时快照不包含 PM。</p>
+<p>可在本机运行 <code>python3 examples/j6-read.py</code> 读取一次当前快照，或加 <code>--archive</code> 验证历史记录。脚本不打开串口。正常采样、历史记录及失联分别显示，均不返回运动许可。</p></article><article id="doc2" class="draft"><div class="label">本地与虚拟端</div><h1>HTTP 与仿真</h1><p><a href="#doc1">主控 USB v9</a></p>
+<p><strong>当前只读 v9 没有通用六轴运动和孪生跟随接口。</strong> 上位机可读取实机反馈、更新主控 RAM 中的工具参数、查询解算结果。预演关节角和末端位姿都不会驱动电机。下文的运动命令仅供 MuJoCo 和回环固件调试。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>入口</th>
+<th>默认地址</th>
+<th>从 <code>state</code> 识别数据源</th>
+<th>可用范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实机镜像 <code>live</code></td>
+<td><code>http://127.0.0.1:8766</code></td>
+<td><code>source="can_readonly"</code>、<code>mode="readonly"</code>、<code>api=9</code></td>
+<td>实机反馈、工具、规划、本机区域和轨迹预演</td>
+</tr>
+<tr>
+<td>MuJoCo <code>web</code></td>
+<td><code>http://127.0.0.1:8765</code></td>
+<td><code>source="mujoco"</code></td>
+<td>仿真反馈、工具、规划、虚拟运动、外力演示</td>
+</tr>
+<tr>
+<td>独立单轴仿真</td>
+<td><code>http://127.0.0.1:8767/axis-debug</code></td>
+<td><code>GET /axis-debug/state</code> 返回 <code>control="simulation"</code></td>
+<td>单个虚拟电机维修操作，不连接串口</td>
+</tr>
+<tr>
+<td>Zephyr 回环</td>
+<td>USB CDC 或虚拟串口</td>
+<td><code>source="loopback"</code></td>
+<td>理想关节反馈、虚拟运动，CAN 关闭</td>
+</tr>
+</tbody>
+</table></div>
+<p>端口可改。先查状态确认数据源。关节向量按 J1 到 J6 排列，软件限位依次为 ±180°、±75°、±120°、±180°、±90°、±180°。位姿为 <code>[x,y,z,roll,pitch,yaw]</code>，位置用 mm，角度用 °，旋转为 <code>Rz(yaw) Ry(pitch) Rx(roll)</code>。目标和反馈使用基座坐标系，原点在底座安装面中心。工具偏移使用裸快换座局部坐标系。</p>
+<p>v13 的本机镜像仍不转发动力控制。HTTP <code>/state</code> 的 <code>firmware=wrist-v13</code> 与 <code>wrist_phase</code> 可供显示，阶段在镜像独占串口连接时读取。启动本机卸载面板前关闭镜像。两者不能同时使用。</p>
+<h2 id="s2-0">本机调试入口</h2>
+<p>已启动服务时，同一台电脑可直接用下面的请求查看状态及预演。只读镜像占用板端串口，直接做 USB 联调前应先退出镜像。</p>
+<pre><code class="language-sh">curl -sS http://127.0.0.1:8766/state
+curl -sS -H 'Content-Type: application/json' -d '{&quot;xyz_mm&quot;:[170,20,75],&quot;rpy_deg&quot;:[180,0,-110]}' http://127.0.0.1:8766/plan
+</code></pre>
+<p>完整工程中进入 <code>MicroPivot-M6/MCUMain</code>，在已安装依赖和已生成 <code>build/libm6.so</code> 的环境中运行 <code>python3 m6.py web</code> 可启动仿真。实机镜像用 <code>python3 m6.py live &lt;主控串口路径&gt;</code>。独立协议包无需工程即可使用 <a href="examples/loopback.json">仿真回包记录</a> 测试解析。</p>
+<h2 id="s2-1">HTTP 约定</h2>
+<p>服务仅监听本机。POST 使用 UTF-8 JSON，请求头 <code>Content-Type: application/json</code> 须精确匹配，带 <code>Content-Length</code>。Host 仅接受 <code>127.0.0.1:端口</code> 或 <code>localhost:端口</code>，Origin 可省略，提供时须等于 <code>http://</code> 加 Host。正文非空，<code>/command</code>、<code>/plan</code>、<code>/tool</code> 最多 512 字节，其余 POST 最多 16384 字节。实机镜像拒绝重复字段、NaN 和 Infinity。</p>
+<p>先检查 HTTP 状态，再解析业务结果。未知 GET 返回 404，未知 POST 或媒体类型不符返回 400，来源不符或实机镜像拒绝转发命令返回 403，这些响应可为 HTML。HTTP 200 仍可能返回 <code>{"ok":false,"error":"busy"}</code>。错误文本有时包含底层异常。超时或 <code>unconfirmed</code> 时重新读取状态和工具，避免自动重发写请求。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>方法与路径</th>
+<th>请求及返回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /</code>、<code>GET /view</code></td>
+<td>分别返回 HTML 控制台和最近渲染的 JPEG。实机画面随反馈更新，读取图片不会刷新 CAN 状态。</td>
+</tr>
+<tr>
+<td><code>GET /state</code></td>
+<td>返回当前状态，附加 <code>sim_s</code>、<code>contacts</code>、<code>limits</code>。三者分别是模型时间、模型接触数和六轴正限位角。实机镜像只更新运动学，不能据此推断实机接触。</td>
+</tr>
+<tr>
+<td><code>POST /command</code></td>
+<td>正文可为相机数组 <code>[105,-18,0.62]</code>，依次为方位角、仰角和距离（°、°、m），成功返回 <code>{"ok":true}</code>。命令用 JSON 字符串传入，例如 <code>"estop"</code>。</td>
+</tr>
+</tbody>
+</table></div>
+<p>实机 <code>/state</code> 包含 USB <code>state</code> 的 <code>q_deg</code>、<code>tcp</code>、<code>tool</code>、<code>tool_mm</code>、<code>velocity_rad_s</code>、<code>effort_nm</code>、<code>drive_state</code> 和 <code>estop</code> 等字段。实测电流暂缺，<code>current_a=null</code>、<code>current_source="none"</code>。另有 <code>api</code>、<code>heartbeat_ms</code>、正解位置偏差 <code>fk_error_mm</code> 和六份 <code>axes</code> 详情。主状态逐次读取，<code>axes</code> 首次及缓存超过 5 秒时刷新。符合工作区条件时附带 <code>points_mm</code> 和当前 <code>view_id</code>，无预演时 ID 为 <code>null</code>。</p>
+<p>v13 实机镜像的 <code>GET /state</code> 可选返回 <code>wrist_geometry</code>。该字段由上位机利用已有反馈计算，不向主控发送额外命令。它始终带有 <code>actuation=false</code> 和 <code>motion_permitted=false</code>，只对本机已保存的 <code>revision</code> 生效。区域修改、状态丢失或版本不符时请清除旧结果。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><code>wrist_geometry.status</code></th>
+<th>显示方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>no_workcell</code>、<code>invalid_workcell</code>、<code>workcell_changed</code></td>
+<td>工作区未保存、不可读或已变化。无间隙结论</td>
+</tr>
+<tr>
+<td><code>pose_unavailable</code></td>
+<td>当前状态或位姿不适用。无间隙结论</td>
+</tr>
+<tr>
+<td><code>model_clear</code>、<code>restricted</code></td>
+<td>读取 <code>geometry.link</code>、<code>geometry.zone</code> 和 <code>geometry.clearance_mm</code>。对应限制最大的连杆、边界或障碍物、带符号的模型余量。该值已扣除 <code>geometry.deviation_mm</code> 等偏差余量</td>
+</tr>
+</tbody>
+</table></div>
+<p>计算覆盖裸座 J6 从当前姿态正向 0.15° 再返回，包含其余轴的双向偏差。模型无法测量实际净空、工装受力、线缆或故障后的运动。即使未检出越界，也不会自动执行或替代现场面板的独立复核。</p>
+<p>实机 <code>/command</code> 仅接受相机数组和三个精确字符串 <code>"estop"</code>、<code>"reset-estop"</code>、<code>"heartbeat"</code>。前两者成功回传 <code>ok,source,estop</code>，心跳回传 <code>ok,source,heartbeat_ms</code>。<strong>这里的锁仅控制工具参数写入</strong>。主控上电锁定，六轴失能才可解锁，750 ms 内有效心跳可续期，状态轮询不续期。无会话时心跳返回 <code>no_session</code>。不支持任意 USB 命令透传。</p>
+<h2 id="s2-2">单轴维修</h2>
+<p>8766 与 8767 的 <code>GET /axis-debug</code> 返回独立页面，<code>GET /axis-debug/state</code> 返回六轴反馈和控制状态。检查 <code>ok</code>、<code>source</code> 和 <code>control</code>。仅当来源为 <code>mujoco</code> 且 <code>control="simulation"</code> 时才可调用仿真控制接口。两种来源都返回 <code>actuation=false</code>、<code>motion_permitted=false</code>，没有真实运动许可。见<a href="examples/axis-debug.json">逐次请求及反馈样例</a>。</p>
+<ul>
+<li>8766 提供 <code>source="can_readonly"</code>、<code>control="readonly"</code>、<code>mode="readonly"</code>。单轴页重新获取逐轴寄存器和整组状态。单轴 POST 返回 <code>ok=false, error=readonly</code>，没有对应的实机运动 USB 命令。</li>
+<li><code>axes</code> 按 J1 至 J6 提供 <code>id, q_deg, velocity_rad_s, effort_nm, drive_state, current_a, timeout_ticks, motor_c, mos_c, mode_id</code>。未知值为 null。当前真实反馈没有电流读数。力矩单位为 N·m。实机时间计数 2000 对应 100 ms。</li>
+<li>8767 的 <code>mode</code> 为 <code>disabled</code>、<code>hold</code> 或 <code>jog</code>。同时仅允许一个轴，<code>selected</code> 为轴号，<code>target_deg</code> 为目标关节角，失能时两项均为 null。<code>limits_deg</code> 是六组模型关节下限和上限。仿真中未选轴由虚拟工装固定，没有桌面接触模型。</li>
+</ul>
+<p>仅限 8767 上的 <code>POST /axis-debug</code>。使用 JSON 对象，每次传入 <code>axis</code>（整数 1 至 6）、<code>revision</code>（上一次读取或应答中的版本整数）和 <code>action</code>。仅 <code>jog</code> 另需 <code>direction</code>。不接受额外字段。成功返回完整状态，失败返回 <code>ok=false</code> 及 <code>error</code>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>action</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hold</td>
+<td>从 disabled 开始，用选中关节的即时角度建立保持</td>
+</tr>
+<tr>
+<td>jog</td>
+<td>从 hold 开始。direction 必须是整数 −1 或 1。目标变化率 1°/s，单次最多 2°，到限转入 hold</td>
+</tr>
+<tr>
+<td>stop</td>
+<td>从 jog 回到 hold，按停止时的反馈角保持。已经保持时幂等</td>
+</tr>
+<tr>
+<td>disable</td>
+<td>撤销选中轴的位置伺服输出，确认 disabled 后才可换轴</td>
+</tr>
+<tr>
+<td>refresh</td>
+<td>仅为当前轴续期，不能开始或恢复动作</td>
+</tr>
+</tbody>
+</table></div>
+<p>状态转换时版本递增。使用本机时间，仿真操作有效期 800 ms，页面前台操作期间约每 200 ms 续期。查询不续期。失焦后请求失能并停止续期。旧版本返回 <code>stale_revision</code>，其他轴返回 <code>axis_busy</code>。到限和操作同时发生时，前一版本的 stop 或 refresh 可读回新保持状态但不续期，前一版本的 disable 可撤销同轴刚进入的保持。发生未知结果时停止续期，重新查询，避免自动重发。仿真续期和驱动器的通信超时为两个独立参数。</p>
+<h2 id="s2-3">工具和位姿预演</h2>
+<h3>POST /tool</h3>
+<p>上位机读取工具并确认换头后，提交以下两种正文之一。简写 <code>{"length_mm":50}</code> 代表 ID 0、沿快换座 +Z 偏移 50 mm、零安装角、质量未知。完整示例如下。</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: 42,
+  &quot;tcp&quot;: [3, -2, 34, 0, 15, 25],
+  &quot;mass_g&quot;: 75
+}</code></pre>
+<p><code>id</code> 为 0–65535 整数，偏移向量长度 ≤80 mm 且 z ≥0，每个安装角在 ±180° 内。<code>mass_g</code> 可省略或为 <code>null</code>，数值须非负，仅记录。工具信息用于计算 TCP，接口不驱动换头机构。</p>
+<p>实机 v9 要求工具写入权限有效、六轴均失能且各轴绝对速度 ≤0.05 rad/s。服务写入后独立回读，成功返回 <code>{"ok":true,"source":"can_readonly","tool":{"id":42,"tcp":[3,-2,34,0,15,25],"mass_g":75}}</code>。仿真成功返回完整状态。旧版兼容路径（<code>api=8</code>）只接受最多三位小数的 <code>length_mm</code>，回传 <code>tool_mm</code>，完整资料会返回 <code>requires_v9</code>。</p>
+<h3>POST /plan</h3>
+<p>两种 HTTP 服务均可预演。下例指定工具轴相对竖直向下倾斜 20°，朝基座 +X 偏转，绕工具轴自转 110°，最后沿工具轴接近 10 mm。</p>
+<pre><code class="language-json">{
+  &quot;xyz_mm&quot;: [170, 20, 75],
+  &quot;tilt_deg&quot;: [20, 0, 110],
+  &quot;approach_mm&quot;: 10
+}</code></pre>
+<ul>
+<li><code>xyz_mm</code> 必填，三个分量各在 ±1000 mm 内。省略姿态时保持当前 TCP 朝向。指定姿态只能选 <code>rpy_deg:[roll,pitch,yaw]</code>（各 ±180°）或 <code>tilt_deg:[倾角,方位角,自转角]</code>（0–180°、±360°、±360°）。方位角从 +X 朝 +Y 增加，完整旋转为 <code>Rz(方位角) Ry(-倾角) Rx(180°) Rz(自转角)</code>。</li>
+<li><code>approach_mm</code> 可选，范围 0–80，默认 0。正值表示先到达“目标位置减去接近距离乘以目标 TCP 的 +Z 单位向量”，再定姿进入目标。</li>
+<li>仿真须处于 <code>idle</code>。实机要求六轴失能且各轴绝对速度 ≤0.05 rad/s，可保持软件锁定。v9 在主控求逆解和第一段直线，第二段接近由本机计算。仿真和旧版兼容路径均在本机计算。</li>
+<li>成功字段为 <code>ok,actuation=false,input,planner,pose,start_deg,solutions_deg,approach_mm,line</code>。<code>input</code> 表示反馈源，<code>planner</code> 表示逆解来源。<code>solutions_deg</code> 最多 8 组六轴角，按与起点的关节距离排序。无解返回 <code>ik_failed</code>。</li>
+<li><strong>终点有解仍可能无法走直线。</strong> 顶层 <code>ok=true</code> 时另查 <code>line.ok</code>。成功时 <code>line.segments</code> 为一或两段，每段含 <code>source,start_deg,end_deg,start_tcp,end_tcp,duration_s,segments,actuation</code>，段内 <code>segments</code> 为插补段数。失败时如 <code>"line":{"ok":false,"error":"line_failed"}</code>。本接口不检查工作区域。</li>
+</ul>
+<p>用 MuJoCo 默认零关节角和裸快换座测试上述请求，得到 4 组终点解，同时 <code>line.error="line_failed"</code>。这一组合可用于测试上位机如何分别显示逆解和路径结果。</p>
+<h2 id="s2-4">实机镜像的工作区与轨迹</h2>
+<h3>POST /verify-arm</h3>
+<p>仅登记的 v13 实机镜像，主控软件锁定、腕部阶段 locked、六轴静止失能、裸快换座。请求正文只接受空对象 <code>{}</code>。一次调用完成一轮，不排队、不重发、不调整 TIMEOUT、不向电机发送目标。浏览器等待上限为 20 秒。自检期间不应解锁或切换工具。只在需要时手动发起，勿轮询此接口。</p>
+<pre><code class="language-sh">curl --max-time 20 -sS -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:8766/verify-arm
+</code></pre>
+<p><a href="examples/verify-arm.json">实测摘要与字段示例</a>中 <code>ok=true</code> 表示诊断完成。即使一条或两条路径失败，仍会返回已完成的诊断结果。成功应答始终有 <code>actuation=false</code> 和 <code>motion_permitted=false</code>。不要将结果转换为运动请求或许可。其他错误应答可能只有 <code>ok=false</code> 和 <code>error</code>。</p>
+<p>如果 19 笔计时中的反馈检查失败，可能额外返回 <code>feedback</code> 对象。先检查 <code>ok=false</code>，再读取 <code>feedback.id, cycle, rc</code>。当采样位置和诊断字段完整时，另含 <code>step, reg, reason, value, limit, elapsed_us, q0_rad, pm0_rad</code>，含义见 <a href="#doc1">USB 协议 8.1 节</a>。具体原因缺失时按未知处理，勿解析中文 <code>error</code> 推测。若有 <code>report_file</code>，在本机报告的 <code>evidence.diagnostic.log</code> 中可找到原始回复。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>started_at, checked_at, report_file</code></td>
+<td>带 UTC 偏移的起止时间和本机 build/readings 中的文件名。原始文件分为 summary 和 evidence</td>
+</tr>
+<tr>
+<td><code>samples, q_deg, tcp, drive_state, timeout_ticks</code></td>
+<td>61 轮逐轴复读和主状态采样，返回最后一组角度、位姿、状态和超时计数。正常为 6 个 2000，等于 100 ms</td>
+</tr>
+<tr>
+<td><code>span_deg, pm_span_deg, peak_speed_rad_s, peak_effort_nm, max_temp_c, max_fk_error_mm</code></td>
+<td>轴序 J1 至 J6，统计角度与电机 PM 极差、速度及力矩绝对值峰值、电机或 MOS 最高温。极值含计时前后附加读数。最后一项是主控与模型的最大正解位置差</td>
+</tr>
+<tr>
+<td><code>bench</code></td>
+<td>主控 bench-cycle19 读回。每轮 19 笔查询，共 120 轮。max_elapsed_us 含启动延迟，status_only_proxy=true，未测试控制帧或负载</td>
+</tr>
+<tr>
+<td><code>plans</code></td>
+<td>逐项判读 dz_mm、solutions、line_ok、error。成功时 delta_deg 为直线末点增量，失败时为第一组末点候选的角度增量，无解时为 null。失败绝不自动改走关节路径</td>
+</tr>
+<tr>
+<td><code>zone_revision, plans[].zone_check, unverified</code></td>
+<td>工作区缺失或直线未通过时不返回净空结论。未验证项始终包括校准、承重支撑、独立断电、载荷交接、带载停机及六轴执行</td>
+</tr>
+</tbody>
+</table></div>
+<h3>POST /lift-check</h3>
+<p>仅本机实机镜像可用。正文只接受空 JSON 对象 <code>{}</code>。固定裸座、保持 XY 及朝向、沿基座 +Z 上移 5 mm、计划 3 秒。主控须锁定且六轴静止失能。主机重新读取轴状态和 USB <code>lift-plan</code>，不执行动作，不接受距离、任意目标或执行字段。</p>
+<ul>
+<li>成功见<a href="examples/lift-check.json">低位实测与主机复算</a>。<code>ok=true</code> 表示完成验算。顶层 <code>actuation=false</code> 和 <code>clearance_confirmed=false</code>。未保存的区域得到 <code>zone_revision=null</code> 和 <code>zone_check=null</code>。<code>links</code> 为理想几何采样。</li>
+<li><code>motor_audit</code> 按截断位置码复算。<code>code_audit</code> 为新增主机结果，使用最接近目标的整数位置码，旧端可能省略。整组采样 <code>samples=601</code>，间隔 5 ms。<code>min_dz_mm</code>、<code>end_dz_mm</code> 为相对起点最低和最终 TCP 高度变化。<code>max_backstep_mm</code> 为最大单步回落，<code>max_xy_mm</code> 为最大平面偏移。</li>
+<li><code>combinations</code> 统计相邻周期中已改变位置的轴采用新旧目标的非空更新组合，未变化的重复采样不再计数。第一组以实测关节角为旧值。<code>min_mixed_dz_mm</code> 计入实测起点，<code>above_start</code> 只表示该离散模型的 TCP 未低于起点。<code>coupler_min_z_mm</code> 是计入起点的整组快换座网格最低高度，相对底座安装面。<code>coupler_min_dz_mm</code> 和 <code>coupler_mixed_min_dz_mm</code> 分别是整组和含混合端点的最低高度相对起点的变化。任一结果均不能反映实际支撑或承重。</li>
+<li>规划失败可返回 <code>{"ok":false,"error":"line_failed"}</code>。不得沿用上一次成功轨迹或自动切换为关节运动。<a href="examples/upright-plans.json">新姿态两次 /plan 查询</a>展示末点有解、直线路径失败以及小行程可解的情况。检查外层 <code>ok</code> 后还需要检查 <code>line.ok</code>，两次都没有运动输出。</li>
+</ul>
+<h3>GET /zones 与 POST /zones</h3>
+<p>首次读取且尚未保存时返回 <code>{"ok":true,"actuation":false,"revision":null,"spec":null}</code>。保存时只传 <code>revision</code> 和 <code>spec</code>，成功返回 <code>ok,actuation=false,revision,spec</code>。更新时提交上次读取的 32 个小写十六进制字符组成的版本号。版本冲突返回 <code>zones_changed</code>，应重新读取并核对。保存仅更新本机区域配置，并清除当前预演。</p>
+<p>下面是一份 <strong>POST /trace</strong> 草稿示例，其中的 <code>spec</code> 也适用于 <code>/zones</code>。尺寸仅用于格式示范。提交草稿不会保存区域。</p>
+<pre><code class="language-json">{
+  &quot;revision&quot;: null,
+  &quot;spec&quot;: {
+    &quot;bounds&quot;: {
+      &quot;min&quot;: [-500, -500, -20],
+      &quot;max&quot;: [500, 500, 600]
+    },
+    &quot;keepouts&quot;: [
+      {
+        &quot;name&quot;: &quot;挡板&quot;,
+        &quot;min&quot;: [200, 50, 0],
+        &quot;max&quot;: [220, 130, 120]
+      }
+    ],
+    &quot;margin_mm&quot;: 5,
+    &quot;tool_radius_mm&quot;: 10
+  },
+  &quot;request_id&quot;: 7,
+  &quot;mode&quot;: &quot;joint&quot;,
+  &quot;target&quot;: [20, -25, 35, 10, -30, 15]
+}</code></pre>
+<p>所有区域均为基座系轴对齐长方体，<code>min</code>、<code>max</code> 各含 XYZ 三个数，每项在 ±2000 mm 内且逐项严格递增。<code>bounds</code> 是允许范围，<code>keepouts</code> 是禁入区数组，可为空。名称去首尾空格后须非空、可打印、唯一且不能为 <code>bounds</code>。<code>margin_mm</code> 和 <code>tool_radius_mm</code> 均为 0–2000 mm。</p>
+<h3>POST /trace</h3>
+<p>仅支持 v9 只读反馈，沿用实机预演的失能和速度条件。五个顶层字段均必填。<code>request_id</code> 为 0 至 2⁵³−1 的整数，原样回传用于匹配请求。<code>mode="joint"</code> 对应绝对关节目标六元数组，可直接使用选中的 <code>solutions_deg[i]</code>。<code>mode="line"</code> 对应 XYZ 三元数组或 XYZ+RPY 六元数组，位置各 ±10000 mm，角度各 ±360°，省略姿态则保持起点朝向。该接口不接收 <code>tilt_deg</code> 或 <code>approach_mm</code>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>成功回包字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ok,actuation,source,request_id,view_id,saved</code></td>
+<td>计算完成时 <code>ok=true,actuation=false</code>。<code>source="can_readonly"</code> 表示起点来源，路径由本机计算。<code>view_id</code> 标识本次预演。<code>saved</code> 仅表示区域内容和版本均匹配已保存配置。</td>
+</tr>
+<tr>
+<td><code>start_deg,tool,end_deg,end_tcp,duration_s,samples</code></td>
+<td>起点、工具、关节目标、计算所得 TCP、计划秒数、完整检查采样数。普通路径最多 1500 个样本，按关节行程采样，时间间隔不均匀。</td>
+</tr>
+<tr>
+<td><code>actual,target,frames,path,frame,critical</code></td>
+<td><code>actual</code>、<code>target</code> 和每个显示帧均为 8×3 的 mm 坐标，依次是 J1–J6、法兰、TCP。<code>path</code> 为显示帧 TCP 点列。<code>frame</code> 和 <code>critical</code> 是默认显示帧和最小余量帧的零起始索引。</td>
+</tr>
+<tr>
+<td><code>check,collision,handoff</code></td>
+<td>单独检查 <code>check.ok</code>。受限时 <code>collision</code> 给出限制处的八个点，通过时为 <code>null</code>。普通路径 <code>handoff=null</code>。</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>check</code> 含 <code>ok,reason,link,zone,index,clearance_mm</code>，通常还有 <code>sweep_mm</code>。<code>index</code> 针对完整采样序列，显示帧已抽稀。余量扣除扫掠和预留距离后须大于零才返回 <code>clear</code>。其余原因有 <code>bounds</code>、<code>keepout</code>、<code>step_too_large</code>。检查仅覆盖模型活动连杆包围盒和简化工具，不覆盖固定底座、自碰撞、线缆和跟踪偏差。结果不代表实机放行。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>后续 POST</th>
+<th>JSON 正文与结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/trace/frame</code></td>
+<td><code>{"view_id":"替换为返回值","frame":0}</code> 仅回看显示帧，目标保持不变。</td>
+</tr>
+<tr>
+<td><code>/trace/verify</code></td>
+<td><code>{"view_id":"替换为返回值"}</code> 让主控按预演终点独立求解，回传 <code>view_id,source,solutions,closest_deg,line_delta_deg</code>。后两项是最近候选、直线终点与预演目标之间的最大单轴差。主控直线失败时 <code>line_delta_deg=null</code>。此处只比对终点。</td>
+</tr>
+<tr>
+<td><code>/trace/clear</code></td>
+<td>发送 <code>{}</code> 清除预演。以上三项成功均含 <code>ok=true,actuation=false</code>。</td>
+</tr>
+</tbody>
+</table></div>
+<p>服务共享一份当前预演。新预演、保存区域、提交工具、锁定或解锁都可能使旧 ID 失效。若返回 <code>busy</code>，等待当前计算结束。<code>feedback_changed</code>、<code>preview_changed</code> 或 <code>zones_changed</code> 时重新读取状态和区域再预演。工具变化或任一轴相对起点偏差超过 0.20° 会使起点校验失败。</p>
+<p><strong>J2 工装专用分支</strong> 单独保留 <code>mode="fixture"</code>（固定往返曲线）及 <code>POST /fixture/target</code>。此分支的目标字段指峰值点，<code>handoff</code> 仅用于向独立工装程序交接本机记录，成功返回 <code>{"ok":true,"actuation":false}</code>。实机镜像没有执行入口，独立工装固件和面板不属于通用上位机协议。</p>
+<h2 id="s2-5">MuJoCo 与回环的文本命令</h2>
+<p>MuJoCo 通过 <code>POST /command</code> 接收 JSON 字符串，例如 <code>"movej 20 -25 35 10 -30 15"</code>。可选仿真 PTY 和回环串口使用单行 ASCII，例如 <code>m6 movej 20 -25 35 10 -30 15\r</code>，逐条等待单行 JSON 应答。下表省略串口前缀 <code>m6</code>，方括号表示可选参数。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>行为或成功字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>state</code></td>
+<td>返回 <code>mode,source,q_deg,target_deg,tcp,tool_mm,tool,effort_nm,current_a,current_source,monitor_a,fault,axis,estop</code>。<code>target_deg</code> 是当前周期参考角。</td>
+</tr>
+<tr>
+<td><code>fk j1 j2 j3 j4 j5 j6</code>、<code>ik x y z roll pitch yaw</code></td>
+<td>分别返回 <code>tcp</code> 和一组 <code>q_deg</code>，不运动。</td>
+</tr>
+<tr>
+<td><code>solutions x y z roll pitch yaw</code>、<code>plan-line x y z roll pitch yaw</code>、<code>lift-plan</code></td>
+<td>查询候选、直线或定姿沿基座 +Z 上移 5 mm 的预演。返回格式参见 <a href="#doc1">USB v9</a>，来源随实例变化。</td>
+</tr>
+<tr>
+<td><code>tool length</code>、<code>tool id dx dy dz roll pitch yaw [mass_g]</code>、<code>tool-info</code></td>
+<td>更新后返回状态，单独回读返回 <code>ok,tool</code>。</td>
+</tr>
+<tr>
+<td><code>movej j1 j2 j3 j4 j5 j6 [s]</code></td>
+<td>六轴同步到达绝对关节角。</td>
+</tr>
+<tr>
+<td><code>movep x y z roll pitch yaw [s]</code></td>
+<td>对目标位姿求逆解再做关节插补，TCP 路径可弯曲。</td>
+</tr>
+<tr>
+<td><code>movel x y z [roll pitch yaw] [s]</code></td>
+<td>TCP 近似直线，省略 RPY 时保持当前姿态，给出 RPY 时同步改变姿态。</td>
+</tr>
+<tr>
+<td><code>monitor a1 a2 a3 a4 a5 a6</code></td>
+<td>各轴绝对电流阈值，单位 A，0 关闭。达到阈值触发 <code>overcurrent</code>。MuJoCo 电流为 <code>estimate</code>，回环为 <code>none</code>，无电流时正阈值返回 <code>current_missing</code>。</td>
+</tr>
+<tr>
+<td><code>stop</code>、<code>estop</code>、<code>reset-estop</code>、<code>clear</code></td>
+<td>依次为取消并保持、取消并锁定仿真运动、稳定后解除锁定、异常消失后清故障。清故障保留锁定，解锁不会续跑。</td>
+</tr>
+</tbody>
+</table></div>
+<p>运动、换工具和修改阈值要求 <code>mode="idle"</code> 且 <code>estop=false</code>。运动命令的 <code>s</code> 是总秒数，省略时自动计算，上限 120 s。时长越界返回 <code>error="duration"</code> 和 <code>min_s</code>。其他拒绝原因包括 <code>joint_limit</code>、<code>ik_failed</code>、<code>line_failed</code>、<code>busy</code>、<code>fault</code> 和 <code>estop</code>。命令不排队。</p>
+<p>MuJoCo 裸快换座、零关节角时，上述 <code>movej</code> 示例返回 <code>{"ok":true,"duration_s":3.27249}</code>，表示已受理。轮询状态观察 <code>moving → settling → idle</code>。若进入 <code>fault</code>，读取 <code>fault</code> 和 <code>axis</code>（1–6，0 表示非单轴故障）。<code>state.ok=true</code> 仅说明查询成功。</p>
+<p>回环固件在虚拟运动期间以 <code>m6 heartbeat</code> 续期，750 ms 超时取消并锁定虚拟运动，<code>state</code> 不续期。独立 MuJoCo 不使用该心跳。MuJoCo 网页还支持 <code>POST /command</code> 发送 <code>"push"</code>，在虚拟腕部沿基座 +X 施加 5 N 外力 0.35 s，仅用于仿真。</p>
+<h2 id="s2-6">本机摄像头与回放</h2>
+<p>在实机镜像的 <code>/#localCamera</code> 手动打开本机相机，浏览器优先选择能唯一识别的 Action 5。首次取设备名可能短暂启用默认视频设备。画面只在本页预览，页面隐藏或停止时释放设备。音频、录制、上传、动作触发和视频联锁都没有启用。相机视角和照片不能证明承重、人员位置、急停状态或机械净空。</p>
+<p><code>GET /replay</code> 返回独立 HTML，显示实测起点的三段 MuJoCo 慢动作记录。播放、拖动进度、切换轴号只读取该文件内的数据，不请求硬件。该页面为历史仿真，不表示当前关节角度。报文顺序见 <a href="examples/control-v1-virtual.json">v1 虚拟联调记录</a>。</p></article><article id="doc3" class="current"><div class="label">mcu_comm v2</div><h1>USB 帧格式</h1><p><a href="#doc1">历史 USB v9</a> · <a href="#doc4">控制协议 v1</a> · <a href="examples/frame-codec.py">离线编解码器</a></p>
+<p><strong>桌面关节 POS_VEL 构建提供独立的二进制 CDC 端点。</strong> 刷入该构建后，Linux 预期在 <code>-if00</code> 接收 Shell 文本命令，在同一设备的 <code>-if02</code> 接收二进制帧。</p>
+<h2 id="s3-0">公共库已实现的 USB 封装</h2>
+<p>USB CDC 字节流按 <code>[2 字节 L][32 字节帧头][N 字节载荷]</code> 连续排列。多字节整数均为无符号大端。每次先读满 2 字节，检查 <code>32 ≤ L ≤ 32 + 本机载荷上限</code>，再累计读取 L 字节。一次读取可以只返回半帧，也可以跨多帧。长度前缀的值为 <code>L = 32 + N</code>，线上共 <code>2 + L</code> 字节。</p>
+<p>下表偏移从帧头第一个字节 <code>4D</code> 起算，不含 USB 前缀。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">偏移</th>
+<th style="text-align: right;">字节</th>
+<th>字段</th>
+<th>取值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td>magic</td>
+<td><code>4D 43</code>，即 ASCII 的 <code>MC</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td>version</td>
+<td><code>02</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td>type</td>
+<td>1 DATA，2 HEARTBEAT，3 ENUM_REQUEST，4 ENUM_RESPONSE，5 GOODBYE</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td>flags</td>
+<td>bit 0 为 MASTER，NODE 写 0，其余位发送时置 0</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td>header_length</td>
+<td><code>20</code>（十六进制，即 32 字节）</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td>payload_length</td>
+<td>N，载荷字节数</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+<td>command</td>
+<td>应用命令号</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2</td>
+<td>device_type</td>
+<td>发送方设备类型，0 表示未指定，M6 当前配置为 <code>0x0002</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4</td>
+<td>source</td>
+<td>源设备 ID，范围 <code>1..0xFFFFFFFE</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">4</td>
+<td>destination</td>
+<td>目的设备 ID，公共库额外允许 <code>0xFFFFFFFF</code> 广播</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">4</td>
+<td>sequence</td>
+<td>发送方帧序号，按 32 位回绕</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">4</td>
+<td>timestamp_ms</td>
+<td>发送方启动以来的毫秒数，按 32 位回绕</td>
+</tr>
+<tr>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">4</td>
+<td>crc32</td>
+<td>CRC-32/IEEE，大端存放</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">N</td>
+<td>payload</td>
+<td>原始载荷</td>
+</tr>
+</tbody>
+</table></div>
+<p>CRC 覆盖帧头偏移 0–27 以及载荷，跳过 USB 前缀和 CRC 字段本身。以去掉前缀的字节串 <code>frame</code> 为例，Python 等价算法为 <code>zlib.crc32(frame[:28] + frame[32:32+N])</code>。校验使用收到的原始字节，先验 CRC 再解码 JSON。</p>
+<h2 id="s3-1">M6 当前采用的约定</h2>
+<ul>
+<li>PC 以 MASTER 身份广播 ENUM_REQUEST，依据 ENUM_RESPONSE 选择设备。应用命令仅单播，使用 <code>type=1</code>、<code>command=0x4D36</code>。回复交换源、目的 ID，使用回复方自己的帧序号。按 v1 载荷中的 <code>id</code> 匹配回复。框架心跳与应用控制保活相互独立。</li>
+<li>每帧一个紧凑的 UTF-8 JSON 对象，末尾不附加 NUL、CR 或 LF。桌面关节镜像当前载荷上限为 1024 字节，实际按双方较小的载荷上限执行。无应用分片。严格检查 <code>L == 32 + N</code>，校验或格式错误的帧不交给控制逻辑。</li>
+<li>USB 传输层核对实际帧长，公共库事件携带目的地址。M6 应用拒绝广播控制帧。</li>
+</ul>
+<h3>桌面设备枚举</h3>
+<p>PC 使用 MASTER 标志。枚举的命令与载荷长度均为 0，源 ID 示例为 <code>0x11223344</code>。下列第一行是广播请求，第二行是离线节点的单播回复，均包含 2 字节 USB 长度前缀。回复的源地址 <code>0x4730129A</code> 仅供测试。实机应取实际回复地址，并在同一连接中保持 PC 的源 ID 不变。</p>
+<pre><code class="language-text">00204d430203012000000000000011223344ffffffff00000001000000002e57690f
+00204d43020400200000000000024730129a1122334400000003000000643c9d5b65
+</code></pre>
+<h3>桌面 HELLO 参考报文</h3>
+<p>示例上位机使用 MASTER、设备类型 0，源 ID <code>0x11223344</code>、目的 ID <code>0x4730129A</code>、序号 <code>2</code>、时间戳 0 ms。地址仅供离线对照。以下 JSON 有 37 字节，帧长 69，含前缀共 71 字节，CRC 为 <code>0x81B9464B</code>。</p>
+<pre><code class="language-json">{
+  &quot;v&quot;: 1,
+  &quot;id&quot;: 1,
+  &quot;op&quot;: &quot;HELLO&quot;,
+  &quot;args&quot;: {}
+}</code></pre>
+<pre><code class="language-text">00 45
+4d 43 02 01 01 20 00 25 4d 36 00 00 11 22 33 44
+47 30 12 9a 00 00 00 02 00 00 00 00 81 b9 46 4b
+7b 22 76 22 3a 31 2c 22 69 64 22 3a 31 2c 22 6f
+70 22 3a 22 48 45 4c 4c 4f 22 2c 22 61 72 67 73
+22 3a 7b 7d 7d
+</code></pre>
+<p>在 <code>protocol/</code> 目录使用 Python 3 标准库复现。工具只做 DATA 帧和 JSON 基本检查，不会打开串口。通用编解码器默认使用历史回环 NODE 向量（CRC 0xBB8CE248、上限 2048 字节），生成桌面请求时需附带 <code>--master</code> 并限制在 1024 字节以内。</p>
+<pre><code class="language-sh">python3 examples/frame-codec.py --self-test
+python3 examples/frame-codec.py pack --master --dst 0x4730129A --seq 2 --timestamp-ms 0
+python3 examples/frame-codec.py pack --master --dst 0x4730129A --seq 2 --timestamp-ms 0 '{&quot;v&quot;:1,&quot;id&quot;:1,&quot;op&quot;:&quot;HELLO&quot;,&quot;args&quot;:{}}' | python3 examples/frame-codec.py unpack
+</code></pre>
+<h2 id="s3-2">桌面关节镜像的接入状态</h2>
+<ol>
+<li>桌面关节镜像已适配 Zephyr <code>USB_DEVICE_STACK_NEXT</code>，并提供独立于 Shell 的第二个 CDC 接口。<code>0x4D36</code> 的 JSON control-v1 应用处理在关节固件中实现。</li>
+<li>当前支持状态轮询、正逆解、MOVEJ 与 MOVEP 规划、带保活的任务执行与停止等操作。详见 <a href="#doc5">05 · 桌面六轴 USB</a> 和实际 HELLO 返回值。</li>
+<li><code>CONFIG_MCU_COMM_MAX_PAYLOAD</code> 当前为 1024。公共库 CAN FD 单帧最多承载 32 字节应用数据，本文约定的桌面原生接口走 USB，不把 JSON 拆到 CAN FD。</li>
+</ol>
+<p>核对源码可查 <code>mcu_comm/lib/mcu_comm/</code> 下的 <code>src/protocol.c</code>、<code>src/transport_usb_cdc.c</code>、<code>src/core.c</code> 和 <code>Kconfig</code>，测试在 <code>mcu_comm/tests/protocol/src/main.c</code>。</p></article><article id="doc4" class="draft"><div class="label">通用定义与草案</div><h1>控制协议 v1</h1><p><a href="#doc3">外层帧</a> · <a href="control-v1.schema.json">请求 Schema</a> · <a href="examples/desk-v1.json">桌面对话</a> · <a href="examples/control-v1.json">草案样例</a></p>
+<p><strong>桌面 POS_VEL 实现范围见 <a href="#doc5">05 · 桌面六轴 USB</a>。</strong> 本文描述 v1 的完整结构与已落地能力；未实现项仍保留为草案。请始终按实际 <code>HELLO.ops</code> 与 <code>kinds</code> 判断能力。应用协议 v1 载荷放入 mcu_comm v2 的 DATA 帧，Shell 保留独立文本接口。</p>
+<p>当前 H723 桌面构建已经实现 <code>HELLO、STATE、AXIS、GET_TOOL、SET_TOOL、GET_ZONE、GET_JOINT_CONFIG、SET_HOME、SET_JOINT_LIMIT、CLEAR_JOINT_LIMIT、FK、IK、REACHABILITY、PLAN、ENABLE、HEARTBEAT、EXECUTE、TASK、STOP、ESTOP、DISABLE、CLEAR_FAULT</code>，运动类型为 <code>MOVEJ</code> 与 <code>MOVEP</code>。<code>MOVEL</code>、<code>SET_ZONE</code>、<code>SUBSCRIBE</code> 仍是完整 v1 草案能力，其中运动类型查 <code>HELLO</code> 回包的 <code>data.kinds</code>，操作查 <code>data.ops</code>。</p>
+<p><strong>联调边界</strong>　<a href="desk-v1.schema.json">桌面请求 Schema</a> 只包含上述 18 个操作与两种目标。<a href="control-v1.schema.json">通用 Schema</a> 用于虚拟端与草案，不含桌面 r18 的 REACHABILITY。桌面当前能同步和解算吸盘、探针，但执行器的初始对齐要求裸座。带末端请在 PLAN 后核对结果，不进入实机执行。工具描述七字段从 r16 开始使用，与 r15 的三字段请求不兼容。</p>
+<h2 id="s4-0">0. 电机控制边界</h2>
+<p>达妙驱动器的位置速度模式（POS_VEL）自己执行位置环、速度环和电流环，并在内部按写入 RAM 的加减速参数完成运动。主控负责读取并核对当前状态、确认起点与工具/工位版本、检查整段路径、向六轴驱动器下发最终位置和速度上限、每 20 ms 刷新同一目标并监控反馈、到位后保持、处理停止与故障。主控不再为每次运动生成逐周期关节插补轨迹。</p>
+<p>因此一次 <code>MOVEJ</code> 或 <code>MOVEP</code> 对应驱动器内部的一段完整运动，<code>PLAN.data.segments</code> 为 1。上位机只有在完整路径被主控明确拒绝、且确实需要绕开障碍时，才应重新规划多个目标；不要为了“平滑”把同一个最终目标人为拆成许多 <code>EXECUTE</code>。主控反馈刷新不等于重新下发轨迹，保持阶段继续使用同一个最终目标。</p>
+<h2 id="s4-1">1. 上位机如何选目标</h2>
+<p>用 <code>PLAN</code> 请求计算路径，<code>args.kind</code> 指定运动方式。角度、坐标系与工具定义沿用 v9。下面两条为桌面回环中的独立规划示例。使用实际的会话、工具、区域和目标。第三条只说明 MOVEL 草案格式。</p>
+<pre><code class="language-json">{
+  &quot;v&quot;: 1,
+  &quot;id&quot;: 8,
+  &quot;op&quot;: &quot;PLAN&quot;,
+  &quot;args&quot;: {
+    &quot;kind&quot;: &quot;MOVEJ&quot;,
+    &quot;q_deg&quot;: [-91.39492, 58.74285, 74.65324, -2.27389, 69.46178, -83.08146],
+    &quot;tool_rev&quot;: 1,
+    &quot;zone_rev&quot;: 1,
+    &quot;duration_s&quot;: 4.0
+  },
+  &quot;session&quot;: &quot;000003e8-00000001&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;v&quot;: 1,
+  &quot;id&quot;: 22,
+  &quot;op&quot;: &quot;PLAN&quot;,
+  &quot;args&quot;: {
+    &quot;kind&quot;: &quot;MOVEP&quot;,
+    &quot;xyz_mm&quot;: [-5.83478, -122.3834, 302.01266],
+    &quot;rpy_deg&quot;: [-78.58866, 65.86933, -173.09413],
+    &quot;tool_rev&quot;: 2,
+    &quot;zone_rev&quot;: 1,
+    &quot;duration_s&quot;: 8.0
+  },
+  &quot;session&quot;: &quot;000003e8-00000001&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;v&quot;: 1,
+  &quot;id&quot;: 23,
+  &quot;op&quot;: &quot;PLAN&quot;,
+  &quot;session&quot;: &quot;s1&quot;,
+  &quot;args&quot;: {
+    &quot;kind&quot;: &quot;MOVEL&quot;,
+    &quot;xyz_mm&quot;: [170, 20, 75],
+    &quot;rpy_deg&quot;: [180, -15, 0],
+    &quot;approach_mm&quot;: 10,
+    &quot;tool_rev&quot;: 2,
+    &quot;zone_rev&quot;: 3
+  }
+}</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><code>kind</code></th>
+<th>必填目标</th>
+<th>插补与可选项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MOVEJ</code></td>
+<td><code>q_deg[6]</code></td>
+<td>下发六个最终关节角，由六台驱动器各自完成一段加减速运动。需要明确指定肘、腕分支时先调用 <code>IK</code> 再选关节角</td>
+</tr>
+<tr>
+<td><code>MOVEP</code></td>
+<td><code>xyz_mm[3]</code>、<code>rpy_deg[3]</code></td>
+<td>按当前工具描述求逆解，桌面 r18 依关节距离选首个通过路径检查的解，再把六个最终关节角作为一段下发。TCP 路径不保证为直线</td>
+</tr>
+<tr>
+<td><code>MOVEL</code></td>
+<td><code>xyz_mm[3]</code></td>
+<td>草案能力；当前桌面主控未在 <code>HELLO.kinds</code> 声明。省略 <code>rpy_deg</code> 时保持起始朝向，给出时沿最短旋转插值</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>三种目标都要携带当前 <code>tool_rev</code> 和 <code>zone_rev</code>。可选 <code>duration_s</code> 为整条路径的总秒数，范围 (0,120]。省略时由 MCU 选择满足约束的最短规划时间，不满足时返回 <code>duration</code> 和 <code>detail.min_s</code>。</li>
+<li><code>approach_mm</code> 仅适用于 MOVEL，默认 0，范围 0–80。大于 0 时先规划到 <code>目标位置 − 距离 × 目标工具 +Z 单位向量</code>，再按目标姿态沿 +Z 直线接近。两段都要通过检查，第一段末端到达目标朝向。</li>
+<li>所有目标用基座绝对坐标。XYZ 各分量范围 ±1000 mm，RPY 各分量 ±180°。关节按 J1–J6，模型角度上限分别为 ±180、±75、±120、±180、±90、±180°。数值格式合格仍需验证可达性、区间限位和整条路径。桌面 J6 还受线束范围和动态余量约束，详见 <a href="#doc5">05</a>。</li>
+<li>TCP 目标描述安装工具后的工作点，MCU 反算安装面目标。上位机不可再减一次工具长度。倾角、方位和自转可沿用 <a href="#doc2">本机转换</a> 得到 RPY。</li>
+</ul>
+<h3>1.1 末端描述与自动换头</h3>
+<p>上位机与末端完成机械对接并读取末端信息后，通过 <code>SET_TOOL</code> 把同一份描述同步给 MCU。之后 <code>FK</code>、<code>IK</code>、<code>PLAN</code>、路径碰撞检查和 <code>STATE.tcp</code> 都使用该描述；更换工具会推进 <code>tool_rev</code> 并作废旧计划。</p>
+<p>工具对象固定为以下字段：</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>单位/范围</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>uint16</td>
+<td>上位机识别出的工具记录号</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>ASCII 标识符，1–32 字符</td>
+<td>末端类型，如 <code>bare</code>、<code>suction</code>、<code>probe</code>、<code>gripper</code>、<code>custom</code></td>
+</tr>
+<tr>
+<td><code>height_mm</code></td>
+<td>0–80 mm</td>
+<td>工作参考点在固件 <code>flange</code> 参考平面以上的轴向高度，必须等于 <code>center_mm[2]</code></td>
+</tr>
+<tr>
+<td><code>center_mm</code></td>
+<td><code>[x,y,z]</code></td>
+<td>工作点在固件 <code>flange</code> 系中的中心坐标；吸盘取顶部圆形小孔中心</td>
+</tr>
+<tr>
+<td><code>tcp</code></td>
+<td><code>[x,y,z,rx,ry,rz]</code></td>
+<td>运动学工作点，必须满足 <code>tcp[:3] == center_mm</code>；角度为固定轴 <code>Rz × Ry × Rx</code>，单位°</td>
+</tr>
+<tr>
+<td><code>radius_mm</code></td>
+<td>0–2000 mm</td>
+<td>工具在工位碰撞检查中的保守回转半径；非裸工具必须大于 0</td>
+</tr>
+<tr>
+<td><code>mass_g</code></td>
+<td>非负数或 null</td>
+<td>质量记录，未称量时显式为 null</td>
+</tr>
+</tbody>
+</table></div>
+<p>所有坐标以固件 kinematic <code>flange</code>（快换座外参考面中心）为零点，<code>+Z</code> 沿工具向外。不要把 CAD 中 J6 实体输出面直接当作该零点：本机两者轴向相差 9.7 mm。整体偏移模长必须不大于 80 mm；<code>bare</code> 必须全零且半径为 0。</p>
+<p><code>mass_g</code> 目前只作为识别记录，不自动改变速度、加减速、电流或力矩限幅；若后续按工具质量切换运动参数，应另加明确字段和版本化策略，不能根据类型名隐式推断。</p>
+<p>根据 <code>2026-12-27</code> 更新的 STEP 文件推导的目录见 <a href="tool-catalog.json">tool-catalog.json</a>：</p>
+<ul>
+<li><code>suction</code>：吸盘顶部圆形小孔中心，<code>height_mm=79.2</code>，<code>center_mm=[-4.5,-7.79423,79.2]</code>，<code>tcp=[-4.5,-7.79423,79.2,0,0,60]</code>，<code>radius_mm=28.5</code>。物理高度相对 J6 输出面为 88.9 mm。</li>
+<li><code>probe</code>：探针未压缩端面中心，<code>height_mm=59.8</code>，<code>center_mm=[0,0,59.8]</code>，<code>tcp=[0,0,59.8,0,0,60]</code>，<code>radius_mm=28.5</code>。物理高度相对 J6 输出面为 69.5 mm。</li>
+<li><code>bare</code>：裸快换面，全部偏移为 0、<code>radius_mm=0</code>。</li>
+</ul>
+<p>上位机可用 <code>make_tool(type, height_mm=..., center_mm=...)</code> 把读取到的高度、中心及已知类型封装成完整对象，再调用 <code>NativeProtocolClient.set_tool()</code>。MCU 不把工具写入 Flash；重启后回到默认裸座，重新对接后必须再次同步。</p>
+<h2 id="s4-2">2. 会话、响应和重发</h2>
+<p>USB 二进制帧内是一份 UTF-8 JSON 对象，命令号为 <code>0x4D36</code>，单播。最大载荷以 <code>HELLO</code> 回包的 <code>data.max_payload</code> 为准。桌面 H723 构建为 1024 字节，虚拟端为 2048 字节。禁止 NaN、Infinity、重复键和额外请求字段。操作名用大写。以下为握手请求。</p>
+<pre><code class="language-json">{
+  &quot;v&quot;: 1,
+  &quot;id&quot;: 1,
+  &quot;op&quot;: &quot;HELLO&quot;,
+  &quot;args&quot;: {}
+}</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>消息</th>
+<th>字段及规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>请求</td>
+<td><code>v=1</code>、<code>id</code>（1–4294967295）、<code>op</code>、<code>args</code> 对象。除 HELLO 外都带 <code>session</code></td>
+</tr>
+<tr>
+<td>成功回复</td>
+<td><code>v,id,op,session,ok=true,data</code>。原样回显请求 id 与 op。成功握手返回新 session</td>
+</tr>
+<tr>
+<td>失败回复</td>
+<td><code>v,id,op,session,ok=false,error</code>，可附 <code>detail</code> 对象。无有效会话时 session 为 null。无可解析请求 ID 的坏帧丢弃，接收端记录计数</td>
+</tr>
+<tr>
+<td>主动事件（仅虚拟端）</td>
+<td><code>v=1,id=0,session,event,seq,at_ms,data</code>。事件 seq 从 1 递增，按会话计数。发现跳号重新查询 STATE 或 TASK</td>
+</tr>
+<tr>
+<td>标识</td>
+<td>session、plan_id、task_id 均为 MCU 生成的 1–64 位不透明 ASCII 标识，字符集为字母、数字、下划线、短横线。区分大小写。示例使用短占位值</td>
+</tr>
+<tr>
+<td>时间</td>
+<td><code>at_ms</code> 是 MCU 本次启动后的单调毫秒，非负整数，JSON 安全整数范围。外层帧的 sequence 与 timestamp 独立于请求号和采样时间</td>
+</tr>
+</tbody>
+</table></div>
+<p>桌面版为单控制端，请按序请求并复用同一会话。上位机按 <code>session + id + op</code> 匹配。当前 H723 的应用请求进入同一条 FIFO，未实现对在途操作的抢占。草案所述优先停止和主动事件不可作为当前桌面版的时序保证。HELLO 仅用于首次连接或确需重建会话，活动任务期间会被拒绝。同源重新握手成功将清空旧计划、许可、缓存及任务查询历史。</p>
+<p>会话内请求 ID 严格递增，回绕前重新握手。桌面版在验证会话后，对已分发的普通请求按原始载荷字节缓存最近 32 条。相同 ID 和相同载荷返回缓存结果，不重复产生副作用或刷新心跳。相同 ID 且内容不同返回 <code>id_conflict</code>，已淘汰的旧 ID 返回 <code>id_expired</code>。HELLO 和解析失败的请求不适用普通请求的重放约定。写配置或 EXECUTE 超时后先在原会话查询状态、工具或任务，不自动重发。</p>
+<h2 id="s4-3">3. 读写与规划</h2>
+<p>下表列出 <code>args</code> 的内容。无参数时使用空对象。除 HELLO 和 STATE 外的能力以握手返回的 <code>ops</code> 数组为准。对未声明的接口不发请求。桌面端可能先因未知字段报 <code>arguments</code>，也可能返回 <code>unsupported</code>。数值为有限十进制数，版本号为非负 uint32。版本 0 表示未确认，禁止执行。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>op</th>
+<th>请求参数</th>
+<th>成功时的 data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HELLO</code></td>
+<td>无</td>
+<td><code>device="MicroPivot-M6"</code>、<code>source</code>（hardware 或 simulator）、<code>actuation</code>（是否支持动力输出）、<code>ops</code>、<code>max_payload</code>、<code>heartbeat_ms</code>、<code>lease_ms</code>、<code>request_timeout_ms</code>。能力不等于授权</td>
+</tr>
+<tr>
+<td><code>STATE</code></td>
+<td>无</td>
+<td>返回下节所述状态快照</td>
+</tr>
+<tr>
+<td><code>AXIS</code></td>
+<td><code>axis</code> 为 1–6</td>
+<td><code>at_ms</code> 加 v9 单轴成功回复中除 ok、source 外的字段，id 为电机编号</td>
+</tr>
+<tr>
+<td><code>FK</code></td>
+<td><code>q_deg[6],tool_rev</code></td>
+<td><code>tcp[6],tool_rev</code></td>
+</tr>
+<tr>
+<td><code>IK</code></td>
+<td><code>xyz_mm[3],rpy_deg[3],tool_rev</code></td>
+<td><code>start_deg[6],solutions_deg[1..8][6],tool_rev</code>。从离实测起点最近的解开始排列</td>
+</tr>
+<tr>
+<td><code>REACHABILITY</code></td>
+<td><code>xyz_mm[3],rpy_deg[3],tool_rev,zone_rev</code></td>
+<td>仅桌面 r18。返回原目标可达性及容差内的备选目标，详见 <a href="#doc5">05</a>。不生成计划</td>
+</tr>
+<tr>
+<td><code>GET_TOOL</code></td>
+<td>无</td>
+<td><code>tool_rev,tool</code>。当前工具描述；桌面实机默认是 <code>rev=1</code> 的 <code>bare</code>，虚拟完整草案初始可为 null</td>
+</tr>
+<tr>
+<td><code>SET_TOOL</code></td>
+<td><code>expected_rev,tool</code></td>
+<td>原子替换并回读 <code>tool_rev,tool</code>。只允许无活动任务且六轴确认失能、静止时执行；成功后版本加 1、重建主控运动学和工作区包络、作废旧计划。桌面实机初始裸座为 rev 1</td>
+</tr>
+<tr>
+<td><code>GET_ZONE</code></td>
+<td>无</td>
+<td><code>zone_rev,spec</code>。未设置时为 0、null</td>
+</tr>
+<tr>
+<td><code>GET_JOINT_CONFIG</code></td>
+<td>无</td>
+<td>读取 MCU Flash 中的 <code>home_deg[6]</code>、<code>home_valid[6]</code>、<code>limits_deg[6][2]</code> 和 <code>limit_valid[6]</code></td>
+</tr>
+<tr>
+<td><code>SET_HOME</code></td>
+<td><code>q_deg[6]</code></td>
+<td>六轴失能且停稳时保存整组复位角，成功后回读完整配置</td>
+</tr>
+<tr>
+<td><code>SET_JOINT_LIMIT</code></td>
+<td><code>axis,min_deg,max_deg</code></td>
+<td>修改一个关节的持久化限位，范围必须位于模型原始范围内</td>
+</tr>
+<tr>
+<td><code>CLEAR_JOINT_LIMIT</code></td>
+<td><code>axis</code></td>
+<td>删除一个关节的自定义限位，恢复模型默认范围</td>
+</tr>
+<tr>
+<td><code>SET_ZONE</code></td>
+<td><code>expected_rev,spec</code></td>
+<td>仅虚拟端。原子替换并回读 <code>zone_rev,spec</code>。spec 沿用本机 bounds、keepouts、margin_mm 和 tool_radius_mm。整包过长返回 <code>too_large</code>，不截断、不分片</td>
+</tr>
+<tr>
+<td><code>PLAN</code></td>
+<td>见第 1 节</td>
+<td><code>plan_id,expires_ms,start_deg,end_deg,end_tcp,duration_s,segments,tool_rev,zone_rev</code>。桌面 r18 另有 preview_only。expires_ms 是 MCU 单调时钟的绝对截止时刻。仅在整条路径通过检查后签发计划</td>
+</tr>
+<tr>
+<td><code>SUBSCRIBE</code></td>
+<td><code>period_ms</code> 为 0 或 50–1000 的整数</td>
+<td>仅虚拟端。回显实际的 <code>period_ms</code>。0 取消，其余按期发送 STATE 事件，data 与 STATE 一致。断线取消，重连不自动恢复</td>
+</tr>
+</tbody>
+</table></div>
+<p>工具写入要求 <code>expected_rev</code> 与当前版本完全相等。桌面端检查任务、使能、六个驱动状态和速度阈值（绝对值不超过 0.05 rad/s）。主机另行确认六轴连续停稳。成功后版本加 1，旧计划作废。虚拟端未确认时为 rev 0、tool null。桌面固件重启为 rev 1、bare，需先 GET_TOOL 再按实际工具同步。GET_ZONE 返回编译工位及 zone_rev，当前为 1。工位的 32 位十六进制摘要不能代替数字版本。</p>
+<h2 id="s4-4">4. 状态、执行与停止</h2>
+<p><code>STATE.data</code> 与 STATE 事件都含以下字段。传感或总线数据不可用时，应拒绝使用旧值，返回 <code>feedback</code> 并进入相应故障处理。缺失的可选电流不影响其余字段解析。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型及含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>at_ms,mode,enabled,locked,fault</code></td>
+<td>采样时刻、模式、六轴是否已使能、软件是否锁定、故障字符串或 null。桌面端状态与驱动反馈不一致时可直接返回 feedback</td>
+</tr>
+<tr>
+<td><code>q_deg,target_deg,tcp,velocity_rad_s,effort_nm,drive_state</code></td>
+<td>各 6 项，沿用 v9 单位。target_deg 为当前周期参考角，无参考时为 null。drive_state 为驱动原始状态</td>
+</tr>
+<tr>
+<td><code>current_a,current_source</code></td>
+<td>六项 A 或 null。来源为 sensor、estimate 或 none，none 对应 null。估算值不能冒充测量值</td>
+</tr>
+<tr>
+<td><code>tool_rev,zone_rev,task_id</code></td>
+<td>当前工具版本、区域版本、活动任务 ID 或 null。终态另查 TASK</td>
+</tr>
+<tr>
+<td><code>tool_type</code></td>
+<td>桌面 descriptor-v1 返回工具类型，模拟端可省略。其余桌面扩展见 05</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>执行方式</strong>　上位机先完成规划和预演，现场确认后才请求 EXECUTE。MCU 在受理前重新核对会话、计划有效期、工具/工位版本、起点误差、关节限位、线束和区域。受理后把最终关节目标与速度上限写入六轴驱动器的 RAM；驱动器自行完成加减速并保持，MCU 只刷新同一目标并监视状态。到位后保持；PC 断开不会自动释放保持，显式 DISABLE/STOP 或故障才结束。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>op</th>
+<th>请求参数</th>
+<th>行为及回执</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ENABLE</code></td>
+<td>无</td>
+<td>桌面端要求已有有效计划。确认执行条件后申请短期许可，进入 READY 后返回 <code>mode,enabled,locked</code>。不启动任务</td>
+</tr>
+<tr>
+<td><code>HEARTBEAT</code></td>
+<td>无</td>
+<td>续期已建立的控制会话，返回 <code>at_ms,lease_ms</code>。到期后不能借心跳重启</td>
+</tr>
+<tr>
+<td><code>EXECUTE</code></td>
+<td><code>plan_id</code></td>
+<td>重新核对会话、计划有效期、工具、区域、起点误差和授权。仅 READY 可接受。消费计划一次，回 <code>task_id,status="ACCEPTED"</code>。不排队</td>
+</tr>
+<tr>
+<td><code>TASK</code></td>
+<td><code>task_id</code> 或 <code>execute_id</code> 二选一</td>
+<td>查询最近任务。execute_id 为本会话 EXECUTE 的请求 id，供丢回执时使用。回 <code>task_id,execute_id,status,at_ms,error</code>，error 无错误时为 null</td>
+</tr>
+<tr>
+<td><code>STOP</code></td>
+<td>无</td>
+<td>取消活动计划并请求受控停止。返回 <code>mode</code>。不保留可恢复路径</td>
+</tr>
+<tr>
+<td><code>ESTOP</code></td>
+<td>无</td>
+<td>软件请求停止并锁定，作废计划。重复有效。回 <code>mode,locked</code>。无独立硬件急停能力</td>
+</tr>
+<tr>
+<td><code>DISABLE</code></td>
+<td>无</td>
+<td>桌面端在到位保持阶段请求失能。回 <code>mode,enabled,locked</code>。反馈未确认不得宣称失能</td>
+</tr>
+<tr>
+<td><code>CLEAR_FAULT</code></td>
+<td>无</td>
+<td>故障原因已消失且现场确认复位后才可回到 LOCKED，回 <code>mode,enabled,locked</code>。不重新使能、不恢复旧任务</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>桌面实现</strong>　STATE 模式包括 <code>LOCKED</code>、<code>READY</code>、<code>RUNNING</code> 和 <code>FAULT</code>。停止或释放的应答可为 <code>STOPPING</code>。主动任务按 TASK 轮询，状态包括 <code>ACCEPTED</code>、<code>RUNNING</code>、<code>DONE</code>、<code>FAILED</code>、<code>CANCELLED</code>。历史共 32 个任务槽，含活动记录。执行受理和终态要分开判断。停止后复查 STATE、TASK 和驱动反馈，不能假设自动回 READY。</p>
+<p><strong>仿真和完整草案</strong>　<code>SETTLING</code>、TASK 事件和周期 STATE 事件用于虚拟执行。当前桌面固件只支持轮询。失联后未确认的任务标为结果未知，不能自动重启。</p>
+<h3>联调对话与判定</h3>
+<p>随包 <a href="examples/control-v1.json">control-v1.json</a> 演示模拟端从 HELLO 到订阅取消的完整对话。第 6 条规划成功，第 7 条 EXECUTE 被拒绝，因为模拟端没有声明该能力。第 8 条尝试用旧区域版本写入，被拒绝并返回当前版本。第 9 条订阅后可插入一条 STATE 事件，第 10 条取消订阅。</p>
+<p>开发任务状态界面时，另用下列<strong>仅供仿真的离线回复和事件</strong>。假设未来另一个会话已经满足执行条件。上位机应先按请求 id 41 关联受理回包，再按 task_id 关联任务终态。中间事件省略。</p>
+<pre><code class="language-json">{
+  &quot;v&quot;: 1,
+  &quot;id&quot;: 41,
+  &quot;op&quot;: &quot;EXECUTE&quot;,
+  &quot;session&quot;: &quot;demo&quot;,
+  &quot;ok&quot;: true,
+  &quot;data&quot;: {
+    &quot;task_id&quot;: &quot;t9&quot;,
+    &quot;status&quot;: &quot;ACCEPTED&quot;
+  }
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;v&quot;: 1,
+  &quot;id&quot;: 0,
+  &quot;event&quot;: &quot;TASK&quot;,
+  &quot;session&quot;: &quot;demo&quot;,
+  &quot;seq&quot;: 7,
+  &quot;at_ms&quot;: 12000,
+  &quot;data&quot;: {
+    &quot;task_id&quot;: &quot;t9&quot;,
+    &quot;execute_id&quot;: 41,
+    &quot;status&quot;: &quot;DONE&quot;,
+    &quot;at_ms&quot;: 12000,
+    &quot;error&quot;: null
+  }
+}</code></pre>
+<h2 id="s4-5">5. 异常与尚未定案的部分</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>error</th>
+<th>上位机处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unsupported</code>、<code>version</code>、<code>arguments</code>、<code>too_large</code></td>
+<td>核对握手、字段、单位和帧长度。拒绝未知参数，禁止截断</td>
+</tr>
+<tr>
+<td><code>session</code>、<code>id_conflict</code>、<code>id_expired</code>、<code>busy</code></td>
+<td>停止旧请求流，读取当前任务和会话状态</td>
+</tr>
+<tr>
+<td><code>tool_invalid</code>、<code>zone_invalid</code>、<code>stale_config</code>、<code>plan_expired</code>、<code>start_changed</code></td>
+<td>重新读取版本和起点，重新规划</td>
+</tr>
+<tr>
+<td><code>joint_limit</code>、<code>ik_failed</code>、<code>line_failed</code>、<code>duration</code>、<code>collision</code></td>
+<td>修改目标或路径。受限可附 <code>detail.link,detail.zone,detail.clearance_mm</code></td>
+</tr>
+<tr>
+<td><code>locked</code>、<code>not_ready</code>、<code>feedback</code>、<code>fault</code>、<code>unknown_task</code></td>
+<td>中止自动流程，核实现场状态、反馈与任务结果</td>
+</tr>
+</tbody>
+</table></div>
+<p>握手中的超时值均用整数毫秒。无动力会话中 heartbeat_ms 和 lease_ms 均为 0，表示不建立动力许可。启用动力能力前必须确定大于零的保活间隔及更长的许可期限，按 heartbeat_ms 发送新的应用心跳。握手中的超时值仅用于对应会话，软件读超时不代表机械臂停止。动力控制的心跳周期、超时、停止距离、起点容差、碰撞阈值和授权来源仍待台架验证。桌面构建按 HELLO 声明的能力执行，具体超时和重连流程见 05。样例中的超时只用于离线测试。外层通信心跳不替代应用层控制心跳。</p>
+<p>圆弧 MOVEC、连续轨迹 TRAJECTORY、暂停与恢复、四元数、硬件换头动作编排、碰撞保护参数暂未定义载荷。先按 <code>unsupported</code> 处理。加入这些操作时应补齐参数范围、失败语义和兼容性测试后再声明能力。速度上限和加减速当前由桌面构建的 RAM 参数配置；<code>duration_s</code> 只决定这一段目标的最短允许时间，主控不会据此逐周期生成位置轨迹。</p>
+<h2 id="s4-6">6. v1 虚拟执行与联调记录</h2>
+<p><a href="examples/control-v1-virtual.json">完整通信记录</a>来自一次实际运行的 MuJoCo 测试。只在内存中传递带长度前缀的 v2 DATA 帧，JSON 文件按收发顺序保存解包后的 messages。测试用了已记录的失能起始角度、裸快换座和虚构示例区域。没有实机动力输出，也没有把区域写入现场配置。</p>
+<p><strong>请先核对 HELLO。</strong> 默认模拟端保持无动力能力集，未声明的操作均返回 unsupported。为调试上位机执行界面，专门的离线进程可在构造模拟器时显式选择虚拟执行。该配置同时返回 <code>source="simulator"</code>、<code>profile="m6-v1-virtual"</code> 和 <code>actuation=false</code>。仅在这个离线测试配置里，ops 包含 ENABLE、HEARTBEAT、EXECUTE、TASK、STOP、ESTOP、DISABLE。enabled 和 drive_state 此时仅描述虚拟模型。严禁用这个例外推导实机能力、重放到串口或将模拟端切换成硬件端。AXIS、CLEAR_FAULT 和真实驱动电流未模拟。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>记录中的操作</th>
+<th>应看到的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HELLO、SET_TOOL、SET_ZONE、SUBSCRIBE</td>
+<td>新会话、工具及区域版本各为 1，订阅周期 50 ms</td>
+</tr>
+<tr>
+<td>请求 6，定姿上抬 5 mm</td>
+<td>返回 line_failed，不签发 plan_id，不进入执行</td>
+</tr>
+<tr>
+<td>MOVEL 上抬 1 mm，MOVEP 保持位置并增加 0.25° 偏航，MOVEJ 回到初始角度</td>
+<td>每段使用新计划，各自经历 ENABLE、EXECUTE、HEARTBEAT、TASK、STATE、DISABLE。每段受理后均收到 ACCEPTED、RUNNING、SETTLING、DONE 四条 TASK 事件</td>
+</tr>
+<tr>
+<td>查询 TASK</td>
+<td>用 execute_id 找回相同的 task_id、终态及时间戳。任务记录保留最近 32 个终态和当前任务</td>
+</tr>
+<tr>
+<td>取消订阅、查询 STATE</td>
+<td>最终 LOCKED，enabled 为 false，task_id 为 null</td>
+</tr>
+</tbody>
+</table></div>
+<p>虚拟时钟按 5 ms 前进，心跳间隔 50 ms，租期 250 ms，计划有效期 10 秒。单个进程同步处理请求，未模拟阻塞规划时的抢占和真实 USB 调度。重复握手只有相同原包仍在缓存时才返回原回复，已有会话时其它握手返回 busy。每次仅保留一个计划。执行前重新核对起点，模拟器容差为每轴 0.001°。两段接近路径各自有完整的加减速过程。规划总时间向上取整至 5 ms，日志中每段还包含 50 ms 稳定观察。</p>
+<p>STOP 在模型中保持当前角度并等待速度稳定。ESTOP、DISABLE、失联与租期耗尽均取消未完成的路径并冻结虚拟模型。租期失效后单独发送心跳不解锁。上述时间、误差、冻结行为只用于测试，不能代替实机停车或保持性能。用 <code>python3 examples/check.py --schema</code> 校验 352 组请求和应答、335 条连续事件与终态查询结果。</p></article><article id="doc5" class="current"><div class="label">当前桌面构建</div><h1>桌面 USB 联调指南</h1><p><a href="#doc3">帧格式</a> · <a href="desk-v1.schema.json">桌面请求 Schema</a> · <a href="examples/desk-v1.json">C 分发器对话样例</a></p>
+<p>适用构建为 <code>desk-posvel</code>、<code>fixed_target=true</code>、<code>tool_contract=descriptor-v1</code>。r22 已在板上验证自定义限位端点和候选建议。r23 增加相同目标的保持处理和任务越界详情，已验证离线回环。r24 更新失能复位的起点检查和 CAN 扫描错误报告。r25 新增临时工具解算、固定目标到位条件和握手字段。带末端仅做几何预览。连接后请记录本板 <code>HELLO</code>，未在 <code>ops</code>、<code>kinds</code> 中声明的操作不要发送。下文 JSON 是解包后的对象，发送时需压成紧凑 UTF-8 并封入 DATA 帧。</p>
+<h2 id="s5-0">首轮联调的验收边界</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>当前可核对的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>裸座</td>
+<td><code>GET_TOOL</code>、<code>FK</code>、<code>IK</code>、<code>PLAN</code> 和裸座单段任务流程。到位后六轴持续保持，允许接下一段</td>
+</tr>
+<tr>
+<td>吸盘和探针</td>
+<td>可写入、读回、计算 TCP、求逆解、检查工位和规划。<strong>带末端暂止于 PLAN</strong>。当前桌面执行路径在对齐时还会检查裸座变换</td>
+</tr>
+<tr>
+<td>PC 软件</td>
+<td>原生客户端支持七字段工具。失能快照允许换回裸座后的新版本，整段采样必须同为裸座且工具版本一致、区域版本为 1。复位、近桌脚本和 <code>desk_run.py run --pose</code> 的本地预览仍有裸座假设。不要将这些预览用于带末端执行</td>
+</tr>
+<tr>
+<td>精度、换头</td>
+<td>可把实测局部 TCP、方向、碰撞半径封装成完整描述后写入 RAM。当前没有自动识别、快换锁动作、传感器读数、校准求解或补偿表的独立指令，也没有配套的桌面 TCP 校准页</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>为何工具写入成功仍不能验收带末端运动</strong>　<code>firmware/src/desk_site.c</code> 的 <code>apply_tool</code> 更新模型和工具半径，但桌面构建还选择了 <code>M6_PASSIVE_RETENTION</code>。<code>motor/six_axis.c</code> 的 <code>m6_group_plan</code> 在此模式下要求末端变换和裸座完全相同。用该函数离线对照，裸座通过，两个目录工具均在此处返回 <code>LIFT_CONFIG</code>。r18 提前在 <code>PLAN</code> 返回 <code>preview_only=true</code>，<code>ENABLE</code> 返回 <code>tool_unsupported</code>。回环测试替代了硬件执行器，不能作为带末端运动验收。不要在实物已装工具时把描述改成裸座来规避该检查。</p>
+<h2 id="s5-1">USB 接入与握手</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Linux 接口后缀</th>
+<th>功能</th>
+<th>使用方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-if00</code></td>
+<td>Zephyr Shell</td>
+<td>保留 <code>m6 info</code>、<code>m6 desk-status</code>、<code>m6 desk-telemetry</code> 诊断。不要向该口写二进制控制帧</td>
+</tr>
+<tr>
+<td><code>-if02</code></td>
+<td>原生控制口</td>
+<td>按设备序列号匹配，PC 示例以 115200、8N1、独占方式打开。不要依赖 <code>ttyACM</code> 编号</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>PC 用固定的主机 ID，示例为 <code>0x11223344</code>。先以 MASTER 向 <code>0xFFFFFFFF</code> 发送类型 3、命令 0、空载荷的枚举帧。等类型 4、设备类型 2、目的为本机的 NODE 回复，从源地址取主控 ID。</li>
+<li>后续请求使用类型 1、命令 <code>0x4D36</code>、MASTER 标志 1 和主控单播地址。USB 前缀为大端 uint16，值为 32 加载荷字节数。每个请求和回包最多 1024 字节载荷，整帧最多 1058 字节。按长度拼包、验 CRC、筛选地址、角色和命令，再解析 JSON。忽略框架心跳。</li>
+<li>首帧应用请求为下列握手。成功回复中 <code>session</code> 在顶层，设备能力在 <code>data</code> 内。记录设备、来源、构建、轴数、能力、工位、版本和时间参数。<code>actuation=true</code> 只说明固件支持带动力任务。</li>
+</ol>
+<pre><code class="language-json">{
+  &quot;v&quot;: 1,
+  &quot;id&quot;: 1,
+  &quot;op&quot;: &quot;HELLO&quot;,
+  &quot;args&quot;: {}
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;v&quot;: 1,
+  &quot;id&quot;: 2,
+  &quot;op&quot;: &quot;STATE&quot;,
+  &quot;args&quot;: {},
+  &quot;session&quot;: &quot;000003e8-00000001&quot;
+}</code></pre>
+<ol start="4">
+<li>第二条起替换实际 <code>session</code>，每个新请求使用严格递增的 uint32 <code>id</code>，从 1 开始。键、操作名和标识符使用未转义 ASCII，整数参数用整数字面量。无额外键、重复键、非有限数、行尾换行或 NUL。单控制端按序处理，响应按 <code>session + id + op</code> 匹配。成功取 <code>data</code>，失败取 <code>error</code> 和可选 <code>detail</code>，无有效会话时 <code>session</code> 可为 null。</li>
+<li>主控同一时刻只保留一个计划。相同源在无活动任务时再次成功握手会创建新会话，清空计划、许可、请求缓存和任务记录，<strong>不清空 RAM 工具</strong>。执行中重握手会收到 <code>busy</code>。多次运行 CLI 会分别建会话，不能把上个进程的计划交给下个进程执行。</li>
+</ol>
+<h2 id="s5-2">23 个操作速查</h2>
+<p>每个操作都带 <code>args</code> 对象，无参数时传 <code>{}</code>。方括号内的数字表示数组长度。所有位姿均按 <code>[X,Y,Z,Rx,Ry,Rz]</code> 排列，采用 mm、度和固定轴 <code>Rz × Ry × Rx</code>。速度用 rad/s，力矩用 N·m。关节顺序固定为 J1 至 J6。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>op</th>
+<th>args 必填内容</th>
+<th>成功 data 及处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HELLO</code></td>
+<td>空</td>
+<td><code>device,source,profile,desk_rev,axes,actuation,fixed_target,done_pm_deg,ops,kinds,max_payload,tool_contract,tool_rev,zone_rev,station,heartbeat_ms,lease_ms,request_timeout_ms,j4_arrive_deg</code></td>
+</tr>
+<tr>
+<td><code>STATE</code></td>
+<td>空</td>
+<td>六轴状态、工作点、故障和任务，见下表</td>
+</tr>
+<tr>
+<td><code>AXIS</code></td>
+<td><code>axis</code> 为 1–6</td>
+<td><code>at_ms,axis,id,sign,master,mode_id,timeout_ticks,ratio,pvt_max,pm_rad,xout_rad,q_deg,velocity_rad_s,effort_nm,current_a,drive_state,mos_c,motor_c</code>。这里的 data.id 为电机编号</td>
+</tr>
+<tr>
+<td><code>GET_TOOL</code></td>
+<td>空</td>
+<td><code>tool_rev,tool</code>。读回七字段描述，重启默认 rev 1 裸座</td>
+</tr>
+<tr>
+<td><code>SOLVE_TOOL</code></td>
+<td><code>tool,xyz_mm[3],rpy_deg[3],zone_rev</code></td>
+<td>r25 只读试算，返回 <code>tool_id,start_deg,end_deg,end_tcp,min_s,zone_rev,preview_only</code>，不生成计划</td>
+</tr>
+<tr>
+<td><code>SET_TOOL</code></td>
+<td><code>expected_rev,tool</code></td>
+<td>新 <code>tool_rev,tool</code>。旧计划与执行许可作废</td>
+</tr>
+<tr>
+<td><code>GET_ZONE</code></td>
+<td>空</td>
+<td><code>zone_rev,spec</code>。编译工位只读，当前 rev 1。与 <code>HELLO.station</code> 的配置摘要用途不同</td>
+</tr>
+<tr>
+<td><code>GET_JOINT_CONFIG</code></td>
+<td>空</td>
+<td>读取 MCU Flash 中的复位角和六轴限位，回 <code>home_deg/home_valid/limits_deg/target_limits_deg/j6_limits_deg/limit_valid/persistent</code></td>
+</tr>
+<tr>
+<td><code>SET_HOME</code></td>
+<td><code>q_deg[6]</code></td>
+<td>六轴失能且停稳时保存整组复位角</td>
+</tr>
+<tr>
+<td><code>SET_JOINT_LIMIT</code></td>
+<td><code>axis,min_deg,max_deg</code></td>
+<td>写入一个关节的自定义限位，必须在模型范围内</td>
+</tr>
+<tr>
+<td><code>CLEAR_JOINT_LIMIT</code></td>
+<td><code>axis</code></td>
+<td>恢复该关节的模型默认限位</td>
+</tr>
+<tr>
+<td><code>FK</code></td>
+<td><code>q_deg[6],tool_rev</code></td>
+<td><code>tcp[6],tool_rev</code>，当前工具工作点的基座位姿</td>
+</tr>
+<tr>
+<td><code>IK</code></td>
+<td><code>xyz_mm[3],rpy_deg[3],tool_rev</code></td>
+<td><code>start_deg[6],solutions_deg,tool_rev</code>。最多 8 组解。需要指定分支时选解再规划 MOVEJ</td>
+</tr>
+<tr>
+<td><code>REACHABILITY</code></td>
+<td><code>xyz_mm[3],rpy_deg[3],tool_rev,zone_rev</code></td>
+<td>只读，返回原目标可达性、原因与候选。可选容差和策略见下文</td>
+</tr>
+<tr>
+<td><code>PLAN</code></td>
+<td><code>kind,tool_rev,zone_rev</code> 和目标</td>
+<td>MOVEJ 给 <code>q_deg[6]</code>，MOVEP 给 <code>xyz_mm[3],rpy_deg[3]</code>。均可选 <code>duration_s</code>。返回 <code>plan_id,expires_ms,start_deg,end_deg,end_tcp,duration_s,segments,tool_rev,zone_rev,preview_only</code></td>
+</tr>
+<tr>
+<td><code>ENABLE</code></td>
+<td>空</td>
+<td>已有计划时申请短期执行许可，返回 <code>mode,enabled,locked</code>。此时可为 READY 且 enabled=false</td>
+</tr>
+<tr>
+<td><code>EXECUTE</code></td>
+<td><code>plan_id</code></td>
+<td>一次消费计划，回 <code>task_id,status=ACCEPTED</code>。PC 保留此次请求的 id 作为 execute_id</td>
+</tr>
+<tr>
+<td><code>HEARTBEAT</code></td>
+<td>空</td>
+<td>返回 <code>at_ms,lease_ms</code>。仅延续已建立的许可，过期不能复活</td>
+</tr>
+<tr>
+<td><code>TASK</code></td>
+<td><code>task_id</code> 或 <code>execute_id</code>，二选一</td>
+<td><code>task_id,execute_id,status,at_ms,error</code> 及可选 <code>detail</code>。任务失败时顶层仍可为 ok=true</td>
+</tr>
+<tr>
+<td><code>STOP</code></td>
+<td>空</td>
+<td>取消计划并请求停止，返回 <code>mode=STOPPING,locked=true</code>。另查实际结果</td>
+</tr>
+<tr>
+<td><code>ESTOP</code></td>
+<td>空</td>
+<td>上述停止请求另置软件禁止标志，返回 <code>mode=STOPPING,locked=true</code>。硬件急停独立</td>
+</tr>
+<tr>
+<td><code>DISABLE</code></td>
+<td>空</td>
+<td>在稳定的带电保持阶段申请释放，回 <code>mode=STOPPING,enabled=true,locked=true</code>。运动中或已失能时可报 busy</td>
+</tr>
+<tr>
+<td><code>CLEAR_FAULT</code></td>
+<td>空</td>
+<td>排除故障并确认现场状态后显式请求。成功回 <code>mode=LOCKED,enabled=false,locked=true</code>。不启动任务</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s5-3">状态判断与单位</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>STATE 字段</th>
+<th>如何使用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>at_ms,mode,enabled,locked,fault,task_id</code></td>
+<td>采样时刻、设备模式、动力状态、锁定标志、故障或 null、活动任务或 null。完成后另查 TASK</td>
+</tr>
+<tr>
+<td><code>q_deg,target_deg,tcp</code></td>
+<td>实测关节角、当前参考角或 null、工作点基座位姿。J5 已换算方向，勿再次取反</td>
+</tr>
+<tr>
+<td><code>velocity_rad_s,effort_nm,pm_rad,drive_state</code></td>
+<td>各六项。pm_rad 是电机反馈角，AXIS.xout_rad 是输出编码器原始方向。原始驱动状态 0 为失能，1 为使能</td>
+</tr>
+<tr>
+<td><code>current_a,current_source</code></td>
+<td>当前为 null 和 none，不能当作 0 A</td>
+</tr>
+<tr>
+<td><code>tool_rev,tool_type,zone_rev</code></td>
+<td>与 GET_TOOL 和 GET_ZONE 对账。工具描述、数字版本和工位摘要分别核对</td>
+</tr>
+<tr>
+<td><code>phase,run_seq</code></td>
+<td>当前可读阶段常见 −1 监视、3 起始保持、4 运动、5 到位交接。run_seq 为控制会话记录，不能替代 task_id</td>
+</tr>
+<tr>
+<td><code>aux,aux_latched,desk_inhibit,aux_state</code></td>
+<td>辅助触点原始状态、触点锁存、软件禁止、触点诊断。正常值依次为 0、false、false、closed</td>
+</tr>
+<tr>
+<td><code>watchdog_ok_mask,timeout_ticks</code></td>
+<td>期望掩码 63 和六个 2000，表示驱动通信超时 100 ms。与 USB 许可期分开</td>
+</tr>
+<tr>
+<td><code>stop_state,quiet_ms</code></td>
+<td>失能采样可能为 sampling、moving、sample_gap、watchdog_mismatch 或 observed_still。保持和运动期间为 active</td>
+</tr>
+</tbody>
+</table></div>
+<p>从 r24 起，若 <code>STATE</code> 返回 <code>ok=false</code>、<code>error=feedback</code>，顶层 <code>detail</code> 可含 <code>reason</code>（例如 <code>can_tx_error</code>、<code>can_bus_off</code>、<code>can_rx_timeout</code>、<code>can_tx_timeout</code>）和 <code>axis</code>（1–6 表示扫描到的关节，0 表示未定位）。旧版和部分错误可能省略详情。此时仍可单独读 <code>GET_JOINT_CONFIG</code>，实时角度应显示为不可用。启动时，仅对上述临时 CAN 错误在总线干净停机后重试只读扫描，最多 4 次，等待 250、500、1000、2000 ms。不会自动清驱动故障、使能或重发运动。</p>
+<p>失能静止确认可连续读取 <code>STATE</code>，建议间隔 150–250 ms。主控在采样间隔超过 500 ms 时重新计时。至少连续 3000 ms，所有驱动失能、各轴角度跨度小于 0.1°、各轴电机速度绝对值不超过 0.05 rad/s 且超时配置正确，才得到 <code>observed_still</code>。一次 <code>STATE</code> 返回 <code>feedback</code> 时不能使用上次读数代替。到位保持用 <code>TASK=DONE</code>、<code>enabled=true</code>、六轴状态均为 1、<code>phase=5</code>、无故障及实际角度误差综合确认。</p>
+<h2 id="s5-4">处理 aux_stop 和只预览</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>STATE.aux_state</th>
+<th>含义和处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>open</code></td>
+<td>H1.7 / PE2 断开。检查物理急停、辅助停止与接线，软件无法解除物理断开</td>
+</tr>
+<tr>
+<td><code>input_error</code></td>
+<td>GPIO 读取异常，排查硬件及配置</td>
+</tr>
+<tr>
+<td><code>ack_required</code></td>
+<td>触点已闭合，仍有停止锁存。上电后也可能出现。先核实现场、六轴失能和连续停稳，再由操作员点击清除故障，发送一次 <code>CLEAR_FAULT</code></td>
+</tr>
+<tr>
+<td><code>closed</code></td>
+<td>触点闭合、无辅助锁存。仍需核对 <code>fault</code>、<code>desk_inhibit</code>、通信与实际驱动状态</td>
+</tr>
+</tbody>
+</table></div>
+<p>旧板未报 <code>aux_state</code> 时，先查 <code>aux</code>，负数为读取异常，正数为断开，0 时再查 <code>aux_latched</code>。r18 拒绝规划时也可能在 <code>error=fault</code> 的 <code>detail</code> 中报告 <code>reason=aux_stop</code> 和 <code>aux_state</code>。不要自动循环清故障。</p>
+<ol>
+<li>清除成功后重读 <code>STATE</code>。六轴失能、无故障、<code>mode=LOCKED</code> 是正常待规划状态。等待 READY 才允许 PLAN 会卡住。保持中可能已显示 READY，仍要为每段重新申请执行许可。</li>
+<li>完成 IK 和 PLAN，把 <code>plan_id</code>、起点、目标、时长、工具与工位版本绑定到本次预览，展示给操作者。只有 <code>preview_only=false</code> 的裸座计划可执行。若只发 IK 和 PLAN，实机始终不会动。</li>
+<li>人工确认后，在同一会话内发 <code>ENABLE</code>，读 <code>STATE</code>，核对 <code>mode=READY, locked=false, fault=null</code> 且没有活动任务。初次动作前的 <code>enabled=false</code> 正常。发送一次 <code>EXECUTE</code>，其 <code>args</code> 为 <code>{"plan_id":"本次计划号"}</code>，必须用实际计划号。按下文轮询并保活。计划过期、输入或起点变化都需重新预览。</li>
+<li>实机已验证从约 27.5 mm 高度回本工位 home，再从实测保持姿态到裸座水平点。两段计划各 9 秒，均收到 DONE，全程保持供力。水平点单独保存，未覆盖 home。<a href="examples/desk-home-level.json">点位记录</a> 仅供本工位核对，不能替代现场读取、规划与确认。</li>
+</ol>
+<h2 id="s5-5">查询原目标和附近可达点</h2>
+<p>先核对 <code>HELLO.data.ops</code> 含 <code>REACHABILITY</code>。在未申请执行许可、无活动任务且状态正常时调用。查询不签发或替换计划，不延长许可，不启动电机。使用本次读回的工具与区域版本。下面是<a href="examples/desk-v1.json">离线回环</a>第 37 组，已写回裸座，所以工具版本为 4。</p>
+<pre><code class="language-json">{
+  &quot;v&quot;: 1,
+  &quot;id&quot;: 37,
+  &quot;op&quot;: &quot;REACHABILITY&quot;,
+  &quot;args&quot;: {
+    &quot;xyz_mm&quot;: [13, -111, 195],
+    &quot;rpy_deg&quot;: [-107.67419, -10.32012, -171.96492],
+    &quot;policy&quot;: &quot;BEST_EFFORT&quot;,
+    &quot;position_tolerance_mm&quot;: 10,
+    &quot;orientation_tolerance_deg&quot;: 5,
+    &quot;max_candidates&quot;: 3,
+    &quot;tool_rev&quot;: 4,
+    &quot;zone_rev&quot;: 1
+  },
+  &quot;session&quot;: &quot;000003e8-00000001&quot;
+}</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>可选参数</th>
+<th>取值与默认值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>policy</code></td>
+<td><code>STRICT</code> 仅查原目标，<code>KEEP_POSITION</code> 固定 XYZ 只调角度，<code>KEEP_ORIENTATION</code> 固定 RPY 只调位置，默认 <code>BEST_EFFORT</code> 允许两类备选</td>
+</tr>
+<tr>
+<td><code>position_tolerance_mm</code></td>
+<td>0–100 mm，默认 0</td>
+</tr>
+<tr>
+<td><code>orientation_tolerance_deg</code></td>
+<td>0–45°，默认 0</td>
+</tr>
+<tr>
+<td><code>max_candidates</code></td>
+<td>整数 1–3，默认 3</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>ok=true</code> 表示查询完成。只有 <code>data.reachable=true</code> 表示原目标可达，此时只返回原目标。否则 <code>reason</code> 可为 <code>ik_failed</code>、<code>joint_limit</code> 或 <code>collision</code>，<code>axis</code> 为 1–6 或 0（无特定轴）。多组解均失败时报告首组原因。</li>
+<li><code>data.tool_rev,zone_rev</code> 用于核对版本。<code>execution_supported</code> 表示工具类型支持执行。它不代表本次目标可达或已获得许可。</li>
+<li><code>candidates[]</code> 含 <code>xyz_mm,rpy_deg,q_deg,position_error_mm,orientation_error_deg</code>。误差表示相对请求的名义调整量。上面 r18 历史样例的首个建议是姿态不变、Z 从 195 提到 200 mm。r22 的<a href="examples/desk-reach-r22.json">主控回读示例</a>中 J4 受限，固定 XYZ 后首个建议只改俯仰角 0.46875°。若必须水平，使用 <code>KEEP_ORIENTATION</code>。</li>
+<li>当前只检查从实时起点直达的关节路径，依距离尝试最多 8 组逆解。原目标不通过后，依次按容差的 50%、75%、100% 尝试逐轴正负偏移，每次只改一个分量，最多粗查 36 次。从 r22 起，每个找到解的方向再向原目标二分细查至多 4 次，按所用容差比例从小到大返回，达到请求数量后结束。时限或报文空间不足时 <code>truncated=true</code>。空数组表示本轮没找到，无法推断全局不可达，也不保证找到最近点或绕障路径。</li>
+<li>PC 展示候选，选中后重新 PLAN，核对 <code>end_tcp</code>、<code>end_deg</code> 和时长，再单独确认执行。需要固定某组关节解时使用 <code>MOVEJ</code>。若流程先复位，还要从实际复位姿态复查第二段。不要在运动或已申请许可期间搜索，主控会返回 <code>busy</code>。</li>
+</ul>
+<h2 id="s5-6">r25 临时工具解算</h2>
+<p>按 <code>HELLO.ops</code> 判断是否支持 <code>SOLVE_TOOL</code>。传入与 <code>SET_TOOL</code> 相同的七字段描述和当前 <code>zone_rev</code>。位置以基座系毫米表示，RPY 单位为度。例见<a href="examples/solve-tool-r25.json">探针、吸盘和两种偏心工具</a>。示例保留板上计算结果，请替换会话和序号。</p>
+<ul>
+<li>可在失能静止或已经到位保持时试算。运动中或已取得执行许可时返回 <code>busy</code>。使用临时几何、有效半径、实测起点、关节范围及工位检查。失败会返回 <code>tool_invalid</code>、<code>stale_config</code>、<code>ik_failed</code>、<code>joint_limit</code> 或 <code>collision</code> 等原因。</li>
+<li>成功结果为 <code>preview_only=true</code>，没有 <code>plan_id</code>，不写入当前工具、Flash 或待执行计划。<code>min_s</code> 是规划时长下限。执行前仍要用已安装的实际工具重新规划。不得把试算的 <code>end_deg</code> 当成裸座执行许可。</li>
+<li>临时工具不需要 <code>tool_rev</code>。已安装工具的 FK、IK、PLAN 和 REACHABILITY 仍要使用实机最新版本。当前工具中心向量的长度上限为 80 mm，约 90 mm 的夹爪不在本版范围内。</li>
+</ul>
+<p>在 MCUMain 中可以运行以下只读命令，工具名也可换成七字段工具描述 JSON 的路径。</p>
+<pre><code class="language-sh">.venv/bin/python protocol_v1_client.py solve-tool probe 52.75981 -138.30103 237.29510 114.95814 -68.43021 -3.02916
+</code></pre>
+<h2 id="s5-7">吸盘和探针联调</h2>
+<ol>
+<li>确认无活动任务、六轴失能停稳、机械对接已完成，读取 <code>GET_TOOL</code> 响应的 <code>data.tool_rev</code>。工具身份由上位机获得，主控没有自动读头指令。当前写入分支只直接检查任务、驱动使能和速度阈值等条件，连续停稳由上位机另行确认。</li>
+<li>取 <a href="tool-catalog.json">目录</a> 中匹配的 <code>tools[].tool</code> 完整对象。工具局部原点是快换座外参考面中心，+Z 朝外。吸盘取顶部圆孔中心，探针取未压缩端面中心。不要把 J6 输出面的总高度直接填入工具高度。</li>
+<li>用刚读到的版本写 <code>SET_TOOL</code>。以下为初始裸座写入吸盘的离线请求。已知实测偏移时保持 <code>height_mm=center_mm[2]</code> 且 <code>center_mm=tcp[:3]</code>。平移向量模长 ≤80 mm。非裸工具提供正半径，裸座偏移和角度均为零。质量未知时明确写 null。质量不参与动力补偿。</li>
+<li>读回 <code>GET_TOOL</code>、<code>STATE</code>，确认版本递增一次、全部参数和工具类型相符。用同一帧 <code>q_deg</code> 调用 <code>FK</code> 和 <code>STATE.tcp</code> 比较，再用该 TCP 做 <code>IK</code>、<code>PLAN kind=MOVEP</code>。不要二次扣除工具高度。工具半径与编译工位半径取较大者，<code>GET_ZONE</code> 仍返回编译基值。</li>
+<li>每次换头都重新读取和规划。MCU 仅保存在 RAM，重启后必须再次核对实际工具并同步。超时先读回版本和内容，不能盲目重写。</li>
+</ol>
+<pre><code class="language-json">{
+  &quot;v&quot;: 1,
+  &quot;id&quot;: 17,
+  &quot;op&quot;: &quot;SET_TOOL&quot;,
+  &quot;session&quot;: &quot;000003e8-00000001&quot;,
+  &quot;args&quot;: {
+    &quot;expected_rev&quot;: 1,
+    &quot;tool&quot;: {
+      &quot;id&quot;: 2,
+      &quot;type&quot;: &quot;suction&quot;,
+      &quot;height_mm&quot;: 79.2,
+      &quot;center_mm&quot;: [-4.5, -7.79423, 79.2],
+      &quot;tcp&quot;: [-4.5, -7.79423, 79.2, 0, 0, 60],
+      &quot;radius_mm&quot;: 28.5,
+      &quot;mass_g&quot;: null
+    }
+  }
+}</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>id / type</th>
+<th>局部 XYZ，mm</th>
+<th>局部 RPY，°</th>
+<th>半径，mm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 / bare</td>
+<td>0, 0, 0</td>
+<td>0, 0, 0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1 / probe</td>
+<td>0, 0, 59.8</td>
+<td>0, 0, 60</td>
+<td>28.5</td>
+</tr>
+<tr>
+<td>2 / suction</td>
+<td>−4.5, −7.79423, 79.2</td>
+<td>0, 0, 60</td>
+<td>28.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>手工补偿可在上位机按工具和装配位置保存实测的局部 TCP，用 <code>tool_profiles.make_tool</code> 构造新描述。只改轴向高度时同步修改三个 Z 值。局部偏移随法兰旋转，基座系中一次测得的 XYZ 残差不能直接当作所有姿态的固定局部偏移。此接口不会改变关节零点。</p>
+<h2 id="s5-8">裸座任务时序与异常恢复</h2>
+<ol>
+<li>先读实时配置与起点。MOVEJ 给六个绝对角。MOVEP 按当前工具求逆解，按关节距离依次选择首个通过路径检查的解，再以关节目标下发，TCP 不保证直线。桌面固件每段只有一个目标，默认每 20 ms 刷新相同的电机目标。从 r23 起，固定目标模式下，连续带电换点时目标角完全相同且仍在到位窗口内的轴沿用上段电机位置与速度指令，实测起点与限位仍逐段复核。速度上限默认 0.55 rad/s，加减速度默认 1.0 rad/s²，Shell 调参会影响后续计算。</li>
+<li><code>duration_s</code> 可省略，指定时范围为 (0,120] 秒，向上按 20 ms 对齐。最小时长含 1 秒余量，过短返回 <code>duration</code> 和 <code>detail.min_s</code>。该值不代表实际墙钟耗时。检查 <code>start_deg/end_deg/end_tcp</code> 和版本，计划在签发后 30 秒过期，<code>expires_ms</code> 使用主控单调时钟。重新规划前丢弃旧计划。</li>
+<li>人工确认后发 <code>ENABLE</code>，复查 <code>STATE.mode=READY</code>，再用同一会话发一次 <code>EXECUTE</code>。主控核对起点每轴变化不超过 0.1°、版本、工位及状态。进入许可后按 250 ms 间隔发新 ID 的 <code>HEARTBEAT</code>，执行许可 2000 ms。USB 框架心跳不能代替控制心跳。不要让普通查询的 3000 ms 回复超时阻塞心跳或停止处理。当前固件使用串行队列，不能假设 STOP 可抢占已经开始的请求。</li>
+<li>轮询 <code>TASK</code>。可能看到 <code>ACCEPTED</code>、<code>RUNNING</code>，终态为 <code>DONE/FAILED/CANCELLED</code>。允许跳过中间状态。桌面版没有 SETTLING 事件，也不主动推送。历史共 32 个任务槽，按本会话查询。失败时 <code>data.error</code> 可为 <code>worker</code>。从 r23 起，若运动中输出轴实测越过关节限位，<code>data.detail</code> 还包含 <code>reason=joint_limit</code>、<code>axis</code>（1–6）及触发周期角度 <code>measured_deg</code>。详情可缺省。与 PLAN 拒绝时的顶层 <code>detail</code> 区分，切勿拿失能后的角度代替触发值。失联或执行超时后禁止自动重发，原会话尚在时按此次 EXECUTE 的请求 id 查询，失去原会话后先对账并将未确认结果记为未知。</li>
+<li>到位后由主控本地保持，任务结束即停止发送该任务心跳。即使断开 PC，保持也可继续。下一段需重新申请许可。释放后轮询 <code>STATE</code> 确认失能与停稳。中途停止可能锁存禁止或故障，不假设自动返回 READY。</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>异常</th>
+<th>联调时的处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无回包</td>
+<td>核对 CDC 接口、枚举、MASTER 标志、单播地址、长度和 CRC。超长帧、非法身份或队列拥塞也可能被丢弃</td>
+</tr>
+<tr>
+<td><code>arguments / tool_invalid / unsupported</code></td>
+<td>比对七字段工具和操作能力。未实现操作有可能因未知参数先报 arguments</td>
+</tr>
+<tr>
+<td><code>session / id_conflict / id_expired</code></td>
+<td>核对会话、原始请求字节和请求号。普通有效请求缓存最近 32 条，重复同一原包不产生新动作，也不会刷新心跳</td>
+</tr>
+<tr>
+<td><code>stale_config / plan_expired / start_changed</code></td>
+<td>重读工具、工位和实测起点，重新规划。修改数据后必须换请求号</td>
+</tr>
+<tr>
+<td><code>duration / joint_limit / collision / ik_failed</code></td>
+<td>查看最短时长、关节范围、J6、工位和工具 TCP，不能把 IK 有解当成路径已通过</td>
+</tr>
+<tr>
+<td><code>busy / locked / feedback / fault / unknown_task</code></td>
+<td>暂停提交，查询当前任务、驱动和停止状态。未确认停稳不能宣称已停机</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s5-9">运行当前工作区的客户端</h2>
+<p>在 <code>MCUMain</code> 目录执行只读检查，路径中的设备名由系统实际枚举决定。以下命令仅适用于带项目虚拟环境的工作区，独立联调包可直接使用随附的离线报文。每条命令单独打开并关闭连接。显式选口时在子命令前加 <code>--port</code> 和实际协议口路径。</p>
+<pre><code class="language-sh">ls -l /dev/serial/by-id/
+.venv/bin/python protocol_v1_client.py hello
+.venv/bin/python protocol_v1_client.py state
+.venv/bin/python protocol_v1_client.py reachability 0 -130 50 180 0 -166 --mm 10 --policy KEEP_ORIENTATION
+.venv/bin/python protocol_v1_client.py axis 5
+.venv/bin/python protocol_v1_client.py get-tool
+.venv/bin/python protocol_v1_client.py get-zone
+</code></pre>
+<h3>在同一会话内做只读联调</h3>
+<p>在 <code>MCUMain</code> 目录用项目的 Python 运行下面的示例。先关闭其他控制客户端。示例沿用工作区登记的设备，客户端会将其 Shell 路径的 <code>-if00</code> 后缀换成 <code>-if02</code>。其他主板请将 <code>DEVICE</code> 换成枚举出的协议口路径。此例只读取数据并核对配置版本，不写工具、不申请使能。首次握手会建立新会话，已有待查任务时请先在原会话对账。</p>
+<pre><code class="language-python">from contextlib import closing
+from desk_run import DEVICE
+from protocol_v1_client import NativeProtocolClient
+
+with closing(NativeProtocolClient(DEVICE)) as pc:
+    hello = pc.hello()
+    print(&quot;HELLO&quot;, hello)
+    if (hello.get(&quot;profile&quot;) != &quot;desk-posvel&quot; or hello.get(&quot;axes&quot;) != 6
+            or hello.get(&quot;tool_contract&quot;) != &quot;descriptor-v1&quot;):
+        raise RuntimeError(&quot;固件与桌面联调版本不匹配&quot;)
+    state = pc.state()
+    tool = pc.get_tool()
+    zone = pc.get_zone()
+    print(&quot;STATE&quot;, state)
+    print(&quot;GET_TOOL&quot;, tool)
+    print(&quot;GET_ZONE&quot;, zone)
+    for key, reply in ((&quot;tool_rev&quot;, tool), (&quot;zone_rev&quot;, zone)):
+        if not hello[key] == state[key] == reply[key]:
+            raise RuntimeError(f&quot;{key} 不一致，请重新读取&quot;)
+    if state[&quot;tool_type&quot;] != tool[&quot;tool&quot;][&quot;type&quot;]:
+        raise RuntimeError(&quot;工具类型不一致，请核对实际末端&quot;)
+    print(&quot;FK&quot;, pc.request(&quot;FK&quot;, {&quot;q_deg&quot;: state[&quot;q_deg&quot;], &quot;tool_rev&quot;: tool[&quot;tool_rev&quot;]}))
+</code></pre>
+<p>比较此处 <code>FK.tcp</code> 与刚读到的 <code>STATE.tcp</code>，注意关节角和位姿输出已四舍五入。两者由同一模型计算，只能核对数据传递和坐标约定，实物精度还需外部测量。Python 的 <code>request()</code> 和各读取方法直接返回成功回包的 <code>data</code>。查看原始响应结构请对照离线报文。</p>
+<h3>配置与桌面入口</h3>
+<p><code>protocol_v1_client.py</code> 支持 <code>--port</code>、<code>plan-movej</code>、<code>plan-movep</code> 及配置写入 <code>set-tool-catalog</code>、<code>set-tool-json</code>。目录模式可选 bare、probe、suction。JSON 文件只放单个完整工具对象。Python 客户端 <code>NativeProtocolClient.set_tool(tool, expected_rev=rev)</code> 可绑定读取时的版本。接入时先看 <a href="examples/desk-v1.json">37 组离线报文</a>，其中任务进度、采样时间、速度与驱动反馈均为测试值。</p>
+<p>在 <code>MCUMain</code> 中启动桌面程序可使用 <code>DISPLAY=:1 .venv/bin/python motion_desk.py</code>，按本机桌面会话设置 DISPLAY。原生客户端查找相同板号的第二口，可用 <code>M6_PROTOCOL_PORT</code> 指定。旧单口 Shell 适配器缺少原生会话和工具写入能力，不可用作二进制命令失败后的重试通道。</p>
+<h3>同事接手后的桌面操作</h3>
+<ol>
+<li>先关闭其他使用控制口的程序，启动桌面程序并读取姿态。若已带电保持，可直接选择“复位后到指定位姿”。复位使用本工位的 home，水平点填写 <code>0, -130, 50, 180, 0, -166</code>，到点秒数填 9。这里是本工位裸座示例，不能用作其他装配的默认值。</li>
+<li>“附近可达点”按实际起点查询，可选保持朝向、保持位置、位置或朝向可调、仅查原目标。点击候选只回填参数。以原生 USB 连接时，“验证并预览”按 POS_VEL 估算复位和目标两段，主控先检查第一段，PC 检查后续路径，实机每次只执行一轮。离线模拟轮数和间隔不用于实机。</li>
+<li>核对图形、目标、时长和现场后，点击“执行当前轨迹到实机”确认。上位机先回 home，已在保持 home 时跳过重复复位。随后从实测姿态重新检查目标段、锁定已预览的关节分支并下发 MOVEJ。任一段失败均不自动重试。到位持续保持。</li>
+<li>本次实机联调先用原生 USB 客户端执行并核对两段任务。到位保持约 5 分钟后，12 次输出轴编码器正解的中位高度为 47.39 mm，端面相对水平倾角约 1.74°。这是模型估算，未使用外部量具。更新后的图形入口以 C 分发器回环复测。</li>
+</ol>
+<h2 id="s5-10">裸座复位与 Flash 限位</h2>
+<p>控制协议没有 HOME 命令。上位机用实测起点和已核对的复位记录生成一段或多段 MOVEJ，每段均重新规划和检查。记录属于具体工位，不能把历史样例角度当成默认复位角。</p>
+<p>Flutter 调试台从 <code>GET_JOINT_CONFIG</code> 取得复位姿态。仅当 <code>home_valid</code> 六项均为 true 且 <code>home_deg</code> 为六个有限数时可用。空记录可能返回六个零，部分记录可能仍带有旧角度。设备序列号和工位均匹配时，可点击“导入复位角到 MCU”，核对后用 <code>SET_HOME</code> 保存本机记录，再独立读取配置验证。角度以 0.001° 为单位保存。导入不会启动运动。示例见<a href="examples/joint-config-v1.json">关节配置</a>。</p>
+<p>从 r21 起，J6 与 J1–J5 共用 Flash 关节配置。用 <code>SET_JOINT_LIMIT</code> 写入 <code>axis=6</code>，从 <code>GET_JOINT_CONFIG.limits_deg[5]</code> 回读。兼容字段 <code>j6_limits_deg</code> 仅回显这一对数值。规划及保存复位角时直接使用 <code>target_limits_deg[6][2]</code>。从 r22 起，<code>limit_valid[i]=true</code> 的轴按 Flash 闭区间取值，两端均可指定。只有未配置的轴继续使用模型默认余量。主机不得再次收窄。早期固件可能缺少这两个附加字段或仍有独立限制，连接时核对 <code>HELLO.data.desk_rev</code>。若目标范围下界大于上界，当前限位下没有可用目标。保存成功会使之前的计划与许可失效。实机运动前仍须从实测起点执行 PLAN。</p>
+<p>更新限位后，超出新区间的复位角会失效。每次更新后重新读取六轴 <code>home_valid</code> 与 <code>target_limits_deg</code>。六轴失能停稳后，在 Flutter 顶栏选择“设置复位姿态”，输入六个绝对角度，也可从实测角、关节目标或匹配的本机记录填入。按“预览姿态”查看目标，再按“核对并保存”和“确认写入”。主机发送 <code>SET_HOME</code> 并独立回读 <code>GET_JOINT_CONFIG</code>，不会启动运动或覆盖电脑的 <code>home.json</code>。</p>
+<p>从 r21 起允许从自定义限位外向内复位。若实测起点超出自定义限位超过 1°，仅允许直达已保存且六轴有效的复位目标。应将 <code>GET_JOINT_CONFIG.home_deg</code> 原样用作 <code>PLAN</code> 的 <code>MOVEJ</code> 目标。主控在规划和执行前都会核对。r21–r23 还要求起点不超过模型范围 1°。r24 对该复位动作取消模型起点容差限制。使用实测有符号绝对角（−180° 至 +180°）计算路径，不能裁剪到限位。普通运动和中间点不享有该例外。</p>
+<p>“复位到保存姿态”优先于模拟、点动和坐标任务。普通任务尚未发送 EXECUTE 时可让位，已经执行的单段先完成并确认保持，再优先复位。停止或任务异常会取消待执行复位。每段最短 8 秒，必要时延长。失能时以小于 500 毫秒的间隔读取 STATE，待 <code>stop_state=observed_still</code> 且 <code>quiet_ms&gt;=3000</code> 再规划执行。等待时无需使能或清故障。</p>
+<p>Python 桌面程序和命令行仍从 <code>config/home.json</code> 读取目标。在 Python 桌面程序中点击“重新采样并预览复位”，确认预览后点击“执行当前轨迹到实机”。也可选择“仅复位”后验证。保持中可以复位，已在保持同一复位目标时只复查反馈，不再发送动作。命令行分别用下面两条命令只读预览和重新采样执行。</p>
+<pre><code class="language-sh">.venv/bin/python desk_run.py plan-home --ms 8000
+.venv/bin/python desk_run.py run --home --ms 8000
+</code></pre>
+<p><code>--ms</code> 是每段的最短计划时长，取 1000 至 120000 之间的 20 毫秒整数倍。主机按电机速度和加速度估算实际运动曲线，驱动器完成位置闭环，额外的到位确认时间不计入预览。直达路径无法通过时，规划器会尝试先收拢肩肘、调整腕部或在收拢后转向，最多三段。每段前复查实测起点、目标和工位。绕行仅在离线模拟端点验证过。</p>
+<ul>
+<li>失能时要求主控确认连续停稳至少 3 秒。越界轴只能向限位内收回。复位目标、工位和运行中实际关节角仍会检查。带电保持时不接受越界起点。</li>
+<li>J6 按有符号绝对角度规划，不跨 ±180° 自动绕行。未设置或清除自定义限位后，<code>limit_valid[5]=false</code>，使用模型范围 −180° 至 +180°。实际装配有线束约束时，应在 Flash 中配置实际可用范围。</li>
+<li>例如 Flash 中 J6 为 −100° 至 +180° 时，r22 起可保存的目标为 −100° 至 +180°。J4 设为 0° 至 90° 后，MOVEJ 可取 0° 或 90°，−0.001° 和 90.001° 均返回 <code>joint_limit</code>。能否执行还取决于其余关节、工位与整条路径检查。</li>
+<li>起点带跟踪余量时若超出工位，恢复路径可按实测几何检查，目标仍需足够余量。实测姿态与桌面或禁入区冲突时停止。不得假设任意起点均能复位。</li>
+<li>真实回落起点 J3 为 120.33° 时，实机完成了一段复位，扣除 5 毫米工位余量后预计最小净余量为 5.78 毫米。该结果仅对应这次实测姿态。</li>
+<li>首轮第三段反向时，J4 输出角仍差约 2.05°，导致超时。固定目标版仅在 J4 电机侧距指令不超过 0.1° 时允许输出轴误差到 2.2°，仍须连续 20 个控制周期满足速度和位置条件。这个窗口用于判定到位，不能消除反向偏差。复测第三段 J4 实测误差为 −2.012°。</li>
+</ul>
+<p>首次使用新版主机代码需要在 <code>MCUMain</code> 中运行 <code>cmake --build build</code>，以更新与固件共用的工位检查库。</p>
+<h2 id="s5-11">r25 复位和到位判定</h2>
+<ul>
+<li>上位机从 <code>GET_JOINT_CONFIG</code> 获取六个有效的 Flash 复位角，使用 MOVEJ。起点已在目标保持时无需再提交。J6 目标正好等于配置上限且起点接近该上限时，本项目复位规划器优先使用上限内侧 12° 的过渡点，条件包括行程足够、起点不处于仅允许直达复位的范围。末段至少 3.5 秒，过渡点与最终目标各走独立的规划及执行流程。此策略属于上位机，第三方直接发 MOVEJ 不会自动拆分。</li>
+<li>对固定目标版，<code>HELLO.data.done_pm_deg=0.15</code> 表示电机位置与本段固定电机目标的到位差上限。连续 20 周期同时检查速度、输出轴和电机位置后报告 DONE。J4 扩展到位区仍要求电机侧误差不超过 0.1°。PM 与 XOUT 的绝对差、末端定位精度都不由这个值表示。MOVEP 逆解与原保持目标的单轴差小于 0.002° 时，可沿用该轴原目标以避免数值噪声重新触发回差。显式 MOVEJ 保留输入。</li>
+<li>收到 DONE 后核对 <code>STATE.enabled=true,phase=5,drive_state=[1,1,1,1,1,1]</code>、目标、无任务、无故障。上位机检查约 50 ms 间隔的连续 6 次采样，要求各轴角度范围不超过 0.1°、反馈速度绝对值不超过 0.2 rad/s，并核对到位误差。超时暂停队列。保持期间无需继续发送目标。</li>
+<li><code>STOP</code> 取消待执行计划，运行中请求停机并失能。<code>DISABLE</code> 用于正常结束保持。两者都不能作为带电暂停。停稳后要保持姿态时，等任务 DONE 并继续读取 STATE 即可。收到停机回包或失能掩码 63 仍需核对停稳和故障状态。实测 J5 可能在失能后继续回落。</li>
+</ul>
+<h2 id="s5-12">抖动排查</h2>
+<p>历史实机记录（r16）中，三个近桌目标和一个复位点各用一条 MOVEJ，共约 24.49 秒，最后持续保持。该记录只作旧路线对照，当前构建、工位和工具需单独核验。</p>
+<p>达妙 POS_VEL 接收目标位置和速度上限，驱动器内部负责加减速和位置闭环。主控只下发最终目标和 RAM 运动参数，不生成逐周期位置轨迹。每 20 毫秒刷新同一目标是驱动器看门狗和状态监控需要。旧版在接近目标时根据反馈逐次修正目标角，停车后仍可能继续修正。桌面版默认将每段目标角固定到保持结束。沿用原来的电机增益设置。取消微调可能留下更大的静态偏差，需对比实机输出轴误差、速度和反馈力矩。</p>
+<p>用同一组静止 J4 反馈回放 25 帧，旧版接近目标和保持阶段各改动 21 次目标，新版均为 0 次。这个测试测的是指令变化次数，无法衡量机械振幅。近桌脚本默认按三个正式点和复位点直达，去掉原来的六个插值点。每段保留停稳确认，额外停留由 <code>--hold-ms</code> 控制。传入 <code>--max-step-deg 30</code> 恢复原十段路线。离线预览同时检查关节插值和六轴按默认参数独立加减速的估算路径。开始前会先复位，已经在复位点稳定保持时不重复下发复位命令。</p>
+<pre><code class="language-sh">./desk_low_table.py --ms 1000 --hold-ms 300 --dry-run
+</code></pre>
+<h2 id="s5-13">重新上电后排查 CAN</h2>
+<p>桌面固件在监视状态出现扫描故障时，可以通过 Shell 运行 <code>m6 probe-axis 3</code>。轴号为 1 到 6。该命令单独查询指定轴的状态、驱动 ID、模式和通信超时寄存器，不写参数、不使能、不清除故障。仅在 <code>ok=true</code> 时使用返回的驱动状态，超时时的零值不能证明失能。可用 <code>m6 probe-drives</code> 复查整条总线。每轴重新上电后都要核对 <code>timeout_ticks=2000</code>，若为零，确认六轴失能、急停及面板停止均解除后，在桌面程序点击“清除故障”或执行 <code>.venv/bin/python desk_run.py clear</code>。新版桌面固件在明确清除故障时才会将为零的通信超时恢复为 100 毫秒，并复查六轴读回值。该操作不保存到电机闪存，不覆盖其他非零配置，也不触发运动。</p>
+<h2 id="s5-14">构建和打包</h2>
+<p>在 <code>MCUMain</code> 目录运行下列命令。这里仅生成文件，不会刷板。共享工程需要配套的 <code>mcu_comm</code> 和 <code>mcu_base_app</code> 修改。测试旧版微调逻辑可另建构建目录并设 <code>-DM6_DESK_FIXED_TARGET=OFF</code>。</p>
+<pre><code class="language-sh">../../.venv/bin/west build -b fk723m1_zgt6 firmware -d build/joint-protocol-check -- -DM6_JOINT_PROGRAM=ON -DM6_DESK_MOVE=ON -DM6_DESK_POS_VEL=ON -DM6_DESK_FIXED_TARGET=ON
+../../.venv/bin/python firmware/package_joint.py build/joint-protocol-check build/desk-usb-v1-$(date +%Y%m%d-%H%M%S) --desk
+</code></pre></article><footer>MicroPivot-M6　·　上位机与下位机协作调试　·　2026-12-27</footer></main></div>
+<script>
+for(const pre of document.querySelectorAll("pre")){
+ const s=pre.querySelector("code").textContent.trimEnd();
+ if(s.includes("→")||s.includes("←"))continue;
+ const b=document.createElement("button");b.textContent="复制";
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(s);b.textContent="已复制"}
+ catch{const r=document.createRange();r.selectNodeContents(pre.querySelector("code"));let selection=getSelection();selection.removeAllRanges();selection.addRange(r);b.textContent="已选中"}
+ setTimeout(()=>b.textContent="复制",1500)};
+ pre.prepend(b);
+}
+const heads=Array.from(document.querySelectorAll("article")),links=document.querySelectorAll(".navhead");
+function update(){let i=0;heads.forEach((h,k)=>{if(h.getBoundingClientRect().top<=115)i=k});
+links.forEach((a,k)=>a.classList.toggle("chosen",k===i))}
+addEventListener("scroll",update,{passive:true});update();
+</script></body></html>

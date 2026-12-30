@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 486" width="1040" height="486" role="img" aria-labelledby="title desc">
+  <title id="title">MicroPivot M6 的供电与通信</title>
+  <desc id="desc">电源板从 DC 口取电，通过 XT30 线束给六个关节供电，独立 5 V 经 J5 给末端工具供电。主控通过 CAN 连接关节。泰山派通过 USB 分别连接主控、J5 摄像头和末端工具。</desc>
+  <defs>
+    <marker id="power" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M0 1L10 6L0 11Z" fill="#b74c24"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="486" rx="20" fill="#f3f7f8"/>
+  <g font-family="'Noto Sans CJK SC','Microsoft YaHei',sans-serif" fill="#143649" font-size="18">
+    <text x="34" y="45" font-size="22" font-weight="bold">M6 的供电与通信</text>
+    <g stroke-width="4" fill="none">
+      <path stroke="#b74c24" d="M645 37h33"/>
+      <path stroke="#00796f" d="M763 37h33"/>
+      <path stroke="#4259ac" d="M881 37h33"/>
+    </g>
+    <text x="688" y="44">供电</text><text x="806" y="44">CAN</text><text x="924" y="44">USB</text>
+    <g stroke-width="4" fill="none" stroke-linejoin="round">
+      <path d="M142 145H260" stroke="#b74c24" marker-end="url(#power)"/>
+      <path d="M438 129H756" stroke="#b74c24" marker-end="url(#power)"/>
+      <path d="M438 168H496V302H756" stroke="#b74c24" marker-end="url(#power)"/>
+      <path d="M438 240H465V190H756" stroke="#00796f"/>
+      <path d="M496 174V206" stroke="#f3f7f8" stroke-width="11"/>
+      <path d="M496 168V208" stroke="#b74c24"/>
+      <path d="M124 313V240H260M205 352H756M205 389H552V430H756" stroke="#4259ac"/>
+    </g>
+    <rect x="536" y="73" width="178" height="171" rx="11" fill="none" stroke="#7e939c" stroke-dasharray="6 4" stroke-width="1.6"/>
+    <g fill="#fff" stroke="#b5cad2" stroke-width="1.6">
+      <rect x="34" y="111" width="108" height="68" rx="12"/>
+      <rect x="260" y="97" width="178" height="98" rx="12"/>
+      <rect x="260" y="210" width="178" height="60" rx="12"/>
+      <rect x="756" y="94" width="250" height="133" rx="12"/>
+      <rect x="756" y="274" width="250" height="99" rx="12"/>
+      <rect x="756" y="398" width="250" height="64" rx="12"/>
+    </g>
+    <rect x="34" y="313" width="171" height="104" rx="12" fill="#143649"/>
+    <g text-anchor="middle">
+      <g font-size="21" font-weight="bold">
+        <text x="88" y="152">DC 输入</text>
+        <text x="349" y="153">电源板</text>
+        <text x="349" y="247">MCU 主控板</text>
+        <text x="881" y="143">六个关节</text>
+        <text x="881" y="313">快换座上的工具</text>
+        <text x="881" y="437">J5 旁的摄像头</text>
+        <text x="120" y="357" fill="#fff">泰山派</text>
+      </g>
+      <text x="881" y="179">每轴一台无刷电机</text>
+      <text x="881" y="204">各有一个 MCU</text>
+      <text x="881" y="346">吸盘、探针或夹爪</text>
+      <text x="120" y="389" fill="#d6eaf1">上位机</text>
+      <text x="625" y="113" fill="#a83f1d">电源正、负线</text>
+      <text x="625" y="176" fill="#006b64">CAN_H / CAN_L</text>
+      <text x="625" y="229" font-weight="bold">XT30（2+2）</text>
+      <text x="622" y="288" fill="#a83f1d">独立 5 V，经 J5</text>
+      <g fill="#374f9c">
+        <text x="190" y="226">USB</text>
+        <text x="620" y="338">USB 2.0 数据</text>
+        <text x="646" y="416">USB 2.0 数据</text>
+      </g>
+    </g>
+    <text x="34" y="461" font-size="16" fill="#506a77">仅示意供电和数据走向，未标注连接器针脚顺序。</text>
+  </g>
+</svg>

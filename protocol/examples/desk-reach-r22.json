@@ -1,0 +1,106 @@
+{
+  "description": "r22 主控只读查询和复查。请求号与会话为示例。PLAN 复查只摘录终点，未使能。",
+  "request": {
+    "v": 1,
+    "id": 14,
+    "session": "000003e8-00000001",
+    "op": "REACHABILITY",
+    "args": {
+      "xyz_mm": [
+        -4.534575939178467,
+        -96.3045654296875,
+        242.3341522216797
+      ],
+      "rpy_deg": [
+        105.09308624267578,
+        -7.731836318969727,
+        -4.892038345336914
+      ],
+      "policy": "KEEP_POSITION",
+      "position_tolerance_mm": 0,
+      "orientation_tolerance_deg": 15,
+      "max_candidates": 3,
+      "tool_rev": 1,
+      "zone_rev": 1
+    }
+  },
+  "data": {
+    "reachable": false,
+    "reason": "joint_limit",
+    "axis": 4,
+    "tool_rev": 1,
+    "zone_rev": 1,
+    "execution_supported": true,
+    "candidates": [
+      {
+        "xyz_mm": [
+          -4.53458,
+          -96.30457,
+          242.33415
+        ],
+        "rpy_deg": [
+          105.09309,
+          -8.20059,
+          -4.89204
+        ],
+        "q_deg": [
+          -92.85091,
+          50.01686,
+          90.02136,
+          0.17267,
+          64.9308,
+          98.3745
+        ],
+        "position_error_mm": 0.0,
+        "orientation_error_deg": 0.46875
+      },
+      {
+        "xyz_mm": [
+          -4.53458,
+          -96.30457,
+          242.33415
+        ],
+        "rpy_deg": [
+          106.03059,
+          -7.73184,
+          -4.89204
+        ],
+        "q_deg": [
+          -93.05628,
+          49.19365,
+          88.89377,
+          0.39736,
+          66.18169,
+          97.77676
+        ],
+        "position_error_mm": 0.0,
+        "orientation_error_deg": 0.9375
+      }
+    ],
+    "truncated": false
+  },
+  "original_plan_error": {
+    "error": "joint_limit",
+    "detail": {
+      "axis": 4
+    }
+  },
+  "candidate_plan_end_tcp": [
+    [
+      -4.53458,
+      -96.30453,
+      242.33418,
+      105.09309,
+      -8.20059,
+      -4.89204
+    ],
+    [
+      -4.53458,
+      -96.30446,
+      242.33426,
+      106.03058,
+      -7.73184,
+      -4.89204
+    ]
+  ]
+}

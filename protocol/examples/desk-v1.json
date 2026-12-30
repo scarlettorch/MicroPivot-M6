@@ -1,0 +1,1976 @@
+{
+  "offline_only": true,
+  "description": "H723 桌面 control-v1 离线回环。真实 C 编解码及应用分发器，合成的 I/O、时钟与任务进度。HELLO 中的 hardware 和 actuation 来自固件常量，不表示曾连接设备。仅供对照，禁止整段向实机回放。",
+  "device_id": "0x4730129A",
+  "host_id": "0x11223344",
+  "enum_request_hex": "00204d430203012000000000000011223344ffffffff00000001000000002e57690f",
+  "enum_response_hex": "00204d43020400200000000000024730129a1122334400000003000000643c9d5b65",
+  "cases": [
+    {
+      "request": {
+        "v": 1,
+        "id": 1,
+        "op": "HELLO",
+        "args": {}
+      },
+      "reply": {
+        "v": 1,
+        "id": 1,
+        "op": "HELLO",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "device": "MicroPivot-M6",
+          "source": "hardware",
+          "profile": "desk-posvel",
+          "actuation": true,
+          "axes": 6,
+          "fixed_target": true,
+          "j4_arrive_deg": 2.2,
+          "ops": [
+            "HELLO",
+            "STATE",
+            "AXIS",
+            "GET_TOOL",
+            "SET_TOOL",
+            "GET_ZONE",
+            "FK",
+            "IK",
+            "REACHABILITY",
+            "PLAN",
+            "ENABLE",
+            "HEARTBEAT",
+            "EXECUTE",
+            "TASK",
+            "STOP",
+            "ESTOP",
+            "DISABLE",
+            "CLEAR_FAULT"
+          ],
+          "kinds": [
+            "MOVEJ",
+            "MOVEP"
+          ],
+          "max_payload": 1024,
+          "desk_rev": 18,
+          "tool_contract": "descriptor-v1",
+          "tool_rev": 1,
+          "zone_rev": 1,
+          "station": "3eca5275db8349f69c56a0863d9ad514",
+          "heartbeat_ms": 250,
+          "lease_ms": 2000,
+          "request_timeout_ms": 3000
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 2,
+        "op": "STATE",
+        "args": {},
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 2,
+        "op": "STATE",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "at_ms": 250,
+          "mode": "LOCKED",
+          "enabled": false,
+          "locked": true,
+          "fault": null,
+          "task_id": null,
+          "q_deg": [
+            -91.89492,
+            58.74285,
+            74.65324,
+            -2.27389,
+            69.46178,
+            -83.08146
+          ],
+          "target_deg": null,
+          "tcp": [
+            -5.00943,
+            -43.99314,
+            286.89297,
+            -85.33254,
+            6.27259,
+            176.47986
+          ],
+          "velocity_rad_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "effort_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "current_a": null,
+          "current_source": "none",
+          "drive_state": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tool_rev": 1,
+          "tool_type": "bare",
+          "zone_rev": 1,
+          "phase": -1,
+          "run_seq": 0,
+          "aux": 0,
+          "aux_latched": false,
+          "desk_inhibit": false,
+          "aux_state": "closed",
+          "watchdog_ok_mask": 63,
+          "timeout_ticks": [
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000
+          ],
+          "stop_state": "observed_still",
+          "quiet_ms": 4000,
+          "pm_rad": [
+            -1.60387,
+            1.02526,
+            1.30294,
+            -0.03969,
+            -1.21234,
+            -1.45004
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 3,
+        "op": "AXIS",
+        "args": {
+          "axis": 5
+        },
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 3,
+        "op": "AXIS",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "at_ms": 500,
+          "axis": 5,
+          "id": 5,
+          "sign": -1,
+          "master": 0,
+          "mode_id": 2,
+          "timeout_ticks": 2000,
+          "ratio": 10.0,
+          "pvt_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pm_rad": -1.2123365,
+          "xout_rad": -1.2123367,
+          "q_deg": 69.46178,
+          "velocity_rad_s": 0.0,
+          "effort_nm": 0.0,
+          "current_a": null,
+          "drive_state": 0,
+          "mos_c": 30,
+          "motor_c": 33
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 4,
+        "op": "GET_TOOL",
+        "args": {},
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 4,
+        "op": "GET_TOOL",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "tool_rev": 1,
+          "tool": {
+            "id": 0,
+            "type": "bare",
+            "height_mm": 0.0,
+            "center_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tcp": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "radius_mm": 0,
+            "mass_g": null
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 5,
+        "op": "GET_ZONE",
+        "args": {},
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 5,
+        "op": "GET_ZONE",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "zone_rev": 1,
+          "spec": {
+            "bounds": {
+              "min": [
+                -400,
+                -400,
+                0
+              ],
+              "max": [
+                400,
+                400,
+                500
+              ]
+            },
+            "keepouts": [
+              {
+                "min": [
+                  -431,
+                  -431,
+                  0
+                ],
+                "max": [
+                  -267,
+                  318,
+                  500
+                ],
+                "name": "禁入区 1"
+              }
+            ],
+            "margin_mm": 5,
+            "tool_radius_mm": 0
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 6,
+        "op": "FK",
+        "args": {
+          "q_deg": [
+            -91.89492,
+            58.74285,
+            74.65324,
+            -2.27389,
+            69.46178,
+            -83.08146
+          ],
+          "tool_rev": 1
+        },
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 6,
+        "op": "FK",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "tool_rev": 1,
+          "tcp": [
+            -5.00943,
+            -43.99314,
+            286.89297,
+            -85.33254,
+            6.27259,
+            176.47986
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 7,
+        "op": "IK",
+        "args": {
+          "xyz_mm": [
+            -5.00943,
+            -43.99314,
+            286.89297
+          ],
+          "rpy_deg": [
+            -85.33254,
+            6.27259,
+            176.47986
+          ],
+          "tool_rev": 1
+        },
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 7,
+        "op": "IK",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "tool_rev": 1,
+          "start_deg": [
+            -91.89492,
+            58.74285,
+            74.65324,
+            -2.27389,
+            69.46178,
+            -83.08146
+          ],
+          "solutions_deg": [
+            [
+              -91.89492,
+              58.74285,
+              74.65324,
+              -2.27389,
+              69.46178,
+              -83.08146
+            ],
+            [
+              -91.93572,
+              58.74282,
+              74.65391,
+              177.76982,
+              -69.46062,
+              96.90656
+            ],
+            [
+              88.1459,
+              -58.74281,
+              -74.65321,
+              177.68234,
+              69.46222,
+              -83.06944
+            ],
+            [
+              88.10509,
+              -58.74284,
+              -74.65358,
+              -2.27391,
+              -69.46143,
+              96.91856
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 8,
+        "op": "PLAN",
+        "args": {
+          "kind": "MOVEJ",
+          "q_deg": [
+            -91.39492,
+            58.74285,
+            74.65324,
+            -2.27389,
+            69.46178,
+            -83.08146
+          ],
+          "tool_rev": 1,
+          "zone_rev": 1,
+          "duration_s": 4.0
+        },
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 8,
+        "op": "PLAN",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "plan_id": "p00000001",
+          "expires_ms": 31700,
+          "start_deg": [
+            -91.89492,
+            58.74285,
+            74.65324,
+            -2.27389,
+            69.46178,
+            -83.08146
+          ],
+          "end_deg": [
+            -91.39492,
+            58.74285,
+            74.65324,
+            -2.27389,
+            69.46178,
+            -83.08146
+          ],
+          "end_tcp": [
+            -4.62534,
+            -44.03518,
+            286.89297,
+            -85.33254,
+            6.27259,
+            176.97987
+          ],
+          "duration_s": 4.0,
+          "segments": 1,
+          "tool_rev": 1,
+          "zone_rev": 1,
+          "preview_only": false
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 9,
+        "op": "ENABLE",
+        "args": {},
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 9,
+        "op": "ENABLE",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "mode": "READY",
+          "enabled": false,
+          "locked": false
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 10,
+        "op": "EXECUTE",
+        "args": {
+          "plan_id": "p00000001"
+        },
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 10,
+        "op": "EXECUTE",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "task_id": "p00000001",
+          "status": "ACCEPTED"
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 11,
+        "op": "HEARTBEAT",
+        "args": {},
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 11,
+        "op": "HEARTBEAT",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "at_ms": 2000,
+          "lease_ms": 2000
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 12,
+        "op": "TASK",
+        "args": {
+          "execute_id": 10
+        },
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 12,
+        "op": "TASK",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "task_id": "p00000001",
+          "execute_id": 10,
+          "status": "RUNNING",
+          "at_ms": 2100,
+          "error": null
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 13,
+        "op": "TASK",
+        "args": {
+          "task_id": "p00000001"
+        },
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 13,
+        "op": "TASK",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "task_id": "p00000001",
+          "execute_id": 10,
+          "status": "DONE",
+          "at_ms": 2200,
+          "error": null
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 14,
+        "op": "STATE",
+        "args": {},
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 14,
+        "op": "STATE",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "at_ms": 1750,
+          "mode": "READY",
+          "enabled": true,
+          "locked": false,
+          "fault": null,
+          "task_id": null,
+          "q_deg": [
+            -91.39492,
+            58.74285,
+            74.65324,
+            -2.27389,
+            69.46178,
+            -83.08146
+          ],
+          "target_deg": [
+            -91.39492,
+            58.74285,
+            74.65324,
+            -2.27389,
+            69.46178,
+            -83.08146
+          ],
+          "tcp": [
+            -4.62534,
+            -44.03518,
+            286.89297,
+            -85.33254,
+            6.27259,
+            176.97987
+          ],
+          "velocity_rad_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "effort_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "current_a": null,
+          "current_source": "none",
+          "drive_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "tool_rev": 1,
+          "tool_type": "bare",
+          "zone_rev": 1,
+          "phase": 5,
+          "run_seq": 0,
+          "aux": 0,
+          "aux_latched": false,
+          "desk_inhibit": false,
+          "aux_state": "closed",
+          "watchdog_ok_mask": 63,
+          "timeout_ticks": [
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000
+          ],
+          "stop_state": "active",
+          "quiet_ms": 4000,
+          "pm_rad": [
+            -1.59514,
+            1.02526,
+            1.30294,
+            -0.03969,
+            -1.21234,
+            -1.45004
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 15,
+        "op": "DISABLE",
+        "args": {},
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 15,
+        "op": "DISABLE",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "mode": "STOPPING",
+          "enabled": true,
+          "locked": true
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 16,
+        "op": "STATE",
+        "args": {},
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 16,
+        "op": "STATE",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "at_ms": 2000,
+          "mode": "LOCKED",
+          "enabled": false,
+          "locked": true,
+          "fault": null,
+          "task_id": null,
+          "q_deg": [
+            -91.39492,
+            58.74285,
+            74.65324,
+            -2.27389,
+            69.46178,
+            -83.08146
+          ],
+          "target_deg": null,
+          "tcp": [
+            -4.62534,
+            -44.03518,
+            286.89297,
+            -85.33254,
+            6.27259,
+            176.97987
+          ],
+          "velocity_rad_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "effort_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "current_a": null,
+          "current_source": "none",
+          "drive_state": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tool_rev": 1,
+          "tool_type": "bare",
+          "zone_rev": 1,
+          "phase": -1,
+          "run_seq": 0,
+          "aux": 0,
+          "aux_latched": false,
+          "desk_inhibit": false,
+          "aux_state": "closed",
+          "watchdog_ok_mask": 63,
+          "timeout_ticks": [
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000
+          ],
+          "stop_state": "observed_still",
+          "quiet_ms": 4000,
+          "pm_rad": [
+            -1.59514,
+            1.02526,
+            1.30294,
+            -0.03969,
+            -1.21234,
+            -1.45004
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 17,
+        "op": "SET_TOOL",
+        "args": {
+          "tool": {
+            "id": 2,
+            "type": "suction",
+            "height_mm": 79.2,
+            "center_mm": [
+              -4.5,
+              -7.79423,
+              79.2
+            ],
+            "tcp": [
+              -4.5,
+              -7.79423,
+              79.2,
+              0.0,
+              0.0,
+              60.0
+            ],
+            "radius_mm": 28.5,
+            "mass_g": null
+          },
+          "expected_rev": 1
+        },
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 17,
+        "op": "SET_TOOL",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "tool_rev": 2,
+          "tool": {
+            "id": 2,
+            "type": "suction",
+            "height_mm": 79.2,
+            "center_mm": [
+              -4.5,
+              -7.79423,
+              79.2
+            ],
+            "tcp": [
+              -4.5,
+              -7.79423,
+              79.2,
+              0.0,
+              0.0,
+              60.0
+            ],
+            "radius_mm": 28.5,
+            "mass_g": null
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 18,
+        "op": "GET_TOOL",
+        "args": {},
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 18,
+        "op": "GET_TOOL",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "tool_rev": 2,
+          "tool": {
+            "id": 2,
+            "type": "suction",
+            "height_mm": 79.2,
+            "center_mm": [
+              -4.5,
+              -7.79423,
+              79.2
+            ],
+            "tcp": [
+              -4.5,
+              -7.79423,
+              79.2,
+              0.0,
+              0.0,
+              60.0
+            ],
+            "radius_mm": 28.5,
+            "mass_g": null
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 19,
+        "op": "STATE",
+        "args": {},
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 19,
+        "op": "STATE",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "at_ms": 2500,
+          "mode": "LOCKED",
+          "enabled": false,
+          "locked": true,
+          "fault": null,
+          "task_id": null,
+          "q_deg": [
+            -91.39492,
+            58.74285,
+            74.65324,
+            -2.27389,
+            69.46178,
+            -83.08146
+          ],
+          "target_deg": null,
+          "tcp": [
+            -5.83478,
+            -122.3834,
+            301.51266,
+            -78.58866,
+            65.86933,
+            -173.09413
+          ],
+          "velocity_rad_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "effort_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "current_a": null,
+          "current_source": "none",
+          "drive_state": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tool_rev": 2,
+          "tool_type": "suction",
+          "zone_rev": 1,
+          "phase": -1,
+          "run_seq": 0,
+          "aux": 0,
+          "aux_latched": false,
+          "desk_inhibit": false,
+          "aux_state": "closed",
+          "watchdog_ok_mask": 63,
+          "timeout_ticks": [
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000
+          ],
+          "stop_state": "observed_still",
+          "quiet_ms": 4000,
+          "pm_rad": [
+            -1.59514,
+            1.02526,
+            1.30294,
+            -0.03969,
+            -1.21234,
+            -1.45004
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 20,
+        "op": "FK",
+        "args": {
+          "q_deg": [
+            -91.39492,
+            58.74285,
+            74.65324,
+            -2.27389,
+            69.46178,
+            -83.08146
+          ],
+          "tool_rev": 2
+        },
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 20,
+        "op": "FK",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "tool_rev": 2,
+          "tcp": [
+            -5.83478,
+            -122.3834,
+            301.51266,
+            -78.58866,
+            65.86933,
+            -173.09413
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 21,
+        "op": "IK",
+        "args": {
+          "xyz_mm": [
+            -5.83478,
+            -122.3834,
+            301.51266
+          ],
+          "rpy_deg": [
+            -78.58866,
+            65.86933,
+            -173.09413
+          ],
+          "tool_rev": 2
+        },
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 21,
+        "op": "IK",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "tool_rev": 2,
+          "start_deg": [
+            -91.39492,
+            58.74285,
+            74.65324,
+            -2.27389,
+            69.46178,
+            -83.08146
+          ],
+          "solutions_deg": [
+            [
+              -91.39492,
+              58.74285,
+              74.65324,
+              -2.27389,
+              69.46178,
+              -83.08146
+            ],
+            [
+              -91.43421,
+              58.74282,
+              74.65391,
+              177.7686,
+              -69.46063,
+              96.90684
+            ],
+            [
+              88.64442,
+              -58.7428,
+              -74.65321,
+              177.68356,
+              69.4622,
+              -83.0697
+            ],
+            [
+              88.60511,
+              -58.74281,
+              -74.65356,
+              -2.27392,
+              -69.46141,
+              96.91856
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 22,
+        "op": "PLAN",
+        "args": {
+          "kind": "MOVEP",
+          "xyz_mm": [
+            -5.83478,
+            -122.3834,
+            302.01266
+          ],
+          "rpy_deg": [
+            -78.58866,
+            65.86933,
+            -173.09413
+          ],
+          "tool_rev": 2,
+          "zone_rev": 1,
+          "duration_s": 8.0
+        },
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 22,
+        "op": "PLAN",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "plan_id": "p00000002",
+          "expires_ms": 33100,
+          "start_deg": [
+            -91.39492,
+            58.74285,
+            74.65324,
+            -2.27389,
+            69.46178,
+            -83.08146
+          ],
+          "end_deg": [
+            -91.39491,
+            58.45702,
+            74.24408,
+            -2.27208,
+            69.58493,
+            -83.08667
+          ],
+          "end_tcp": [
+            -5.83479,
+            -122.38348,
+            302.01245,
+            -78.58851,
+            65.86932,
+            -173.09398
+          ],
+          "duration_s": 8.0,
+          "segments": 1,
+          "tool_rev": 2,
+          "zone_rev": 1,
+          "preview_only": true
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 23,
+        "op": "SET_TOOL",
+        "args": {
+          "tool": {
+            "id": 1,
+            "type": "probe",
+            "height_mm": 59.8,
+            "center_mm": [
+              0.0,
+              0.0,
+              59.8
+            ],
+            "tcp": [
+              0.0,
+              0.0,
+              59.8,
+              0.0,
+              0.0,
+              60.0
+            ],
+            "radius_mm": 28.5,
+            "mass_g": null
+          },
+          "expected_rev": 2
+        },
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 23,
+        "op": "SET_TOOL",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "tool_rev": 3,
+          "tool": {
+            "id": 1,
+            "type": "probe",
+            "height_mm": 59.8,
+            "center_mm": [
+              0.0,
+              0.0,
+              59.8
+            ],
+            "tcp": [
+              0.0,
+              0.0,
+              59.8,
+              0.0,
+              0.0,
+              60.0
+            ],
+            "radius_mm": 28.5,
+            "mass_g": null
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 24,
+        "op": "EXECUTE",
+        "args": {
+          "plan_id": "p00000002"
+        },
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 24,
+        "op": "EXECUTE",
+        "session": "000003e8-00000001",
+        "ok": false,
+        "error": "plan_expired"
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 25,
+        "op": "GET_TOOL",
+        "args": {},
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 25,
+        "op": "GET_TOOL",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "tool_rev": 3,
+          "tool": {
+            "id": 1,
+            "type": "probe",
+            "height_mm": 59.8,
+            "center_mm": [
+              0.0,
+              0.0,
+              59.8
+            ],
+            "tcp": [
+              0.0,
+              0.0,
+              59.8,
+              0.0,
+              0.0,
+              60.0
+            ],
+            "radius_mm": 28.5,
+            "mass_g": null
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 26,
+        "op": "STATE",
+        "args": {},
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 26,
+        "op": "STATE",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "at_ms": 3750,
+          "mode": "LOCKED",
+          "enabled": false,
+          "locked": true,
+          "fault": null,
+          "task_id": null,
+          "q_deg": [
+            -91.39492,
+            58.74285,
+            74.65324,
+            -2.27389,
+            69.46178,
+            -83.08146
+          ],
+          "target_deg": null,
+          "tcp": [
+            -8.29648,
+            -103.52608,
+            291.72992,
+            -78.58866,
+            65.86933,
+            -173.09413
+          ],
+          "velocity_rad_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "effort_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "current_a": null,
+          "current_source": "none",
+          "drive_state": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tool_rev": 3,
+          "tool_type": "probe",
+          "zone_rev": 1,
+          "phase": -1,
+          "run_seq": 0,
+          "aux": 0,
+          "aux_latched": false,
+          "desk_inhibit": false,
+          "aux_state": "closed",
+          "watchdog_ok_mask": 63,
+          "timeout_ticks": [
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000
+          ],
+          "stop_state": "observed_still",
+          "quiet_ms": 4000,
+          "pm_rad": [
+            -1.59514,
+            1.02526,
+            1.30294,
+            -0.03969,
+            -1.21234,
+            -1.45004
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 27,
+        "op": "FK",
+        "args": {
+          "q_deg": [
+            -91.39492,
+            58.74285,
+            74.65324,
+            -2.27389,
+            69.46178,
+            -83.08146
+          ],
+          "tool_rev": 3
+        },
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 27,
+        "op": "FK",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "tool_rev": 3,
+          "tcp": [
+            -8.29648,
+            -103.52608,
+            291.72992,
+            -78.58866,
+            65.86933,
+            -173.09413
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 28,
+        "op": "PLAN",
+        "args": {
+          "kind": "MOVEJ",
+          "q_deg": [
+            -91.39492,
+            58.74285,
+            74.65324,
+            -2.27389,
+            69.46178,
+            -83.08146
+          ],
+          "tool_rev": 2,
+          "zone_rev": 1
+        },
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 28,
+        "op": "PLAN",
+        "session": "000003e8-00000001",
+        "ok": false,
+        "error": "stale_config",
+        "detail": {
+          "tool_rev": 3,
+          "zone_rev": 1
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 29,
+        "op": "SET_TOOL",
+        "args": {
+          "tool": {
+            "id": 1,
+            "type": "probe",
+            "height_mm": 59.8,
+            "center_mm": [
+              0.0,
+              0.0,
+              59.8
+            ],
+            "tcp": [
+              0.0,
+              0.0,
+              59.8,
+              0.0,
+              0.0,
+              60.0
+            ],
+            "radius_mm": 28.5,
+            "mass_g": null
+          },
+          "expected_rev": 1
+        },
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 29,
+        "op": "SET_TOOL",
+        "session": "000003e8-00000001",
+        "ok": false,
+        "error": "stale_config",
+        "detail": {
+          "tool_rev": 3
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 30,
+        "op": "STOP",
+        "args": {},
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 30,
+        "op": "STOP",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "mode": "STOPPING",
+          "locked": true
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 31,
+        "op": "ESTOP",
+        "args": {},
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 31,
+        "op": "ESTOP",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "mode": "STOPPING",
+          "locked": true
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 32,
+        "op": "CLEAR_FAULT",
+        "args": {},
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 32,
+        "op": "CLEAR_FAULT",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "mode": "LOCKED",
+          "enabled": false,
+          "locked": true
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 33,
+        "op": "STATE",
+        "args": {},
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 33,
+        "op": "STATE",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "at_ms": 4000,
+          "mode": "LOCKED",
+          "enabled": false,
+          "locked": true,
+          "fault": null,
+          "task_id": null,
+          "q_deg": [
+            -91.39492,
+            58.74285,
+            74.65324,
+            -2.27389,
+            69.46178,
+            -83.08146
+          ],
+          "target_deg": null,
+          "tcp": [
+            -8.29648,
+            -103.52608,
+            291.72992,
+            -78.58866,
+            65.86933,
+            -173.09413
+          ],
+          "velocity_rad_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "effort_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "current_a": null,
+          "current_source": "none",
+          "drive_state": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tool_rev": 3,
+          "tool_type": "probe",
+          "zone_rev": 1,
+          "phase": -1,
+          "run_seq": 0,
+          "aux": 0,
+          "aux_latched": false,
+          "desk_inhibit": false,
+          "aux_state": "closed",
+          "watchdog_ok_mask": 63,
+          "timeout_ticks": [
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000
+          ],
+          "stop_state": "observed_still",
+          "quiet_ms": 4000,
+          "pm_rad": [
+            -1.59514,
+            1.02526,
+            1.30294,
+            -0.03969,
+            -1.21234,
+            -1.45004
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 34,
+        "op": "SET_TOOL",
+        "args": {
+          "tool": {
+            "id": 0,
+            "type": "bare",
+            "height_mm": 0.0,
+            "center_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tcp": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "radius_mm": 0.0,
+            "mass_g": null
+          },
+          "expected_rev": 3
+        },
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 34,
+        "op": "SET_TOOL",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "tool_rev": 4,
+          "tool": {
+            "id": 0,
+            "type": "bare",
+            "height_mm": 0.0,
+            "center_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tcp": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "radius_mm": 0,
+            "mass_g": null
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 35,
+        "op": "STATE",
+        "args": {},
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 35,
+        "op": "STATE",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "at_ms": 4500,
+          "mode": "LOCKED",
+          "enabled": false,
+          "locked": true,
+          "fault": null,
+          "task_id": null,
+          "q_deg": [
+            -91.39492,
+            58.74285,
+            74.65324,
+            -2.27389,
+            69.46178,
+            -83.08146
+          ],
+          "target_deg": null,
+          "tcp": [
+            -4.62534,
+            -44.03518,
+            286.89297,
+            -85.33254,
+            6.27259,
+            176.97987
+          ],
+          "velocity_rad_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "effort_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "current_a": null,
+          "current_source": "none",
+          "drive_state": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tool_rev": 4,
+          "tool_type": "bare",
+          "zone_rev": 1,
+          "phase": -1,
+          "run_seq": 0,
+          "aux": 0,
+          "aux_latched": false,
+          "desk_inhibit": false,
+          "aux_state": "closed",
+          "watchdog_ok_mask": 63,
+          "timeout_ticks": [
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000
+          ],
+          "stop_state": "observed_still",
+          "quiet_ms": 4000,
+          "pm_rad": [
+            -1.59514,
+            1.02526,
+            1.30294,
+            -0.03969,
+            -1.21234,
+            -1.45004
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 36,
+        "op": "REACHABILITY",
+        "args": {
+          "xyz_mm": [
+            -4.62534,
+            -44.03518,
+            286.89297
+          ],
+          "rpy_deg": [
+            -85.33254,
+            6.27259,
+            176.97987
+          ],
+          "policy": "STRICT",
+          "tool_rev": 4,
+          "zone_rev": 1
+        },
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 36,
+        "op": "REACHABILITY",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "reachable": true,
+          "reason": null,
+          "axis": 0,
+          "tool_rev": 4,
+          "zone_rev": 1,
+          "execution_supported": true,
+          "candidates": [
+            {
+              "xyz_mm": [
+                -4.62534,
+                -44.03518,
+                286.89297
+              ],
+              "rpy_deg": [
+                -85.33254,
+                6.27259,
+                176.97987
+              ],
+              "q_deg": [
+                -91.39492,
+                58.74285,
+                74.65324,
+                -2.27389,
+                69.46178,
+                -83.08146
+              ],
+              "position_error_mm": 0.0,
+              "orientation_error_deg": 0.0
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 37,
+        "op": "REACHABILITY",
+        "args": {
+          "xyz_mm": [
+            13,
+            -111,
+            195
+          ],
+          "rpy_deg": [
+            -107.67419,
+            -10.32012,
+            -171.96492
+          ],
+          "policy": "BEST_EFFORT",
+          "position_tolerance_mm": 10,
+          "orientation_tolerance_deg": 5,
+          "max_candidates": 3,
+          "tool_rev": 4,
+          "zone_rev": 1
+        },
+        "session": "000003e8-00000001"
+      },
+      "reply": {
+        "v": 1,
+        "id": 37,
+        "op": "REACHABILITY",
+        "session": "000003e8-00000001",
+        "ok": true,
+        "data": {
+          "reachable": false,
+          "reason": "joint_limit",
+          "axis": 3,
+          "tool_rev": 4,
+          "zone_rev": 1,
+          "execution_supported": true,
+          "candidates": [
+            {
+              "xyz_mm": [
+                13.0,
+                -111.0,
+                200.0
+              ],
+              "rpy_deg": [
+                -107.67419,
+                -10.32012,
+                -171.96492
+              ],
+              "q_deg": [
+                -74.90131,
+                57.5941,
+                114.57926,
+                -12.66074,
+                51.35138,
+                -89.71761
+              ],
+              "position_error_mm": 5.0,
+              "orientation_error_deg": 0.0
+            },
+            {
+              "xyz_mm": [
+                13.0,
+                -111.0,
+                202.5
+              ],
+              "rpy_deg": [
+                -107.67419,
+                -10.32012,
+                -171.96492
+              ],
+              "q_deg": [
+                -74.90147,
+                56.7331,
+                113.04192,
+                -12.54354,
+                52.01154,
+                -89.90601
+              ],
+              "position_error_mm": 7.5,
+              "orientation_error_deg": 0.0
+            },
+            {
+              "xyz_mm": [
+                13.0,
+                -111.0,
+                195.0
+              ],
+              "rpy_deg": [
+                -111.42419,
+                -10.32012,
+                -171.96492
+              ],
+              "q_deg": [
+                -72.93365,
+                56.14644,
+                113.84542,
+                -14.94531,
+                54.8035,
+                -87.55909
+              ],
+              "position_error_mm": 0.0,
+              "orientation_error_deg": 3.75
+            }
+          ],
+          "truncated": false
+        }
+      }
+    }
+  ]
+}

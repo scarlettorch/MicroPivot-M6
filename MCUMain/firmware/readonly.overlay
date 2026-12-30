@@ -1,0 +1,4 @@
+&fdcan2 {
+    status = "okay";
+    bitrate = <1000000>;
+};

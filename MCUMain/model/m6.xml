@@ -1,0 +1,132 @@
+<mujoco model="MicroPivot-M6">
+  <compiler angle="radian" meshdir="meshes" inertiafromgeom="false" />
+  <option timestep="0.001" integrator="implicitfast" />
+  <statistic center="0 0 .22" extent=".52" />
+  <visual>
+    <global azimuth="120" elevation="-17" offwidth="1280" offheight="960" />
+    <headlight diffuse=".4 .4 .4" ambient=".29 .29 .29" specular=".2 .2 .2" />
+    <rgba haze=".16 .21 .28 1" />
+    <quality shadowsize="2048" />
+  </visual>
+  <default>
+    <default class="cad">
+      <geom type="mesh" contype="0" conaffinity="0" group="1" />
+    </default>
+    <default class="collision">
+      <geom type="cylinder" group="3" rgba=".4 .7 .9 0" />
+    </default>
+  </default>
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" width="256" height="1024" rgb1=".08 .13 .2" rgb2=".35 .43 .52" />
+    <texture name="floor" type="2d" builtin="checker" mark="edge" width="512" height="512" rgb1=".17 .22 .28" rgb2=".19 .24 .3" markrgb=".32 .4 .48" />
+    <material name="grid" texture="floor" texrepeat="5 5" texuniform="true" reflectance=".08" />
+    <material name="alloy" rgba=".77 .83 .88 1" specular=".65" shininess=".4" />
+    <material name="graphite" rgba=".12 .16 .2 1" specular=".48" shininess=".35" />
+    <material name="ring" rgba=".04 .63 .69 1" specular=".55" shininess=".35" />
+    <material name="lock" rgba="1 .46 .08 1" specular=".5" shininess=".4" />
+    <mesh name="coupler" file="coupler.obj" scale=".001 .001 .001" inertia="shell" smoothnormal="false" />
+    <mesh name="j4310" file="j4310.obj" scale=".001 .001 .001" inertia="shell" smoothnormal="false" />
+    <mesh name="j4310_cover" file="j4310_cover.obj" scale=".001 .001 .001" inertia="shell" smoothnormal="false" />
+    <mesh name="j4310_output" file="j4310_output.obj" scale=".001 .001 .001" inertia="shell" smoothnormal="false" />
+    <mesh name="j4310_rear" file="j4310_rear.obj" scale=".001 .001 .001" inertia="shell" smoothnormal="false" />
+    <mesh name="j4340p" file="j4340p.obj" scale=".001 .001 .001" inertia="shell" smoothnormal="false" />
+    <mesh name="j4340p_cover" file="j4340p_cover.obj" scale=".001 .001 .001" inertia="shell" smoothnormal="false" />
+    <mesh name="j4340p_output" file="j4340p_output.obj" scale=".001 .001 .001" inertia="shell" smoothnormal="false" />
+    <mesh name="j4340p_rear" file="j4340p_rear.obj" scale=".001 .001 .001" inertia="shell" smoothnormal="false" />
+    <mesh name="latch" file="latch.obj" scale=".001 .001 .001" inertia="shell" smoothnormal="false" />
+    <mesh name="link0" file="link0.obj" scale=".001 .001 .001" inertia="shell" smoothnormal="false" />
+    <mesh name="link1" file="link1.obj" scale=".001 .001 .001" inertia="shell" smoothnormal="false" />
+    <mesh name="link2" file="link2.obj" scale=".001 .001 .001" inertia="shell" smoothnormal="false" />
+    <mesh name="link3" file="link3.obj" scale=".001 .001 .001" inertia="shell" smoothnormal="false" />
+    <mesh name="link4" file="link4.obj" scale=".001 .001 .001" inertia="shell" smoothnormal="false" />
+    <mesh name="link5" file="link5.obj" scale=".001 .001 .001" inertia="shell" smoothnormal="false" />
+  </asset>
+  <worldbody>
+    <light pos=".2 -.45 .9" dir="-.2 .45 -.75" diffuse=".56 .56 .56" />
+    <light pos="-.5 .8 .5" dir=".5 -.8 -.3" diffuse=".37 .46 .5" castshadow="false" />
+    <camera name="overview" pos=".455 -.795 .536" xyaxes=".87 .5 0 -.17 .3 .94" fovy="36" />
+    <geom name="floor" type="plane" size="0 0 .05" material="grid" />
+    <body name="base">
+      <geom class="collision" type="box" pos="0 0 .005" size=".065 .065 .005" />
+      <geom class="cad" mesh="link0" material="alloy" />
+      <geom class="cad" mesh="j4340p" material="graphite" pos="0 0 0.0665" quat=".5 .5 -.5 -.5" />
+      <geom class="cad" mesh="j4340p_rear" material="graphite" pos="0 0 0.0665" quat=".5 .5 -.5 -.5" />
+      <geom class="cad" mesh="j4340p_cover" material="ring" pos="0 0 0.0665" quat=".5 .5 -.5 -.5" />
+      <geom class="collision" size=".0285" fromto="0 0 0.01 0 0 0.0665" />
+      <body name="link1" pos="0 0 0.0665" gravcomp="1">
+        <inertial mass="0.475" pos="0 0.001917 0.033626" fullinertia="0.00031357 0.00028688 0.00023965 1.2e-07 -2e-08 1.176e-05" />
+        <joint name="J1" type="hinge" axis="0 0 1" range="-3.141592654 3.141592654" armature=".003" damping=".02" />
+        <geom class="cad" mesh="j4340p_output" material="alloy" quat=".5 .5 -.5 -.5" />
+        <geom class="cad" mesh="link1" material="alloy" />
+        <geom class="cad" mesh="j4340p" material="graphite" pos="0 -0.028 0.0401" quat="0 1 0 0" />
+        <geom class="cad" mesh="j4340p_rear" material="graphite" pos="0 -0.028 0.0401" quat="0 1 0 0" />
+        <geom class="cad" mesh="j4340p_cover" material="ring" pos="0 -0.028 0.0401" quat="0 1 0 0" />
+        <geom class="collision" size=".0285" fromto="0 0.0285 0.0401 0 -0.028 0.0401" />
+        <body name="link2" pos="0 -0.028 0.0401" gravcomp="1">
+          <inertial mass="0.506" pos="0 0.020835 0.083708" fullinertia="0.0008608 0.00079041 0.000298 -8e-08 1.8e-07 -0.00018493" />
+          <joint name="J2" type="hinge" axis="0 -1 0" range="-1.308996939 1.308996939" armature=".003" damping=".02" />
+          <geom class="cad" mesh="j4340p_output" material="alloy" quat="0 1 0 0" />
+          <geom class="cad" mesh="link2" material="alloy" />
+          <geom class="cad" mesh="j4340p" material="graphite" pos="0 0.0565 0.1" quat="1 0 0 0" />
+          <geom class="cad" mesh="j4340p_rear" material="graphite" pos="0 0.0565 0.1" quat="1 0 0 0" />
+          <geom class="cad" mesh="j4340p_cover" material="ring" pos="0 0.0565 0.1" quat="1 0 0 0" />
+          <geom class="collision" size=".0285" fromto="0 0 0.1 0 0.0565 0.1" />
+          <body name="link3" pos="0 0.0565 0.1" gravcomp="1">
+            <inertial mass="0.406" pos="0 -0.022528 0.05002" fullinertia="0.00038539 0.00034997 0.00021592 -4e-08 0 9.837e-05" />
+            <joint name="J3" type="hinge" axis="0 1 0" range="-2.094395102 2.094395102" armature=".003" damping=".02" />
+            <geom class="cad" mesh="j4340p_output" material="alloy" quat="1 0 0 0" />
+            <geom class="cad" mesh="link3" material="alloy" />
+            <geom class="cad" mesh="j4310" material="graphite" pos="0 -0.02852 0.08547945" quat="1 0 0 1" />
+            <geom class="cad" mesh="j4310_rear" material="graphite" pos="0 -0.02852 0.08547945" quat="1 0 0 1" />
+            <geom class="cad" mesh="j4310_cover" material="ring" pos="0 -0.02852 0.08547945" quat="1 0 0 1" />
+            <geom class="collision" size=".0285" fromto="0 -0.02852 0.03997945 0 -0.02852 0.08547945" />
+            <body name="link4" pos="0 -0.02852 0.08547945" gravcomp="1">
+              <inertial mass="0.395" pos="0 -0.003008 0.033092" fullinertia="0.00022998 0.00023868 0.00016477 3.2e-07 -1.9e-07 -3.88e-06" />
+              <joint name="J4" type="hinge" axis="0 0 1" range="-3.141592654 3.141592654" armature=".0004" damping=".02" />
+              <geom class="cad" mesh="j4310_output" material="alloy" quat="1 0 0 1" />
+              <geom class="cad" mesh="link4" material="alloy" />
+              <geom class="cad" mesh="j4310" material="graphite" pos="0 0.0224469 0.04" quat="1 -1 0 0" />
+              <geom class="cad" mesh="j4310_rear" material="graphite" pos="0 0.0224469 0.04" quat="1 -1 0 0" />
+              <geom class="cad" mesh="j4310_cover" material="ring" pos="0 0.0224469 0.04" quat="1 -1 0 0" />
+              <geom class="collision" size=".0285" fromto="0 -0.0230531 0.04 0 0.0224469 0.04" />
+              <body name="link5" pos="0 0.0224469 0.04" gravcomp="1">
+                <inertial mass="0.398" pos="0 -0.018512 0.050463" fullinertia="0.0003562 0.00033847 0.00019459 -5e-08 -5.4e-07 7.157e-05" />
+                <joint name="J5" type="hinge" axis="0 1 0" range="-1.570796327 1.570796327" armature=".0004" damping=".02" />
+                <geom class="cad" mesh="j4310_output" material="alloy" quat="1 -1 0 0" />
+                <geom class="cad" mesh="link5" material="alloy" />
+                <geom class="cad" mesh="j4310" material="graphite" pos="0 -0.0224269 0.0854" quat="1 0 0 0" />
+                <geom class="cad" mesh="j4310_rear" material="graphite" pos="0 -0.0224269 0.0854" quat="1 0 0 0" />
+                <geom class="cad" mesh="j4310_cover" material="ring" pos="0 -0.0224269 0.0854" quat="1 0 0 0" />
+                <geom class="collision" size=".0285" fromto="0 -0.0224269 0.0399 0 -0.0224269 0.0854" />
+                <body name="link6" pos="0 -0.0224269 0.0854" gravcomp="1">
+                  <inertial mass="0.075" pos="0 0 0.003" fullinertia="1.5e-05 1.5e-05 2.7e-05 0 0 0" />
+                  <joint name="J6" type="hinge" axis="0 0 1" range="-3.141592654 3.141592654" armature=".0004" damping=".02" />
+                  <geom class="cad" mesh="j4310_output" material="alloy" quat="1 0 0 0" />
+                  <geom class="cad" mesh="coupler" material="alloy" />
+                  <geom class="cad" mesh="latch" material="lock" />
+                  <geom class="collision" size=".0285 .0051" pos="0 0 .0051" />
+                  <body name="flange" pos="0 0 0.0102">
+                    <site name="flange" size=".001" rgba="0 0 0 0" />
+                    <site name="tool" type="cylinder" size=".005 .000001" rgba="1 .5 .1 1" />
+                    <site name="tcp" size=".004" rgba=".98 .2 .09 1" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="base" body2="link1" />
+  </contact>
+  <actuator>
+    <position name="J1" joint="J1" kp="600" kv="8" ctrlrange="-3.141592654 3.141592654" forcerange="-12 12" />
+    <position name="J2" joint="J2" kp="800" kv="14" ctrlrange="-1.308996939 1.308996939" forcerange="-12 12" />
+    <position name="J3" joint="J3" kp="550" kv="7" ctrlrange="-2.094395102 2.094395102" forcerange="-12 12" />
+    <position name="J4" joint="J4" kp="150" kv="1" ctrlrange="-3.141592654 3.141592654" forcerange="-3 3" />
+    <position name="J5" joint="J5" kp="150" kv="1.3" ctrlrange="-1.570796327 1.570796327" forcerange="-3 3" />
+    <position name="J6" joint="J6" kp="80" kv="0.35" ctrlrange="-3.141592654 3.141592654" forcerange="-3 3" />
+  </actuator>
+</mujoco>

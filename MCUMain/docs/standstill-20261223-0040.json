@@ -1,0 +1,113 @@
+{
+  "source": "can_readonly",
+  "api": 9,
+  "samples": 121,
+  "from_time": "2026-12-23T00:40:16.851+08:00",
+  "to_time": "2026-12-23T00:40:28.829+08:00",
+  "estop": true,
+  "drive_state": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "zone_revision": null,
+  "actuation": false,
+  "tool": {
+    "id": 0,
+    "tcp": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mass_g": null
+  },
+  "tcp": [
+    19.69856,
+    -1.29296,
+    412.13138,
+    3.94901,
+    -4.0174,
+    -55.18809
+  ],
+  "axes": [
+    {
+      "id": 1,
+      "mode_ids": [
+        1
+      ],
+      "timeout_ticks": [
+        2000
+      ],
+      "range_deg": 0.05942,
+      "peak_speed_rad_s": 0.00244,
+      "peak_effort_nm": 0.10256
+    },
+    {
+      "id": 2,
+      "mode_ids": [
+        1
+      ],
+      "timeout_ticks": [
+        2000
+      ],
+      "range_deg": 0.04011,
+      "peak_speed_rad_s": 0.00244,
+      "peak_effort_nm": 0.02052
+    },
+    {
+      "id": 3,
+      "mode_ids": [
+        1
+      ],
+      "timeout_ticks": [
+        2000
+      ],
+      "range_deg": 0.05124,
+      "peak_speed_rad_s": 0.00244,
+      "peak_effort_nm": 0.02052
+    },
+    {
+      "id": 4,
+      "mode_ids": [
+        1
+      ],
+      "timeout_ticks": [
+        2000
+      ],
+      "range_deg": 0.04717,
+      "peak_speed_rad_s": 0.02198,
+      "peak_effort_nm": 0.00733
+    },
+    {
+      "id": 5,
+      "mode_ids": [
+        1
+      ],
+      "timeout_ticks": [
+        2000
+      ],
+      "range_deg": 0.04902,
+      "peak_speed_rad_s": 0.02198,
+      "peak_effort_nm": 0.00733
+    },
+    {
+      "id": 6,
+      "mode_ids": [
+        1
+      ],
+      "timeout_ticks": [
+        2000
+      ],
+      "range_deg": 0.03301,
+      "peak_speed_rad_s": 0.02198,
+      "peak_effort_nm": 0.00244
+    }
+  ],
+  "note": "时间为上位机接收时间。轴配置可能缓存约 5 秒，TIMEOUT 为观察值。仅汇总采样点，无法确认硬件隔离、连续静止或运动许可。"
+}

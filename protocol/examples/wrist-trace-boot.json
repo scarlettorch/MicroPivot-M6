@@ -1,0 +1,59 @@
+{
+  "checked_at": "2026-12-23T10:55:51.534280+08:00",
+  "info": {
+    "ok": true,
+    "source": "can_readonly",
+    "bitrate": 1000000,
+    "api": 9,
+    "actuation": true,
+    "firmware": "wrist-v13",
+    "wrist_axis": 6,
+    "wrist_phase": "locked",
+    "timeout_setup": true,
+    "bench_six": true,
+    "lift_audit": true,
+    "bench_cycle19": true,
+    "bench_feedback_detail": true,
+    "wrist_trace": true,
+    "bus_error": 0,
+    "estop": true,
+    "heartbeat_ms": 750
+  },
+  "wrist_result": {
+    "ok": true,
+    "source": "wrist",
+    "phase": "locked",
+    "trial": "hold",
+    "seq": 0,
+    "disabled": false,
+    "reason": "none",
+    "peak_deg": 0.0,
+    "peak_nm": 0.0,
+    "last_deg": 0.0
+  },
+  "trace_index_0": {
+    "ok": false,
+    "source": "wrist",
+    "error": "trace_unavailable",
+    "id": 0
+  },
+  "info_after": {
+    "ok": true,
+    "source": "can_readonly",
+    "bitrate": 1000000,
+    "api": 9,
+    "actuation": true,
+    "firmware": "wrist-v13",
+    "wrist_axis": 6,
+    "wrist_phase": "locked",
+    "timeout_setup": true,
+    "bench_six": true,
+    "lift_audit": true,
+    "bench_cycle19": true,
+    "bench_feedback_detail": true,
+    "wrist_trace": true,
+    "bus_error": 0,
+    "estop": true,
+    "heartbeat_ms": 750
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "info": {
+    "ok": true,
+    "source": "timeout_setup",
+    "estop": true,
+    "bus_error": 0,
+    "ticks": 2000
+  },
+  "before": [
+    {
+      "ok": true,
+      "source": "can_readonly",
+      "id": 1,
+      "master": 0,
+      "mode_id": 1,
+      "timeout_ticks": 0,
+      "ratio": 40,
+      "pvt_max": [
+        12.5,
+        10,
+        28
+      ],
+      "pm_rad": 0.0138309,
+      "xout_rad": 0.013492346,
+      "q_deg": 0.77305,
+      "velocity_rad_s": -0.0024424,
+      "effort_nm": 0.061541,
+      "current_a": null,
+      "drive_state": 0,
+      "mos_c": 28,
+      "motor_c": 25
+    },
+    {
+      "ok": true,
+      "source": "can_readonly",
+      "id": 2,
+      "master": 0,
+      "mode_id": 1,
+      "timeout_ticks": 0,
+      "ratio": 40,
+      "pvt_max": [
+        12.5,
+        10,
+        28
+      ],
+      "pm_rad": -0.81428957,
+      "xout_rad": -0.82011652,
+      "q_deg": -46.98922,
+      "velocity_rad_s": -0.0024424,
+      "effort_nm": -0.0068378,
+      "current_a": null,
+      "drive_state": 0,
+      "mos_c": 28,
+      "motor_c": 25
+    },
+    {
+      "ok": true,
+      "source": "can_readonly",
+      "id": 3,
+      "master": 0,
+      "mode_id": 1,
+      "timeout_ticks": 0,
+      "ratio": 40,
+      "pvt_max": [
+        12.5,
+        10,
+        28
+      ],
+      "pm_rad": 1.3155737,
+      "xout_rad": 1.3245748,
+      "q_deg": 75.89255,
+      "velocity_rad_s": -0.0024424,
+      "effort_nm": -0.075214,
+      "current_a": null,
+      "drive_state": 0,
+      "mos_c": 28,
+      "motor_c": 25
+    },
+    {
+      "ok": true,
+      "source": "can_readonly",
+      "id": 4,
+      "master": 0,
+      "mode_id": 1,
+      "timeout_ticks": 0,
+      "ratio": 10,
+      "pvt_max": [
+        12.5,
+        30,
+        10
+      ],
+      "pm_rad": 0.048882604,
+      "xout_rad": 0.044973016,
+      "q_deg": 2.57676,
+      "velocity_rad_s": -0.021978,
+      "effort_nm": -0.0024424,
+      "current_a": null,
+      "drive_state": 0,
+      "mos_c": 26,
+      "motor_c": 25
+    },
+    {
+      "ok": true,
+      "source": "can_readonly",
+      "id": 5,
+      "master": 0,
+      "mode_id": 1,
+      "timeout_ticks": 0,
+      "ratio": 10,
+      "pvt_max": [
+        12.5,
+        30,
+        10
+      ],
+      "pm_rad": -1.0395465,
+      "xout_rad": -1.0287046,
+      "q_deg": 58.94043,
+      "velocity_rad_s": -0.007328,
+      "effort_nm": 0.0024424,
+      "current_a": null,
+      "drive_state": 0,
+      "mos_c": 26,
+      "motor_c": 24
+    },
+    {
+      "ok": true,
+      "source": "can_readonly",
+      "id": 6,
+      "master": 0,
+      "mode_id": 1,
+      "timeout_ticks": 0,
+      "ratio": 10,
+      "pvt_max": [
+        12.5,
+        30,
+        10
+      ],
+      "pm_rad": -0.98080385,
+      "xout_rad": -0.97090077,
+      "q_deg": -55.62852,
+      "velocity_rad_s": -0.0073261,
+      "effort_nm": -0.0024424,
+      "current_a": null,
+      "drive_state": 0,
+      "mos_c": 27,
+      "motor_c": 24
+    }
+  ],
+  "reply": {
+    "ok": true,
+    "source": "timeout_setup",
+    "ticks": 2000
+  },
+  "after": [
+    {
+      "ok": true,
+      "source": "can_readonly",
+      "id": 1,
+      "master": 0,
+      "mode_id": 1,
+      "timeout_ticks": 2000,
+      "ratio": 40,
+      "pvt_max": [
+        12.5,
+        10,
+        28
+      ],
+      "pm_rad": 0.0138309,
+      "xout_rad": 0.013213396,
+      "q_deg": 0.75707,
+      "velocity_rad_s": -0.0024424,
+      "effort_nm": 0.047865,
+      "current_a": null,
+      "drive_state": 0,
+      "mos_c": 28,
+      "motor_c": 25
+    },
+    {
+      "ok": true,
+      "source": "can_readonly",
+      "id": 2,
+      "master": 0,
+      "mode_id": 1,
+      "timeout_ticks": 2000,
+      "ratio": 40,
+      "pvt_max": [
+        12.5,
+        10,
+        28
+      ],
+      "pm_rad": -0.81428957,
+      "xout_rad": -0.82002497,
+      "q_deg": -46.98397,
+      "velocity_rad_s": -0.0024424,
+      "effort_nm": -0.020514,
+      "current_a": null,
+      "drive_state": 0,
+      "mos_c": 28,
+      "motor_c": 25
+    },
+    {
+      "ok": true,
+      "source": "can_readonly",
+      "id": 3,
+      "master": 0,
+      "mode_id": 1,
+      "timeout_ticks": 2000,
+      "ratio": 40,
+      "pvt_max": [
+        12.5,
+        10,
+        28
+      ],
+      "pm_rad": 1.3155737,
+      "xout_rad": 1.3245023,
+      "q_deg": 75.8884,
+      "velocity_rad_s": -0.0024424,
+      "effort_nm": -0.061539,
+      "current_a": null,
+      "drive_state": 0,
+      "mos_c": 28,
+      "motor_c": 25
+    },
+    {
+      "ok": true,
+      "source": "can_readonly",
+      "id": 4,
+      "master": 0,
+      "mode_id": 1,
+      "timeout_ticks": 2000,
+      "ratio": 10,
+      "pvt_max": [
+        12.5,
+        30,
+        10
+      ],
+      "pm_rad": 0.048882604,
+      "xout_rad": 0.044567466,
+      "q_deg": 2.55353,
+      "velocity_rad_s": -0.0073261,
+      "effort_nm": -0.0024424,
+      "current_a": null,
+      "drive_state": 0,
+      "mos_c": 26,
+      "motor_c": 25
+    },
+    {
+      "ok": true,
+      "source": "can_readonly",
+      "id": 5,
+      "master": 0,
+      "mode_id": 1,
+      "timeout_ticks": 2000,
+      "ratio": 10,
+      "pvt_max": [
+        12.5,
+        30,
+        10
+      ],
+      "pm_rad": -1.0394695,
+      "xout_rad": -1.0285566,
+      "q_deg": 58.93195,
+      "velocity_rad_s": 0.0073261,
+      "effort_nm": 0.0024424,
+      "current_a": null,
+      "drive_state": 0,
+      "mos_c": 26,
+      "motor_c": 24
+    },
+    {
+      "ok": true,
+      "source": "can_readonly",
+      "id": 6,
+      "master": 0,
+      "mode_id": 1,
+      "timeout_ticks": 2000,
+      "ratio": 10,
+      "pvt_max": [
+        12.5,
+        30,
+        10
+      ],
+      "pm_rad": -0.98080385,
+      "xout_rad": -0.97080153,
+      "q_deg": -55.62283,
+      "velocity_rad_s": -0.0073261,
+      "effort_nm": -0.0024424,
+      "current_a": null,
+      "drive_state": 0,
+      "mos_c": 27,
+      "motor_c": 24
+    }
+  ],
+  "ts": "2026-12-22T09:20:09.146739"
+}

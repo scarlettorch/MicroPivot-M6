@@ -1,0 +1,79 @@
+{
+  "target": "STM32H723ZG",
+  "app_base": "0x08020000",
+  "app_bytes": 114196,
+  "manifest_base": "0x080fff80",
+  "manifest_bytes": 128,
+  "erased_sectors": [
+    1,
+    7
+  ],
+  "before_sha256": "59a4dd13afb5b0da35ecfb39073a9bac23bd0542ef7248293ccb17807006f296",
+  "after_sha256": "add41c706bb0d2cba86f96127f8199869064f479499b491bf1c8002af4f2ad8b",
+  "full_readback_matches": true,
+  "boot_settings_unchanged": true,
+  "readback_signature_valid": true,
+  "debug_ctrl_restored": "0x0",
+  "initial_probe": "PARTNO 0xbb0 unrecognized",
+  "reexamined_cpu": "Cortex-M7 r1p2",
+  "motion_test_performed": false,
+  "usb": {
+    "checked_at": "2026-12-23T10:55:51.534280+08:00",
+    "info": {
+      "ok": true,
+      "source": "can_readonly",
+      "bitrate": 1000000,
+      "api": 9,
+      "actuation": true,
+      "firmware": "wrist-v13",
+      "wrist_axis": 6,
+      "wrist_phase": "locked",
+      "timeout_setup": true,
+      "bench_six": true,
+      "lift_audit": true,
+      "bench_cycle19": true,
+      "bench_feedback_detail": true,
+      "wrist_trace": true,
+      "bus_error": 0,
+      "estop": true,
+      "heartbeat_ms": 750
+    },
+    "wrist_result": {
+      "ok": true,
+      "source": "wrist",
+      "phase": "locked",
+      "trial": "hold",
+      "seq": 0,
+      "disabled": false,
+      "reason": "none",
+      "peak_deg": 0.0,
+      "peak_nm": 0.0,
+      "last_deg": 0.0
+    },
+    "trace_index_0": {
+      "ok": false,
+      "source": "wrist",
+      "error": "trace_unavailable",
+      "id": 0
+    },
+    "info_after": {
+      "ok": true,
+      "source": "can_readonly",
+      "bitrate": 1000000,
+      "api": 9,
+      "actuation": true,
+      "firmware": "wrist-v13",
+      "wrist_axis": 6,
+      "wrist_phase": "locked",
+      "timeout_setup": true,
+      "bench_six": true,
+      "lift_audit": true,
+      "bench_cycle19": true,
+      "bench_feedback_detail": true,
+      "wrist_trace": true,
+      "bus_error": 0,
+      "estop": true,
+      "heartbeat_ms": 750
+    }
+  }
+}

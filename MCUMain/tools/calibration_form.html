@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>M6 · 肩肘测量单</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8eff1;color:#163745;font:15px/1.62 "Noto Sans CJK SC",sans-serif}main{max-width:1050px;margin:18px auto;background:white;padding:25px 34px;border-radius:14px}
+header,.actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}header{font-size:13px;color:#116755;font-weight:650;border-bottom:2px solid #168577;padding-bottom:11px;letter-spacing:1px}
+h1{font-size:28px;margin:12px 0 8px}h2{font-size:18px;margin:15px 0 6px}
+p{margin:6px 0}aside{background:#fff4e3;border-left:4px solid #d28122;color:#733b00;padding:9px 14px;margin:11px 0}
+.guide{display:grid;grid-template-columns:1.7fr 1fr;align-items:center;gap:22px}img{display:block;border-radius:9px;width:100%}
+strong,b{color:#06685c}.opt{color:#214c94}small,footer{display:block;color:#466271;font-size:13px}ol{padding-left:23px;margin:0}li{margin:7px 0}
+.table{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:7px;border-bottom:1px solid #d7e0e3;text-align:right}th{background:#f1f6f7}td:first-child,th:first-child{text-align:left}
+input,select,button{font:inherit;border:1px solid #94b3b9;border-radius:6px;padding:5px 8px;color:#163745;background:#fff}
+input{max-width:100px;text-align:right}input:invalid{background:#ffe6db}input:focus{outline:2px solid #0e8277}button{cursor:pointer;font-weight:600}button.primary{background:#076e61;color:#fff;border-color:#076e61}
+button:disabled{opacity:.45;cursor:default}.note{margin:14px 0;padding:12px 16px;background:#ecf7f5;border-radius:8px;white-space:pre-line}.field{display:flex;align-items:center;gap:17px;flex-wrap:wrap;margin:13px 0}
+footer{margin-top:17px;padding-top:12px;border-top:1px solid #bcd3d8}
+@media(max-width:750px){main{margin:0;padding:14px}.guide{display:block}table{font-size:13px;min-width:535px}input{max-width:74px}td,th{padding:5px}}
+@page{size:A4;margin:11mm}@media print{body,main{margin:0;padding:0;font-size:12px;background:white;print-color-adjust:exact}header,small,footer{font-size:11px}h1{font-size:21px}h2{font-size:16px}button,.actions{display:none}.guide{display:grid}.table{overflow:visible}.note{margin:7px 0}input,select{appearance:none;padding:2px}li{margin:3px 0}}
+</style>
+<main>
+<header><span>MICROPIVOT M6　/　静态几何复核</span><span>2026.12.23　11:56　·　裸快换座</span></header>
+<h1>只量两个圆心的高度</h1>
+<p>使用本次 41 组静止反馈生成。无需摆零位。测量时若姿态或支撑发生变化，请停用这张表。</p>
+<aside>人或量具进入工作范围前，按现场规程隔离驱动动力，确认无法意外启动、工装独立承重。不要移动支撑或按电机校零。无法直接量到的点留空。</aside>
+<div class="guide">
+<img src="data:image/png;base64,__IMAGE__" alt="裸座朝左，底座在右。A 为右边肩部四孔中心，B 为中间肘部六孔中心，C 为左边手腕六孔中心。">
+<div>
+<h2>读数方法</h2>
+<ol>
+<li>从白色底板<b>上表面</b>沿垂直底板的方向量高。可用同一个平行基准取高差，不能中途换基准。</li>
+<li>右侧 <b>A 肩部四孔</b>和中间 <b>B 肘部六孔</b> 各取一对正对的孔，两个孔心高度取平均。不要量斜边长。</li>
+<li>能看清左侧 <b class="opt">C 手腕六孔</b> 时可追加一项。取最左侧露出的六孔圆心，远离下方快换面。</li>
+<li>观察快换座的拨片朝哪边。保持拨片原状。</li>
+</ol>
+</div>
+</div>
+<h2>实测高度　·　毫米</h2>
+<small>同一列填同一轮，第一列就可以计算。建议重复量 2–3 次。读数请按量具分度记录。</small>
+<div class="table">
+<table><thead><tr><th>测点</th><th>第 1 次</th><th>第 2 次</th><th>第 3 次</th><th>均值</th><th>极差</th></tr></thead>
+<tbody id="rows"></tbody></table>
+</div>
+<div class="field">
+<label>拨片朝向　<select id="tab"><option>看不清</option><option>朝底座</option><option>背离底座</option><option>侧向</option></select></label>
+<label>量具最小分度　<input type="number" id="step" min="0.001" max="10" step="any"> mm</label>
+</div>
+<div role="status" id="results" class="note"></div>
+<div class="actions"><small>只在本机计算，不发 USB 命令，不保存电机零点。关闭前可下载记录。</small>
+<div><button id="print">打印</button> <button id="save" class="primary">下载读数 JSON</button></div></div>
+<footer>试算选用本次向外弯曲的姿态分支。A、B 高差只约束 J2 角度大小。加测 C 后，假设 J4 读数及安装几何正确，可粗查 J3。测量精度和装配误差影响结果。拨片只能核对安装方向。此表无法判断 J6 微动、承重前馈或带载停车能力。</footer>
+</main>
+<script>
+"use strict";
+const cfg=__DATA__;
+const $=id=>document.getElementById(id), dim=["A　肩部","B　肘部","C　手腕（选量）","B − A","C − B"];
+const rad=Math.PI/180, q=cfg.q, g=cfg.g;
+let data;
+const rows=dim.map((text,i)=>{
+ const tr=$("rows").insertRow(); tr.insertCell().textContent=text;
+ for(let j=0;j<3;j++){
+  const cell=tr.insertCell();
+  if(i<3){
+   const input=document.createElement("input");
+   input.type="number";input.step="any";input.min=-500;input.max=500;
+   input.id="ABC"[i]+(j+1);input.setAttribute("aria-label",text+" 第"+(j+1)+"次 mm");cell.append(input)
+  }
+ }
+ tr.insertCell();tr.insertCell();return tr;
+});
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+const fmt=v=>Number.isFinite(v)?v.toFixed(2):"—";
+const val=e=>e.value==="" || !e.validity.valid?null:e.valueAsNumber;
+function estimate(ab,bc){
+ // Height of the front J5 hole circle includes its axial offset after J4.
+ // The J3 front hole circle has a small axial CAD rounding offset.
+ const y=cfg.face_y*Math.sin(q[3]*rad),l=cfg.length-cfg.b_z;
+ let theta=(q[2]-q[1])*rad;
+ if (bc!==null) theta=Math.atan2(y,l)+Math.acos(bc/Math.hypot(l,y));
+ const j2=-Math.acos((ab-cfg.b_z*Math.cos(theta))/g.link_mm)/rad;
+ const j3=bc===null?null:j2+theta/rad;
+ if(!(Math.abs(j2)<=75) || (j3!==null && !(Math.abs(j3)<=120)))return null;
+ return {j2_deg:j2,j3_deg:j3};
+}
+function update(){
+ const samples=[0,1,2].map(j=>["A","B","C"].map(x=>val($(x+(j+1)))));
+ const sub=(u,v)=>u===null||v===null?null:u-v;
+ const diff=samples.map(([a,b,c])=>[sub(b,a),sub(c,b)]);
+ const triples=samples.filter(s=>s.every(Number.isFinite));
+ const entries=samples.map((s,j)=>s.concat(diff[j]));
+ rows.forEach((tr,i)=>{
+  const series=entries.map(r=>r[i]), vs=series.filter(Number.isFinite);
+  if(i>2)series.forEach((v,j)=>tr.cells[j+1].textContent=fmt(v));
+  tr.cells[4].textContent=fmt(mean(vs));
+  tr.cells[5].textContent=vs.length>=2?fmt(Math.max(...vs)-Math.min(...vs)):"—";
+ });
+ const ab=mean(diff.map(r=>r[0]).filter(Number.isFinite));
+ const bc=mean(triples.map(([a,b,c])=>c-b));
+ const tab=$("tab").value;
+ const complete=samples.every(([a,b,c])=>(a===null)===(b===null)&&(c===null||a!==null));
+ const valid=complete&&[...document.querySelectorAll("input")].every(e=>e.validity.valid);
+ const status=[];
+ data=null;
+ if(!valid)status.push("检查读数范围，并在同一列配对填写 A、B。C 可留空。");
+ else if(ab===null)status.push("输入一组 A 和 B 后，这里会显示高差和估算偏差。");
+ else{
+  const theta=(q[2]-q[1])*rad;
+  const modelAB=g.rise_mm+cfg.b_z*Math.cos(theta);
+  const modelBC=(cfg.length-cfg.b_z)*Math.cos(theta)+cfg.face_y*Math.sin(q[3]*rad)*Math.sin(theta);
+  const j2=estimate(ab,null),j3=bc===null?null:estimate(mean(triples.map(([a,b])=>b-a)),bc);
+  status.push("B − A 实测 "+fmt(ab)+" mm，模型 "+fmt(modelAB)+" mm，相差 "+fmt(ab-modelAB)+" mm。");
+  if(j2)status.push("J2 粗估 "+j2.j2_deg.toFixed(1)+"°，控制器读数 "+q[1].toFixed(1)+"°。高差每偏 1 mm，在此姿态约影响 0.67°。");
+  else status.push("高差与当前构型不符。请重新检查孔位、基准与单位。");
+  if(bc!==null){
+   status.push("完整三点组的 C − B 实测 "+fmt(bc)+" mm，模型 "+fmt(modelBC)+" mm。");
+   if(j3&&j2)status.push("按三点同轮数据，J3 粗估 "+j3.j3_deg.toFixed(1)+"°，控制器读数 "+q[2].toFixed(1)+"°。");
+   else status.push("三点与当前构型不符，暂不估计 J3。");
+  }
+  data={from_time:cfg.time,tool:"bare",actuation:false,calibrated:false,rows_abc_mm:samples,division_mm:val($("step")),tab,mean_ba_mm:ab,mean_cb_complete_mm:bc,model_ba_mm:modelAB,model_cb_mm:modelBC,j2_estimate_deg:j2?.j2_deg??null,j3_estimate_deg:j2&&j3?j3.j3_deg:null};
+ }
+ if(tab==="背离底座"||tab==="侧向")status.push("拨片方向与模型不同。请保留装配照片，不能据此改写 J6 零位。");
+ $("results").textContent=status.join("\n");
+ $("save").disabled=!data;
+}
+$("save").onclick=()=>{
+ if (!data)return;
+ const a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+ a.download="M6-geometry-20261223-1156.json";a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+};
+$("print").onclick=()=>window.print();
+document.addEventListener("input",update);document.addEventListener("change",update);update();
+</script>
+</html>

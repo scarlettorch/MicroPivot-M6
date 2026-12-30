@@ -1,0 +1,7 @@
+mainmenu "Offline M6 v1 protocol test"
+
+config MCU_COMM_MAX_PAYLOAD
+	int
+	default 2048
+
+source "Kconfig.zephyr"

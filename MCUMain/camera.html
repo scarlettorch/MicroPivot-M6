@@ -1,0 +1,172 @@
+<style>
+#localCamera {padding:16px 20px;margin-bottom:16px;border:1px solid #cbdbe0;scroll-margin-top:112px}
+#localCamera h2 {margin:0}
+#localCamera p {margin:6px 0 0;overflow-wrap:anywhere}
+#localCamera .cameraControls {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 8px}
+#localCamera button {position:static;background:#026e68;border:none;padding:10px 15px;font-weight:600}
+#localCamera #cameraStop {background:#2c475b}
+#localCamera button:disabled {opacity:.55;cursor:default}
+#cameraSource {flex:1 1 240px;min-width:0;max-width:100%;padding:8px;border:1px solid #a2b9c5;border-radius:8px;color:#173046;background:white}
+#cameraVideo {width:100%;max-height:65vh;object-fit:contain;background:#152633;border-radius:10px;margin-top:12px}
+#localCamera .cameraCaution {color:#854708}
+@media(max-width:710px){#localCamera {padding:14px;scroll-margin-top:180px}}
+</style>
+<section id="localCamera">
+  <h2>现场相机　<small>Action 5 · 本机预览</small></h2>
+  <p class="cameraCaution">画面可能延迟或中断，仅作现场参考。预览不能充当安全联锁，也无法制动机械臂。</p>
+  <div class="cameraControls">
+    <label for="cameraSource">视频设备</label>
+    <select id="cameraSource" disabled><option value="">优先识别 Action 5</option></select>
+    <button type="button" id="cameraStart">打开本机预览</button>
+    <button type="button" id="cameraStop" disabled>停止预览</button>
+  </div>
+  <small>首次授权时，浏览器可能短暂启用默认摄像头以读取设备名，这段画面不会显示。仅在本页预览，不采集声音、不录像、不上传。切换到后台即停止。</small>
+  <p role="status" id="cameraStatus">相机未开启。请将 Action 5 连接到本机并选择摄像头模式。</p>
+  <video id="cameraVideo" hidden muted playsinline disablepictureinpicture disableremoteplayback aria-label="本地相机画面"></video>
+</section>
+<script>
+(()=>{
+  const el=id=>document.getElementById("camera"+id);
+  const video=el("Video"), select=el("Source"), start=el("Start"), stop=el("Stop"), status=el("Status");
+  const media=navigator.mediaDevices;
+  if(!media?.getUserMedia||!media.enumerateDevices){
+    start.disabled=true;
+    status.textContent="相机接口不可用，请在本机浏览器中打开页面并检查相机权限。";
+    return;
+  }
+  let epoch=0, scan=0, busy=false, stream=null, devices=[];
+  const current=id=>id===epoch&&!document.hidden;
+  const release=s=>s?.getTracks().forEach(track=>track.stop());
+  const action=d=>/(?:^|[^a-z]|osmo|dji)action[ _-]*5(?![0-9])/i.test(d.label);
+  const dji=d=>/dji|osmo/i.test(d.label);
+  function options(list,selected=""){
+    devices=list.filter(d=>d.kind==="videoinput"&&d.deviceId&&d.label.trim()&&
+      d.deviceId!=="default"&&d.deviceId!=="communications");
+    devices.sort((a,b)=>Number(action(b))-Number(action(a))||Number(dji(b))-Number(dji(a)));
+    const option=(id,text)=>{
+      const item=document.createElement("option");
+      item.value=id;
+      item.textContent=text;
+      return item;
+    };
+    select.replaceChildren(option("","优先识别 Action 5"),
+      ...devices.map((d,i)=>option(d.deviceId,(i+1)+" · "+d.label)));
+    select.value=selected;
+    select.disabled=!devices.length;
+  }
+  function finish(message,forget=false){
+    ++epoch;
+    busy=false;
+    video.hidden=true;
+    video.pause();
+    video.srcObject=null;
+    const previous=stream;
+    stream=null;
+    release(previous);
+    if(forget)options([]);
+    select.disabled=!devices.length;
+    start.disabled=false;
+    stop.disabled=true;
+    status.textContent=message;
+  }
+  // Browser permission prompts cannot be cancelled. A stream granted after
+  // stop, page hide or a new attempt must never reach the video element.
+  async function acquire(id,constraints){
+    const s=await media.getUserMedia({audio:false,video:constraints});
+    if(!current(id)){release(s);return null}
+    stream=s;
+    const tracks=s.getVideoTracks();
+    if(tracks.length!==1||tracks[0].readyState!=="live"){
+      finish("未取得有效的视频流。请检查相机连接。",true);
+      return null;
+    }
+    const track=tracks[0];
+    const lost=()=>{
+      if(id===epoch&&stream===s)finish("视频信号中断。请检查设备后重新打开预览。",true);
+    };
+    track.addEventListener("ended",lost);
+    track.addEventListener("mute",lost);
+    return track;
+  }
+  async function discover(id){
+    let list=await media.enumerateDevices();
+    if(!current(id))return;
+    if(!list.some(d=>d.kind==="videoinput"&&d.deviceId&&d.label)){
+      status.textContent="请在浏览器中允许访问相机以读取设备名。";
+      if(!await acquire(id,true))return;
+      list=await media.enumerateDevices();
+      if(!current(id))return;
+      const probe=stream;
+      stream=null;
+      release(probe);
+    }
+    options(list);
+    const candidates=devices.filter(action);
+    if(candidates.length===1)return candidates[0];
+    const preferred=devices.filter(dji);
+    if(!candidates.length&&preferred.length===1)select.value=preferred[0].deviceId;
+    finish(devices.length?
+      "无法唯一识别 Action 5。请核对并选择视频设备，再点击打开本机预览。":
+      "未找到可识别的视频设备。请检查相机模式及浏览器权限。");
+  }
+  start.onclick=async()=>{
+    if(busy||stream||document.hidden)return;
+    const id=++epoch;
+    busy=true;
+    start.disabled=true;
+    select.disabled=true;
+    stop.disabled=false;
+    status.textContent="正在识别本机视频设备…";
+    try{
+      const chosen=devices.find(d=>d.deviceId===select.value)??await discover(id);
+      if(!current(id)||!chosen)return;
+      select.value=chosen.deviceId;
+      select.disabled=true;
+      status.textContent="正在打开 "+chosen.label+"…";
+      const track=await acquire(id,{deviceId:{exact:chosen.deviceId}});
+      if(!current(id)||!track)return;
+      if(track.getSettings().deviceId!==chosen.deviceId||track.label!==chosen.label){
+        finish("相机身份与选择不符，已停止。请重新识别设备。",true);
+        return;
+      }
+      video.muted=true;
+      video.srcObject=stream;
+      await video.play();
+      if(!current(id))return;
+      video.hidden=false;
+      busy=false;
+      select.disabled=false;
+      status.textContent="正在预览 "+chosen.label+"。切换设备会先停止当前画面。";
+    }catch(err){
+      if(id!==epoch)return;
+      const reasons={
+        NotAllowedError:"未获相机权限，请检查浏览器的站点权限后重试。",
+        NotFoundError:"没有可用相机，请检查连接及摄像头模式。",
+        OverconstrainedError:"所选相机已不可用，请重新识别设备。",
+        NotReadableError:"无法读取相机，请检查设备是否被其他程序占用。"
+      };
+      finish(reasons[err?.name]||"相机预览失败，已停止。请检查设备后重试。",true);
+    }
+  };
+  select.onchange=()=>finish("视频设备选择已更新。点击打开本机预览以确认。");
+  stop.onclick=()=>finish("预览已停止。");
+  const hide=()=>{if(busy||stream)finish("页面已离开前台，预览已停止。")};
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)hide()});
+  window.addEventListener("pagehide",hide);
+  video.onerror=()=>{if(video.srcObject)finish("视频播放失败，预览已停止。",true)};
+  media.addEventListener?.("devicechange",async()=>{
+    if(!devices.length||busy||document.hidden)return;
+    const id=epoch, serial=++scan, chosen=devices.find(d=>d.deviceId===select.value);
+    try{
+      const list=await media.enumerateDevices();
+      if(!current(id)||serial!==scan)return;
+      options(list,chosen?.deviceId);
+      if(chosen&&!devices.some(d=>d.deviceId===chosen.deviceId&&d.label===chosen.label)){
+        finish("所选相机已断开或变化。请重新选择视频设备。",true);
+      }
+    }catch{
+      if(current(id)&&serial===scan)finish("无法复核视频设备，预览已停止。",true);
+    }
+  });
+})();
+</script>

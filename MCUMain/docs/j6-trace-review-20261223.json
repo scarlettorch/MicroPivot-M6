@@ -1,0 +1,2389 @@
+{
+  "date": "2026-12-23",
+  "mode": "offline",
+  "time": "横轴使用 MIT 回包后记录的 t_us。XOUT 稍后读取，共用本周期横坐标，未记录独立时间。",
+  "method": "wrist_pack 按周期序号 × 5 ms 复算目标码。目标和 MIT 减去 PM0，XOUT 减去 XOUT0。MIT 回复码由解码值反推。",
+  "torque": "曲线只含即时 MIT 转矩读数，主控 peak_nm 还包括后续 STATUS。转矩不等于实测电流。",
+  "position_step_deg": 0.0218569389,
+  "jog_min_peak_deg": 0.06,
+  "return_limit_deg": 0.1,
+  "zero_request": {
+    "code": 2047,
+    "velocity_rad_s": -0.007326007326007326,
+    "feedforward_nm": -0.002442002442002442
+  },
+  "trials": {
+    "hold": {
+      "archive": "j6-trace-hold-20261223.json",
+      "sha256": "7817130e6dd9622bd1135e8d4db2d99de0b79773a32c0c5b223025a04d60c83c",
+      "closed_at": "2026-12-23T11:06:12.246039+08:00",
+      "controller": {
+        "ok": true,
+        "source": "wrist",
+        "phase": "held",
+        "trial": "hold",
+        "seq": 0,
+        "disabled": true,
+        "reason": "complete",
+        "peak_deg": 0.02297,
+        "peak_nm": 0.01221,
+        "last_deg": 0.01714
+      },
+      "pm0_rad": -0.96152806,
+      "xout0_rad": -0.94906271,
+      "verified_targets": 60,
+      "first_last_us": [
+        708,
+        295473
+      ],
+      "interval_range_us": [
+        4751,
+        5018
+      ],
+      "target_code_range": [
+        30246,
+        30246
+      ],
+      "target_span_deg": 0.0,
+      "mit_code_counts": {
+        "30246": 23,
+        "30247": 37
+      },
+      "torque_by_target_code": {
+        "30246": {
+          "n": 60,
+          "mean_nm": -0.0083842
+        }
+      },
+      "min_max": {
+        "target_deg": [
+          -0.0207716,
+          -0.0207716
+        ],
+        "mit_deg": [
+          -0.02080467,
+          0.00105195
+        ],
+        "xout_deg": [
+          -0.0026293,
+          0.02297045
+        ],
+        "torque_nm": [
+          -0.01221,
+          -0.007326
+        ]
+      },
+      "xout_last_target_deg": 0.01459667,
+      "xout_peak_index": 16,
+      "xout_peak_t_us": 80478,
+      "jog_peak_reached": null,
+      "samples": [
+        {
+          "t_us": 708,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": 0.0096784,
+          "torque_code": 2045,
+          "torque_nm": -0.01221
+        },
+        {
+          "t_us": 5459,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": 0.00466502,
+          "torque_code": 2045,
+          "torque_nm": -0.01221
+        },
+        {
+          "t_us": 10460,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00075115,
+          "torque_code": 2045,
+          "torque_nm": -0.01221
+        },
+        {
+          "t_us": 15462,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": 0.00511594,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 20480,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.0026293,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 25464,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00592209,
+          "torque_code": 2045,
+          "torque_nm": -0.01221
+        },
+        {
+          "t_us": 30462,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00826492,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 35463,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00633863,
+          "torque_code": 2045,
+          "torque_nm": -0.01221
+        },
+        {
+          "t_us": 40464,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00496239,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 45464,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00110695,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 50464,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00153381,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 55467,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00766388,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 60464,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00703535,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 65479,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00525288,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 70461,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00451147,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 75465,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00874964,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 80478,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.02297045,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 85460,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.01697674,
+          "torque_code": 2045,
+          "torque_nm": -0.01221
+        },
+        {
+          "t_us": 90460,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00083022,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 95466,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00670074,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 100479,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": 0.0062292,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 105458,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.01456573,
+          "torque_code": 2045,
+          "torque_nm": -0.01221
+        },
+        {
+          "t_us": 110461,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": 0.00673512,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 115464,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00500994,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 120477,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00298855,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 125464,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00212453,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 130465,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.00083996,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 135477,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": 0.01277295,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 140463,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.01469178,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 145476,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.01048455,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 150476,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.01212722,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 155476,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.01060087,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 160476,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.01381802,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 165463,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": 0.00348702,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 170462,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00254107,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 175474,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.01359228,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 180462,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00301261,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 185462,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": 0.00631801,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 190475,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": 0.01223666,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 195474,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00963772,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 200474,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.01366046,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 205474,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.01180637,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 210472,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.0112294,
+          "torque_code": 2045,
+          "torque_nm": -0.01221
+        },
+        {
+          "t_us": 215474,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": 0.01659057,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 220463,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": 0.01336711,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 225474,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.01194273,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 230473,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": 0.01543663,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 235472,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": 0.01146832,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 240474,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": 0.01565493,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 245474,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": 0.00212453,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 250474,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": 0.01529282,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 255472,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": 0.0041803,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 260469,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.01151588,
+          "torque_code": 2045,
+          "torque_nm": -0.01221
+        },
+        {
+          "t_us": 265469,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": 0.01424144,
+          "torque_code": 2045,
+          "torque_nm": -0.01221
+        },
+        {
+          "t_us": 270471,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": 0.0177382,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 275472,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.0166662,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 280469,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.01325423,
+          "torque_code": 2045,
+          "torque_nm": -0.01221
+        },
+        {
+          "t_us": 285468,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": 0.01416638,
+          "torque_code": 2045,
+          "torque_nm": -0.01221
+        },
+        {
+          "t_us": 290469,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00478133,
+          "torque_code": 2045,
+          "torque_nm": -0.01221
+        },
+        {
+          "t_us": 295473,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": 0.01459667,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        }
+      ]
+    },
+    "jog": {
+      "archive": "j6-trace-jog-20261223.json",
+      "sha256": "9897ffc5f07b962932814fcb943f7010753f4322c06047f6afa8a426c5676992",
+      "closed_at": "2026-12-23T11:07:46.031912+08:00",
+      "controller": {
+        "ok": true,
+        "source": "wrist",
+        "phase": "fault",
+        "trial": "jog",
+        "seq": 0,
+        "disabled": true,
+        "reason": "response_unresolved",
+        "peak_deg": 0.01549,
+        "peak_nm": 0.01221,
+        "last_deg": -0.00828
+      },
+      "pm0_rad": -0.96152806,
+      "xout0_rad": -0.94876373,
+      "verified_targets": 160,
+      "first_last_us": [
+        717,
+        795470
+      ],
+      "interval_range_us": [
+        4754,
+        5112
+      ],
+      "target_code_range": [
+        30246,
+        30253
+      ],
+      "target_span_deg": 0.15299857,
+      "mit_code_counts": {
+        "30246": 23,
+        "30247": 137
+      },
+      "torque_by_target_code": {
+        "30246": {
+          "n": 7,
+          "mean_nm": -0.007326
+        },
+        "30247": {
+          "n": 32,
+          "mean_nm": -0.006562875
+        },
+        "30248": {
+          "n": 18,
+          "mean_nm": -0.003527333
+        },
+        "30249": {
+          "n": 18,
+          "mean_nm": -0.000271333
+        },
+        "30250": {
+          "n": 14,
+          "mean_nm": 0.003139714
+        },
+        "30251": {
+          "n": 18,
+          "mean_nm": 0.006512056
+        },
+        "30252": {
+          "n": 18,
+          "mean_nm": 0.007868833
+        },
+        "30253": {
+          "n": 35,
+          "mean_nm": 0.011513143
+        }
+      },
+      "min_max": {
+        "target_deg": [
+          -0.0207716,
+          0.13222697
+        ],
+        "mit_deg": [
+          -0.02080467,
+          0.00105195
+        ],
+        "xout_deg": [
+          -0.01953442,
+          0.01549106
+        ],
+        "torque_nm": [
+          -0.01221,
+          0.012211
+        ]
+      },
+      "xout_last_target_deg": -0.00609914,
+      "xout_peak_index": 78,
+      "xout_peak_t_us": 390462,
+      "jog_peak_reached": false,
+      "samples": [
+        {
+          "t_us": 717,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.00424848,
+          "torque_code": 2045,
+          "torque_nm": -0.01221
+        },
+        {
+          "t_us": 5471,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01005369,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 10468,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00892668,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 15470,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00976034,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 20465,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.01025537,
+          "torque_code": 2045,
+          "torque_nm": -0.01221
+        },
+        {
+          "t_us": 25467,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.0040468,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 30469,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.01204816,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 35470,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00466502,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 40466,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00338102,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 45463,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01150213,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 50472,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01023818,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 55469,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.00767706,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 60464,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.00627675,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 65468,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00428229,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 70465,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.00926874,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 75473,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.0075745,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 80464,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.008886,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 85464,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01953442,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 90466,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01498858,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 95472,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00897137,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 100462,
+          "target_code": 30248,
+          "target_deg": 0.02294228,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00879032,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 105461,
+          "target_code": 30248,
+          "target_deg": 0.02294228,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01545668,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 110463,
+          "target_code": 30248,
+          "target_deg": 0.02294228,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.00476071,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 115471,
+          "target_code": 30248,
+          "target_deg": 0.02294228,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00778993,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 120461,
+          "target_code": 30248,
+          "target_deg": 0.02294228,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01591448,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 125461,
+          "target_code": 30248,
+          "target_deg": 0.02294228,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.01395725,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 130461,
+          "target_code": 30248,
+          "target_deg": 0.02294228,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.00870151,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 135462,
+          "target_code": 30248,
+          "target_deg": 0.02294228,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.0003518,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 140472,
+          "target_code": 30248,
+          "target_deg": 0.02294228,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00923436,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 145460,
+          "target_code": 30249,
+          "target_deg": 0.04479922,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00659131,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 150466,
+          "target_code": 30249,
+          "target_deg": 0.04479922,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01427868,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 155462,
+          "target_code": 30249,
+          "target_deg": 0.04479922,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00717171,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 160471,
+          "target_code": 30249,
+          "target_deg": 0.04479922,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00767706,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 165469,
+          "target_code": 30249,
+          "target_deg": 0.04479922,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00952829,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 170465,
+          "target_code": 30249,
+          "target_deg": 0.04479922,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00877657,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 175460,
+          "target_code": 30249,
+          "target_deg": 0.04479922,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01173418,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 180462,
+          "target_code": 30249,
+          "target_deg": 0.04479922,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01329491,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 185472,
+          "target_code": 30249,
+          "target_deg": 0.04479922,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.01105121,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 190472,
+          "target_code": 30250,
+          "target_deg": 0.06665616,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00329222,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 195461,
+          "target_code": 30250,
+          "target_deg": 0.06665616,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.0013115,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 200469,
+          "target_code": 30250,
+          "target_deg": 0.06665616,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00201452,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 205469,
+          "target_code": 30250,
+          "target_deg": 0.06665616,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.00700785,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 210470,
+          "target_code": 30250,
+          "target_deg": 0.06665616,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.007602,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 215463,
+          "target_code": 30250,
+          "target_deg": 0.06665616,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.0070829,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 220468,
+          "target_code": 30250,
+          "target_deg": 0.06665616,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00695628,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 225505,
+          "target_code": 30251,
+          "target_deg": 0.08851309,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.0077865,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 230469,
+          "target_code": 30251,
+          "target_deg": 0.08851309,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01017688,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 235469,
+          "target_code": 30251,
+          "target_deg": 0.08851309,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00871526,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 240469,
+          "target_code": 30251,
+          "target_deg": 0.08851309,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00484951,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 245460,
+          "target_code": 30251,
+          "target_deg": 0.08851309,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.0075745,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 250470,
+          "target_code": 30251,
+          "target_deg": 0.08851309,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.00531361,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 255469,
+          "target_code": 30251,
+          "target_deg": 0.08851309,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01307261,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 260468,
+          "target_code": 30251,
+          "target_deg": 0.08851309,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00459684,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 265468,
+          "target_code": 30251,
+          "target_deg": 0.08851309,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01894027,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 270464,
+          "target_code": 30252,
+          "target_deg": 0.11037003,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01170667,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 275466,
+          "target_code": 30252,
+          "target_deg": 0.11037003,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00529642,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 280466,
+          "target_code": 30252,
+          "target_deg": 0.11037003,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00406055,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 285466,
+          "target_code": 30252,
+          "target_deg": 0.11037003,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 9.225e-05,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 290471,
+          "target_code": 30252,
+          "target_deg": 0.11037003,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00377694,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 295466,
+          "target_code": 30252,
+          "target_deg": 0.11037003,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00909112,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 300465,
+          "target_code": 30252,
+          "target_deg": 0.11037003,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00351051,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 305465,
+          "target_code": 30252,
+          "target_deg": 0.11037003,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.0065025,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 310464,
+          "target_code": 30252,
+          "target_deg": 0.11037003,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00433385,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 315466,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.00922061,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 320465,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00506437,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 325464,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00251357,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 330467,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00344233,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 335466,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00781343,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 340463,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00146505,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 345462,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00402274,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 350463,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00294386,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 355470,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00466502,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 360461,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00405368,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 365461,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00651568,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 370462,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00064229,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 375471,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00996545,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 380461,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00037529,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 385463,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00433729,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 390462,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.01549106,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 395464,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00732527,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 400466,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00458309,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 405463,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00704165,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 410464,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00622232,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 415466,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00140718,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 420466,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00101757,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 425459,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00450459,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 430460,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00323034,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 435461,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00154011,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 440463,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.0041866,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 445459,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00744501,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 450457,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01042955,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 455462,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00105883,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 460463,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00396143,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 465463,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00293698,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 470463,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.0002183,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 475462,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00119519,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 480460,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00468909,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 485464,
+          "target_code": 30253,
+          "target_deg": 0.13222697,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00430979,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 490460,
+          "target_code": 30252,
+          "target_deg": 0.11037003,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00802542,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 495462,
+          "target_code": 30252,
+          "target_deg": 0.11037003,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00265681,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 500460,
+          "target_code": 30252,
+          "target_deg": 0.11037003,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00823684,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 505463,
+          "target_code": 30252,
+          "target_deg": 0.11037003,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00202827,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 510464,
+          "target_code": 30252,
+          "target_deg": 0.11037003,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00045779,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 515470,
+          "target_code": 30252,
+          "target_deg": 0.11037003,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00344921,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 520462,
+          "target_code": 30252,
+          "target_deg": 0.11037003,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00655005,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 525469,
+          "target_code": 30252,
+          "target_deg": 0.11037003,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00790281,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 530467,
+          "target_code": 30252,
+          "target_deg": 0.11037003,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00833654,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 535460,
+          "target_code": 30251,
+          "target_deg": 0.08851309,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00474696,
+          "torque_code": 2050,
+          "torque_nm": 0.012211
+        },
+        {
+          "t_us": 540470,
+          "target_code": 30251,
+          "target_deg": 0.08851309,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00135275,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 545463,
+          "target_code": 30251,
+          "target_deg": 0.08851309,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01349659,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 550463,
+          "target_code": 30251,
+          "target_deg": 0.08851309,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00897825,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 555459,
+          "target_code": 30251,
+          "target_deg": 0.08851309,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00050535,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 560468,
+          "target_code": 30251,
+          "target_deg": 0.08851309,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00443928,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 565463,
+          "target_code": 30251,
+          "target_deg": 0.08851309,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00219214,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 570462,
+          "target_code": 30251,
+          "target_deg": 0.08851309,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00506781,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 575469,
+          "target_code": 30251,
+          "target_deg": 0.08851309,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00597652,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 580461,
+          "target_code": 30250,
+          "target_deg": 0.06665616,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00096658,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 585465,
+          "target_code": 30250,
+          "target_deg": 0.06665616,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00201509,
+          "torque_code": 2049,
+          "torque_nm": 0.007326
+        },
+        {
+          "t_us": 590463,
+          "target_code": 30250,
+          "target_deg": 0.06665616,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00471659,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 595467,
+          "target_code": 30250,
+          "target_deg": 0.06665616,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00344577,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 600463,
+          "target_code": 30250,
+          "target_deg": 0.06665616,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00348358,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 605461,
+          "target_code": 30250,
+          "target_deg": 0.06665616,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00842878,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 610472,
+          "target_code": 30250,
+          "target_deg": 0.06665616,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00517725,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 615584,
+          "target_code": 30249,
+          "target_deg": 0.04479922,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01104433,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 620471,
+          "target_code": 30249,
+          "target_deg": 0.04479922,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.00144786,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 625471,
+          "target_code": 30249,
+          "target_deg": 0.04479922,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00511594,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 630466,
+          "target_code": 30249,
+          "target_deg": 0.04479922,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.00387262,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 635463,
+          "target_code": 30249,
+          "target_deg": 0.04479922,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.0002733,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 640461,
+          "target_code": 30249,
+          "target_deg": 0.04479922,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00052598,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 645468,
+          "target_code": 30249,
+          "target_deg": 0.04479922,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01205503,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 650463,
+          "target_code": 30249,
+          "target_deg": 0.04479922,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01301817,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 655461,
+          "target_code": 30249,
+          "target_deg": 0.04479922,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01524813,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 660462,
+          "target_code": 30248,
+          "target_deg": 0.02294228,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00910774,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 665470,
+          "target_code": 30248,
+          "target_deg": 0.02294228,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00566884,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 670467,
+          "target_code": 30248,
+          "target_deg": 0.02294228,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00726052,
+          "torque_code": 2048,
+          "torque_nm": 0.002442
+        },
+        {
+          "t_us": 675467,
+          "target_code": 30248,
+          "target_deg": 0.02294228,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01626914,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 680465,
+          "target_code": 30248,
+          "target_deg": 0.02294228,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.00469195,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 685466,
+          "target_code": 30248,
+          "target_deg": 0.02294228,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.0119731,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 690466,
+          "target_code": 30248,
+          "target_deg": 0.02294228,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": 0.00070359,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 695467,
+          "target_code": 30248,
+          "target_deg": 0.02294228,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01311386,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 700466,
+          "target_code": 30248,
+          "target_deg": 0.02294228,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01151588,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 705464,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00926186,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 710470,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": 0.00013006,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 715463,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00852389,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 720462,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01172386,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 725465,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.0024895,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 730466,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00839097,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 735471,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00738657,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 740470,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.00824372,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 745468,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.01154968,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 750468,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.00771774,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 755467,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01555237,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 760464,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01447979,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 765465,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01236959,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 770464,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.00588428,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 775468,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00239726,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 780464,
+          "target_code": 30247,
+          "target_deg": 0.00108534,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.00672079,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 785465,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.01579129,
+          "torque_code": 2047,
+          "torque_nm": -0.002442
+        },
+        {
+          "t_us": 790467,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30247,
+          "mit_deg": 0.00105195,
+          "xout_deg": -0.00581896,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        },
+        {
+          "t_us": 795470,
+          "target_code": 30246,
+          "target_deg": -0.0207716,
+          "mit_code": 30246,
+          "mit_deg": -0.02080467,
+          "xout_deg": -0.00609914,
+          "torque_code": 2046,
+          "torque_nm": -0.007326
+        }
+      ]
+    }
+  },
+  "response_detail": {
+    "edge_frames_per_end": 20,
+    "top_frames": 35,
+    "edge_xout_mean_deg": -0.00870932,
+    "top_xout_mean_deg": -0.00161191,
+    "mean_difference_deg": 0.00709741,
+    "peak_to_peak_deg": 0.03502548,
+    "stationary_estimate_nm": 0.01478254,
+    "assumption": "假设转子折算角保持在 PM₀，速度为零，按量化后的 MIT 给定估算最高目标码对应的转矩。不是实测值或转矩上限。"
+  }
+}

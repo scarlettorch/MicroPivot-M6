@@ -1,0 +1,14 @@
+/* Reuse the MCU Main clock tree, USB FS pins and OTA20 flash map. */
+#include "../../../../mcu_main/boards/fk723m1_zgt6.overlay"
+
+/ {
+	chosen {
+		/delete-property/ zephyr,canbus;
+		/delete-property/ mcu-comm,can;
+		/delete-property/ mcu-ota,can;
+	};
+};
+
+&fdcan2 {
+	status = "disabled";
+};

@@ -1,0 +1,7 @@
+tests:
+  micropivot.control.v1_frame:
+    tags:
+      - mcu_comm
+      - protocol
+    platform_allow:
+      - qemu_cortex_m3

@@ -1,0 +1,201 @@
+{
+  "ok": true,
+  "source": "can_readonly",
+  "mode": "readonly",
+  "q_deg": [
+    8.62837,
+    -38.92642,
+    88.19965,
+    -4.02557,
+    49.76345,
+    -55.60303
+  ],
+  "tcp": [
+    167.03864,
+    20.16485,
+    13.34289,
+    -175.67838,
+    -0.93107,
+    -113.28623
+  ],
+  "tool_mm": 0.0,
+  "velocity_rad_s": [
+    -0.00244,
+    -0.00244,
+    -0.00244,
+    -0.00733,
+    -0.00733,
+    -0.02198
+  ],
+  "effort_nm": [
+    -0.02051,
+    0.07521,
+    0.02052,
+    -0.00244,
+    0.00733,
+    -0.00244
+  ],
+  "current_a": null,
+  "current_source": "none",
+  "drive_state": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "estop": true,
+  "axes": [
+    {
+      "ok": true,
+      "source": "can_readonly",
+      "id": 1,
+      "master": 0,
+      "mode_id": 1,
+      "timeout_ticks": 2000,
+      "ratio": 40,
+      "pvt_max": [
+        12.5,
+        10,
+        28
+      ],
+      "pm_rad": 0.14575458,
+      "xout_rad": 0.15046573,
+      "q_deg": 8.62105,
+      "velocity_rad_s": -0.0024424,
+      "effort_nm": -0.020514,
+      "current_a": null,
+      "drive_state": 0,
+      "mos_c": 32,
+      "motor_c": 30
+    },
+    {
+      "ok": true,
+      "source": "can_readonly",
+      "id": 2,
+      "master": 0,
+      "mode_id": 1,
+      "timeout_ticks": 2000,
+      "ratio": 40,
+      "pvt_max": [
+        12.5,
+        10,
+        28
+      ],
+      "pm_rad": -0.67497039,
+      "xout_rad": -0.6790154,
+      "q_deg": -38.90472,
+      "velocity_rad_s": -0.0024424,
+      "effort_nm": 0.075214,
+      "current_a": null,
+      "drive_state": 0,
+      "mos_c": 32,
+      "motor_c": 30
+    },
+    {
+      "ok": true,
+      "source": "can_readonly",
+      "id": 3,
+      "master": 0,
+      "mode_id": 1,
+      "timeout_ticks": 2000,
+      "ratio": 40,
+      "pvt_max": [
+        12.5,
+        10,
+        28
+      ],
+      "pm_rad": 1.5314324,
+      "xout_rad": 1.5392336,
+      "q_deg": 88.19159,
+      "velocity_rad_s": -0.0024424,
+      "effort_nm": 0.020515,
+      "current_a": null,
+      "drive_state": 0,
+      "mos_c": 32,
+      "motor_c": 30
+    },
+    {
+      "ok": true,
+      "source": "can_readonly",
+      "id": 4,
+      "master": 0,
+      "mode_id": 1,
+      "timeout_ticks": 2000,
+      "ratio": 10,
+      "pvt_max": [
+        12.5,
+        30,
+        10
+      ],
+      "pm_rad": -0.071188927,
+      "xout_rad": -0.070087075,
+      "q_deg": -4.01569,
+      "velocity_rad_s": -0.0073261,
+      "effort_nm": -0.0024424,
+      "current_a": null,
+      "drive_state": 0,
+      "mos_c": 30,
+      "motor_c": 30
+    },
+    {
+      "ok": true,
+      "source": "can_readonly",
+      "id": 5,
+      "master": 0,
+      "mode_id": 1,
+      "timeout_ticks": 2000,
+      "ratio": 10,
+      "pvt_max": [
+        12.5,
+        30,
+        10
+      ],
+      "pm_rad": -0.87589145,
+      "xout_rad": -0.86848593,
+      "q_deg": 49.76058,
+      "velocity_rad_s": 0.0073261,
+      "effort_nm": 0.0073261,
+      "current_a": null,
+      "drive_state": 0,
+      "mos_c": 31,
+      "motor_c": 29
+    },
+    {
+      "ok": true,
+      "source": "can_readonly",
+      "id": 6,
+      "master": 0,
+      "mode_id": 1,
+      "timeout_ticks": 2000,
+      "ratio": 10,
+      "pvt_max": [
+        12.5,
+        30,
+        10
+      ],
+      "pm_rad": -0.98095679,
+      "xout_rad": -0.97022688,
+      "q_deg": -55.5899,
+      "velocity_rad_s": 0.007328,
+      "effort_nm": -0.0024424,
+      "current_a": null,
+      "drive_state": 0,
+      "mos_c": 31,
+      "motor_c": 28
+    }
+  ],
+  "fk_error_mm": 1.3931568301418388e-05,
+  "heartbeat_ms": 750,
+  "sim_s": 0.0,
+  "contacts": 0,
+  "limits": [
+    180.0,
+    75.0,
+    120.0,
+    180.0,
+    90.0,
+    180.0
+  ]
+}

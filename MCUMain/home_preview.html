@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>M6 · {{TITLE}}仿真</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f5;color:#193348;font:15px system-ui,sans-serif}
+main{max-width:1100px;margin:4vh auto;padding:0 20px}header,section,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1{font-size:25px}section{align-items:stretch;gap:0;box-shadow:0 8px 32px #182c3a12;border-radius:18px;background:white;overflow:hidden}
+figure{margin:0;flex:1 1 58%;background:#1d3143;color:#fff}img{display:block;width:100%;aspect-ratio:4/3}article{padding:24px;flex:1 1 320px}
+button,select{border:none;color:white;background:#345064;border-radius:8px;padding:9px 14px;cursor:pointer;font:inherit}
+button{background:#046f76;min-width:6em}button:hover{background:#085b60}input{width:100%;accent-color:#64d7cd}
+nav{padding:12px 18px 18px;font-variant-numeric:tabular-nums}table{border-collapse:collapse;width:100%;margin:10px 0 20px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid #e8eef1;padding:11px 3px}th:first-child,td:first-child{text-align:left}td:nth-child(3){color:#007376;font-weight:650}
+span{background:#fff0da;color:#874814;padding:7px 12px;border-radius:8px}h2{margin:0;font-size:18px}p{line-height:1.7;color:#50667a}footer{font-size:13px;color:#4d6679}
+</style>
+<main>
+<header><h1>MicroPivot M6　{{TITLE}}预览</h1><span>离线仿真 · 无实机控制</span></header>
+<section><figure><img id="arm" alt="MuJoCo 机械臂模型">
+<nav><input id="seek" type="range" aria-label="仿真时间" min="0" step="1" value="0">
+<button id="play">播放</button><output id="clock"></output>
+<select id="rate" aria-label="播放速度"><option value="1">原速</option><option value="3" selected>3 倍速</option><option value="5">5 倍速</option></select></nav>
+<nav><button id="wrist">J5 到位</button><button id="home">复位点</button><button id="end">终点</button><output id="phase"></output></nav>
+</figure>
+<article><h2>关节角度（°）</h2>
+<table><thead><tr><th>关节</th><th>起点</th><th>当前</th><th>复位</th><th>终点</th></tr></thead><tbody id="axes"></tbody></table>
+<b>末端 XYZ（mm）</b>　<output id="tcp"></output>
+<p>{{GOAL}}复位阶段 J3 目标为 117°，保存的复位参考仍为 120°。模型最小工作区余量为 {{CLEARANCE}} mm。</p>
+<p>采用模型重力补偿的仿真通过。关闭重力前馈的对照试验{{ASSIST}}。实机的摩擦、齿隙和线缆牵引可能影响结果。</p></article>
+</section>
+<!-- TORQUES -->
+<footer><p>实机采样于 {{START}}　·　图像来自 MuJoCo 模型</p><p>滑动进度条查看任意姿态</p></footer>
+</main>
+<script>
+const frames=/*FRAMES*/[], last=frames.length-1;
+const homeMs=/*HOME*/0, home=frames.findIndex(f=>f[0]===homeMs);
+const holdMs=/*HOLD*/0;
+const wristMs=/*WRIST*/0;
+const get=id=>document.getElementById(id);
+let playing=false, offset=0, start=0, timer;
+get('seek').max=last;
+function draw(n){
+ const [t,q,data,xyz]=frames[n];
+ get('phase').value=wristMs&&t<=wristMs?(t===wristMs?'J5 到位':'J5 归位'):n===home?'到达复位点':n<home?(wristMs?'J5 保持 · 五轴联动':'联动复位'):t<=homeMs+holdMs?'六轴保持':n===last?'到达终点':'移动到目标';
+ get('tcp').value=xyz.map(a=>a.toFixed(2)).join('，');
+ get('arm').src='data:image/webp;base64,'+data;
+ get('seek').value=n;
+ get('clock').value=(t/1000).toFixed(1)+' / '+(frames[last][0]/1000).toFixed(1)+' s';
+ get('axes').innerHTML=q.map((a,i)=>'<tr><td>J'+(i+1)+'</td>'+[0,n,home,last].map(j=>'<td>'+frames[j][1][i].toFixed(2)+'</td>').join('')+'</tr>').join('');
+}
+function pause(){playing=false;cancelAnimationFrame(timer);get('play').textContent=+get('seek').value===last?'重播':'播放'}
+function animate(){
+ const t=frames[offset][0]+(performance.now()-start)*get('rate').value;
+ let n=offset;
+ while(n<last && frames[n+1][0]<=t)n++;
+ if(n!==+get('seek').value)draw(n);
+ if(n===last)pause();else timer=requestAnimationFrame(animate);
+}
+function begin(){offset=+get('seek').value;if(offset===last)offset=0;playing=true;start=performance.now();get('play').textContent='暂停';animate()}
+get('play').onclick=()=>playing?pause():begin();
+get('rate').onchange=()=>{if(playing){pause();begin()}};
+get('seek').oninput=()=>{draw(+get('seek').value);pause()};
+get('home').onclick=()=>{draw(home);pause()};
+get('wrist').hidden=!wristMs;
+get('wrist').onclick=()=>{draw(frames.findIndex(f=>f[0]===wristMs));pause()};
+get('end').hidden=home===last;
+get('end').onclick=()=>{draw(last);pause()};
+draw(0);
+</script>
+</html>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">MicroPivot M6 控制架构</title>
+  <desc id="desc">上位机向独立 MCU 主控板发送任务。主控板通过双向 CAN 总线连接六个关节驱动板，协调运动并采集反馈。每个关节驱动板负责一台无刷电机的控制和位置保持。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#2f5fb3"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#087f82"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#17384a" flood-opacity=".12"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="760" rx="24" fill="#f4f8fa"/>
+  <g font-family="'Noto Sans CJK SC','Microsoft YaHei',sans-serif" fill="#163a4d">
+    <text x="44" y="52" font-size="28" font-weight="700">MicroPivot M6 控制架构</text>
+    <text x="44" y="82" font-size="16" fill="#5a7180">上位机下发任务，主控协调六轴，关节驱动板闭环控制各自电机</text>
+
+    <!-- host -->
+    <g filter="url(#shadow)">
+      <rect x="330" y="112" width="540" height="112" rx="16" fill="#173d54"/>
+      <rect x="350" y="132" width="54" height="54" rx="9" fill="#2f5fb3"/>
+      <path d="M365 150h24v18h-24zm7 24h10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <text x="430" y="151" font-size="22" font-weight="700" fill="#fff">上位机 / GUI / AI 任务</text>
+    <text x="430" y="180" font-size="15" fill="#d9eaf2">生成目标点、轨迹和末端参数，显示状态与故障</text>
+
+    <!-- host <-> main -->
+    <path d="M600 224V267" fill="none" stroke="#2f5fb3" stroke-width="4" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+    <text x="620" y="251" font-size="14" fill="#2f5fb3">任务下发 / 状态回传</text>
+
+    <!-- main board -->
+    <g filter="url(#shadow)">
+      <rect x="290" y="270" width="620" height="178" rx="18" fill="#fff" stroke="#9db7c2" stroke-width="2"/>
+      <rect x="290" y="270" width="620" height="48" rx="18" fill="#087f82"/>
+      <rect x="290" y="300" width="620" height="18" fill="#087f82"/>
+    </g>
+    <text x="326" y="302" font-size="23" font-weight="700" fill="#fff">独立 MCU 主控板</text>
+    <text x="326" y="355" font-size="17" font-weight="700">接收任务</text>
+    <text x="326" y="384" font-size="16" fill="#4e6875">解析上位机指令与目标姿态</text>
+    <text x="535" y="355" font-size="17" font-weight="700">协调运动</text>
+    <text x="535" y="384" font-size="16" fill="#4e6875">分发六轴目标并管理执行流程</text>
+    <text x="744" y="355" font-size="17" font-weight="700">监测与故障处理</text>
+    <text x="744" y="384" font-size="16" fill="#4e6875">采集反馈、判断状态并上报故障</text>
+
+    <!-- CAN bus -->
+    <path d="M92 500H1108" fill="none" stroke="#087f82" stroke-width="8" stroke-linecap="round" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
+    <text x="600" y="484" text-anchor="middle" font-size="18" font-weight="700" fill="#087f82">CAN 总线 · 双向指令与反馈</text>
+    <path d="M600 448V500" fill="none" stroke="#087f82" stroke-width="4"/>
+
+    <!-- six joint cards -->
+    <g filter="url(#shadow)">
+      <rect x="40" y="548" width="350" height="164" rx="14" fill="#fff" stroke="#b7cad2" stroke-width="1.5"/>
+      <rect x="425" y="548" width="350" height="164" rx="14" fill="#fff" stroke="#b7cad2" stroke-width="1.5"/>
+      <rect x="810" y="548" width="350" height="164" rx="14" fill="#fff" stroke="#b7cad2" stroke-width="1.5"/>
+      <rect x="40" y="548" width="350" height="6" rx="3" fill="#f08a35"/>
+      <rect x="425" y="548" width="350" height="6" rx="3" fill="#f08a35"/>
+      <rect x="810" y="548" width="350" height="6" rx="3" fill="#f08a35"/>
+    </g>
+    <!-- bus taps -->
+    <path d="M215 500V548M600 500V548M985 500V548" fill="none" stroke="#087f82" stroke-width="4"/>
+
+    <!-- three cards contain two joints each -->
+    <g>
+      <text x="62" y="584" font-size="20" font-weight="700">J1 / J2 关节单元</text>
+      <rect x="62" y="603" width="134" height="82" rx="9" fill="#e8f3f4" stroke="#9ecaca"/>
+      <rect x="234" y="603" width="134" height="82" rx="9" fill="#eef2f5" stroke="#c0ccd2"/>
+      <text x="129" y="629" text-anchor="middle" font-size="15" font-weight="700">关节驱动板 MCU</text>
+      <text x="129" y="654" text-anchor="middle" font-size="13" fill="#4e6875">电机控制</text>
+      <text x="129" y="675" text-anchor="middle" font-size="13" fill="#4e6875">位置保持</text>
+      <text x="301" y="635" text-anchor="middle" font-size="16" font-weight="700">无刷电机</text>
+      <text x="301" y="660" text-anchor="middle" font-size="13" fill="#4e6875">位置反馈</text>
+      <path d="M196 644H234" stroke="#758e9a" stroke-width="2.5" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
+    </g>
+    <g>
+      <text x="447" y="584" font-size="20" font-weight="700">J3 / J4 关节单元</text>
+      <rect x="447" y="603" width="134" height="82" rx="9" fill="#e8f3f4" stroke="#9ecaca"/>
+      <rect x="619" y="603" width="134" height="82" rx="9" fill="#eef2f5" stroke="#c0ccd2"/>
+      <text x="514" y="629" text-anchor="middle" font-size="15" font-weight="700">关节驱动板 MCU</text>
+      <text x="514" y="654" text-anchor="middle" font-size="13" fill="#4e6875">电机控制</text>
+      <text x="514" y="675" text-anchor="middle" font-size="13" fill="#4e6875">位置保持</text>
+      <text x="686" y="635" text-anchor="middle" font-size="16" font-weight="700">无刷电机</text>
+      <text x="686" y="660" text-anchor="middle" font-size="13" fill="#4e6875">位置反馈</text>
+      <path d="M581 644H619" stroke="#758e9a" stroke-width="2.5" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
+    </g>
+    <g>
+      <text x="832" y="584" font-size="20" font-weight="700">J5 / J6 关节单元</text>
+      <rect x="832" y="603" width="134" height="82" rx="9" fill="#e8f3f4" stroke="#9ecaca"/>
+      <rect x="1004" y="603" width="134" height="82" rx="9" fill="#eef2f5" stroke="#c0ccd2"/>
+      <text x="899" y="629" text-anchor="middle" font-size="15" font-weight="700">关节驱动板 MCU</text>
+      <text x="899" y="654" text-anchor="middle" font-size="13" fill="#4e6875">电机控制</text>
+      <text x="899" y="675" text-anchor="middle" font-size="13" fill="#4e6875">位置保持</text>
+      <text x="1071" y="635" text-anchor="middle" font-size="16" font-weight="700">无刷电机</text>
+      <text x="1071" y="660" text-anchor="middle" font-size="13" fill="#4e6875">位置反馈</text>
+      <path d="M966 644H1004" stroke="#758e9a" stroke-width="2.5" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
+    </g>
+
+    <text x="44" y="738" font-size="14" fill="#607783">六个关节单元结构相同。主控负责协调和监测，具体电机控制与位置保持由各关节驱动板完成。</text>
+  </g>
+</svg>

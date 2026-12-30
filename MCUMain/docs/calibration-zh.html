@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'">
+<title>MicroPivot M6 · 现场几何复核</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;color:#1a3546;font:15px/1.58 "Noto Sans CJK SC",sans-serif;background:#ebf1f3}main{max-width:910px;margin:auto;background:white;padding:32px 38px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{color:#007268;font-weight:bold;font-size:13px;letter-spacing:1px;border-bottom:2px solid #007268;padding-bottom:10px}h1{font-size:29px;margin:13px 0 0}h2{font-size:18px;margin:18px 0 6px}p{margin:5px 0}aside{margin:12px 0;padding:10px 14px;border-left:4px solid #b35d08;background:#fff5e7;color:#753a0a}section{display:grid;grid-template-columns:1.23fr 1fr;align-items:center;gap:20px}img{width:100%;display:block}b{color:#03635c}small,footer{font-size:12px;color:#45616f}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}td,th{border-bottom:1px solid #d5e0e4;padding:7px 9px}th{background:#e9f2f3;font-weight:600}td:not(:first-child){font-variant-numeric:tabular-nums}input{border:none;border-bottom:1px solid #88a9b0;width:100%;max-width:102px;padding:3px 0;font:inherit;background:transparent;color:#06575d}button{color:white;background:#006c65;border:none;padding:9px 15px;border-radius:5px;cursor:pointer}footer{margin-top:17px;padding-top:9px;border-top:1px solid #d5e0e4}a{color:#005b67}li{margin:6px 0}ul,ol{padding-left:20px;margin:4px 0}.strip{font:14px/1.65 "Noto Sans CJK SC";background:#eff4f6;padding:7px 11px;margin:8px 0 14px}.tab{width:100%;overflow:auto}output{font-weight:bold;color:#06575d}label input{max-width:140px}#note{max-width:none} @media(max-width:700px){main{padding:20px}section{display:block}h1{font-size:25px}table{min-width:515px}}@page{size:A4;margin:12mm}
+@media print{body,main{background:white;padding:0;font-size:12px;print-color-adjust:exact}button{display:none}h1{font-size:23px}h2{font-size:15px;margin:10px 0 5px}table,.strip{font-size:12px}th,td{padding:4px 7px}.strip{margin:6px 0 10px}footer,small{font-size:10px}.tab{overflow:visible}input{appearance:textfield}section{grid-template-columns:1.12fr 1fr}aside{margin:8px 0}a{text-decoration:none}footer{margin-top:12px}}
+</style>
+<main>
+<header><span>MICROPIVOT M6　/　裸快换座</span><span>2026-12-22　22:31</span><button onclick="window.print()">打印或存为 PDF</button></header>
+<h1>现场几何复核表</h1>
+<p>只适用于图示姿态。页面离线计算，不连接主控，不自动保存，不写入零点。重新摆放后需使用新的采样和模型值。</p>
+<aside>保持承重支撑，不抽垫块、不扳关节、不按“保存零点”。人员或量具需要进入运动范围时，先由现场人员隔离危险能源、确认不会意外启动且重力受到约束。若姿态改变，停止本次比对。无法接近的点留空。</aside>
+<div class="strip">USB v9　·　121 组失能反馈　·　MIT　·　六轴 TIMEOUT 均为 0　·　工作区未保存<br>
+关节均值（°）　 J1 −8.64　 J2 −42.35　 J3 +86.03　 J4 +1.73　 J5 +51.65　 J6 −55.97</div>
+<section><img src="calibration-side-20261222.png" alt="当前关节读数对应的 CAD 侧视投影，A 肩、B 肘、C 快换面中心"><div>
+<h2>从同一基准取高度</h2>
+<p>图中是模型投影，标记只表示高度。原点在 J1 轴线与底板下表面的交点。以底板法向为 +Z。</p>
+<ul><li><b>A　肩部 J2</b>　取肩部圆形端面或同心螺孔圆的中心。用它核对基准面。</li><li><b>B　肘部 J3</b>　同样取圆心。B−A 能消掉共同的高度基准偏差。</li><li><b>C　快换面</b>　取最外侧安装大平面中心。倾斜时单边高度不代表中心。受遮挡时跳过。</li></ul>
+<small>现场可在隔离后用高度尺，或从区外拍正侧照并加同平面的刻度参照。照片仅作粗核对。</small>
+</div></section>
+<h2>记录独立测量值　·　mm</h2>
+<p>从底板下表面所在平面沿 +Z 量。若用底板上表面作基准，先加回实测板厚。差值为实测均值减模型值。</p>
+<div class="tab"><table><thead><tr><th>测点</th><th>模型</th><th>第一次</th><th>第二次</th><th>第三次</th><th>均值</th><th>差值</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p><small>支撑高度应记录实际接触位置相对基准面的高度。支撑顶面和快换面即使看起来接触，也不能默认相同。C 的模型高度不是离地间隙。</small></p>
+<p><label>测量工具及分度值　<input autocomplete="off"></label>　<label>支撑接触部位　<input autocomplete="off"></label></p>
+<p><label>备注或照片编号　<input id="note" autocomplete="off"></label></p>
+<h2>测完如何判断</h2>
+<p>先看 A。A 不符时先查基准、底板与装配。再看 B−A。若与 73.9 mm 的差距明显超过量具误差和重复读数波动，先复核 J2 和连接件。仅 C 不符时检查后续关节和快换安装面。单一姿态不能解出六个零偏。</p>
+<footer><span>几何初检　/　不授予运动许可</span><span><a href="calibration-20261222-2231.json">采样摘要</a>　·　<a href="https://www.osha.gov/otm/section-4-safety-hazards/chapter-4">现场防护参考</a></span></footer>
+</main>
+<script>
+const values=[106.60,180.50359184,7.03024415,null,73.90359184],names=['A　J2 中心','B　J3 中心','C　快换面中心','支撑顶面','B − A'];
+const rows=names.map((n,i)=>{const row=document.getElementById('rows').insertRow();row.insertCell().textContent=n;row.insertCell().textContent=values[i]?.toFixed(1)??'—';for(let j=0;j<3;j++){let cell=row.insertCell();if(i===4){cell.textContent='—';continue}let inp=document.createElement('input');inp.setAttribute('aria-label',n+' 第'+(j+1)+'次');inp.type='number';inp.step='any';inp.min=-2000;inp.max=2000;cell.append(inp)}row.insertCell();row.insertCell();return row});
+function fmt(x){return Number.isFinite(x)?x.toFixed(2):'—'}
+function update(){let readings=rows.slice(0,4).map(r=>[...r.querySelectorAll('input')].map(e=>e.validity.valid?e.valueAsNumber:NaN));let delta=readings[1].map((b,i)=>b-readings[0][i]);readings.push(delta);readings.forEach((set,i)=>{const valid=set.filter(Number.isFinite);const mean=valid.reduce((a,b)=>a+b,0)/valid.length;rows[i].cells[5].textContent=fmt(mean);rows[i].cells[6].textContent=values[i]===null?'—':fmt(mean-values[i])});delta.forEach((x,i)=>rows[4].cells[i+2].textContent=fmt(x))}
+document.addEventListener('input',update);update()
+</script></html>

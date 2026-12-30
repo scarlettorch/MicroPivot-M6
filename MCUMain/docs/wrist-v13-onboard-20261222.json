@@ -1,0 +1,520 @@
+{
+  "started": "2026-12-22T23:47:55.891+08:00",
+  "log": [
+    {
+      "command": "info",
+      "at": "2026-12-22T23:47:55.895+08:00",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "bitrate": 1000000,
+        "api": 9,
+        "actuation": true,
+        "firmware": "wrist-v13",
+        "wrist_axis": 6,
+        "wrist_phase": "locked",
+        "timeout_setup": true,
+        "bench_six": true,
+        "lift_audit": true,
+        "bench_cycle19": true,
+        "bus_error": 0,
+        "estop": true,
+        "heartbeat_ms": 750
+      },
+      "ms": 2.262
+    },
+    {
+      "command": "timeout-status",
+      "at": "2026-12-22T23:47:55.898+08:00",
+      "reply": {
+        "ok": true,
+        "source": "commission",
+        "actuation": false,
+        "estop": true,
+        "saved": false,
+        "operation": "check",
+        "before_zero_mask": 0,
+        "conflict_mask": 0,
+        "verified_100ms": true,
+        "timeout_ticks": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ]
+      },
+      "ms": 31.554
+    },
+    {
+      "command": "axis 1",
+      "at": "2026-12-22T23:47:55.929+08:00",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "id": 1,
+        "sign": 1,
+        "master": 0,
+        "mode_id": 1,
+        "timeout_ticks": 2000,
+        "ratio": 40,
+        "pvt_max": [
+          12.5,
+          10,
+          28
+        ],
+        "pm_rad": -0.15340233,
+        "xout_rad": -0.14942026,
+        "q_deg": -8.56115,
+        "velocity_rad_s": -0.0024424,
+        "effort_nm": 0.10257,
+        "current_a": null,
+        "drive_state": 0,
+        "mos_c": 30,
+        "motor_c": 27
+      },
+      "ms": 7.037
+    },
+    {
+      "command": "axis 2",
+      "at": "2026-12-22T23:47:55.936+08:00",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "id": 2,
+        "sign": 1,
+        "master": 0,
+        "mode_id": 1,
+        "timeout_ticks": 2000,
+        "ratio": 40,
+        "pvt_max": [
+          12.5,
+          10,
+          28
+        ],
+        "pm_rad": -0.73321271,
+        "xout_rad": -0.73758507,
+        "q_deg": -42.26051,
+        "velocity_rad_s": -0.0024424,
+        "effort_nm": 0.23932,
+        "current_a": null,
+        "drive_state": 0,
+        "mos_c": 30,
+        "motor_c": 28
+      },
+      "ms": 6.983
+    },
+    {
+      "command": "axis 3",
+      "at": "2026-12-22T23:47:55.944+08:00",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "id": 3,
+        "sign": 1,
+        "master": 0,
+        "mode_id": 1,
+        "timeout_ticks": 2000,
+        "ratio": 40,
+        "pvt_max": [
+          12.5,
+          10,
+          28
+        ],
+        "pm_rad": 1.4921263,
+        "xout_rad": 1.5012518,
+        "q_deg": 86.0154,
+        "velocity_rad_s": -0.0024424,
+        "effort_nm": -0.047863,
+        "current_a": null,
+        "drive_state": 0,
+        "mos_c": 30,
+        "motor_c": 27
+      },
+      "ms": 5.888
+    },
+    {
+      "command": "axis 4",
+      "at": "2026-12-22T23:47:55.950+08:00",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "id": 4,
+        "sign": 1,
+        "master": 0,
+        "mode_id": 1,
+        "timeout_ticks": 2000,
+        "ratio": 10,
+        "pvt_max": [
+          12.5,
+          30,
+          10
+        ],
+        "pm_rad": 0.029663324,
+        "xout_rad": 0.030343413,
+        "q_deg": 1.73855,
+        "velocity_rad_s": -0.0073261,
+        "effort_nm": -0.0024424,
+        "current_a": null,
+        "drive_state": 0,
+        "mos_c": 28,
+        "motor_c": 27
+      },
+      "ms": 5.006
+    },
+    {
+      "command": "axis 5",
+      "at": "2026-12-22T23:47:55.955+08:00",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "id": 5,
+        "sign": -1,
+        "master": 0,
+        "mode_id": 1,
+        "timeout_ticks": 2000,
+        "ratio": 10,
+        "pvt_max": [
+          12.5,
+          30,
+          10
+        ],
+        "pm_rad": -0.90949798,
+        "xout_rad": -0.90065789,
+        "q_deg": 51.6039,
+        "velocity_rad_s": 0.0073261,
+        "effort_nm": 0.0024424,
+        "current_a": null,
+        "drive_state": 0,
+        "mos_c": 28,
+        "motor_c": 26
+      },
+      "ms": 4.948
+    },
+    {
+      "command": "axis 6",
+      "at": "2026-12-22T23:47:55.960+08:00",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "id": 6,
+        "sign": 1,
+        "master": 0,
+        "mode_id": 1,
+        "timeout_ticks": 2000,
+        "ratio": 10,
+        "pvt_max": [
+          12.5,
+          30,
+          10
+        ],
+        "pm_rad": -0.99204957,
+        "xout_rad": -0.97765994,
+        "q_deg": -56.01579,
+        "velocity_rad_s": 0.02198,
+        "effort_nm": 0.012211,
+        "current_a": null,
+        "drive_state": 0,
+        "mos_c": 28,
+        "motor_c": 26
+      },
+      "ms": 5.342
+    },
+    {
+      "command": "state",
+      "at": "2026-12-22T23:47:55.965+08:00",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "mode": "readonly",
+        "q_deg": [
+          -8.53703,
+          -42.26068,
+          86.01633,
+          1.74632,
+          51.60753,
+          -56.00956
+        ],
+        "tcp": [
+          164.46962,
+          -22.37984,
+          7.30726,
+          179.31851,
+          1.19387,
+          -133.61778
+        ],
+        "tool_mm": 0.0,
+        "tool": {
+          "id": 0,
+          "tcp": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mass_g": null
+        },
+        "velocity_rad_s": [
+          -0.00244,
+          -0.00244,
+          -0.00244,
+          -0.00733,
+          -0.00733,
+          -0.00733
+        ],
+        "effort_nm": [
+          0.08889,
+          0.25299,
+          -0.04786,
+          -0.00244,
+          0.00244,
+          0.01221
+        ],
+        "current_a": null,
+        "current_source": "none",
+        "drive_state": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "estop": true
+      },
+      "ms": 7.055
+    },
+    {
+      "command": "wrist-check-off",
+      "at": "2026-12-22T23:47:55.972+08:00",
+      "reply": {
+        "ok": true,
+        "source": "wrist",
+        "operation": "check_off",
+        "id": 6,
+        "disabled": true,
+        "initial_state": 0,
+        "reply_state": 0,
+        "reply_us": 249,
+        "quiet_ms": 150,
+        "scans": 4,
+        "drive_state": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "last_deg": 0.00749
+      },
+      "ms": 219.447
+    },
+    {
+      "command": "wrist-prepare hold",
+      "at": "2026-12-22T23:47:56.192+08:00",
+      "reply": {
+        "ok": false,
+        "source": "wrist",
+        "error": "low_tcp",
+        "id": 0
+      },
+      "ms": 14.9
+    },
+    {
+      "command": "wrist-result",
+      "at": "2026-12-22T23:47:56.207+08:00",
+      "reply": {
+        "ok": true,
+        "source": "wrist",
+        "phase": "locked",
+        "trial": "hold",
+        "seq": 0,
+        "disabled": false,
+        "reason": "none",
+        "peak_deg": 0.0,
+        "peak_nm": 0.0,
+        "last_deg": 0.0
+      },
+      "ms": 1.456
+    },
+    {
+      "command": "bench-cycle19",
+      "at": "2026-12-22T23:47:56.208+08:00",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "actuation": false,
+        "reads_per_cycle": 19,
+        "cycles": 120,
+        "budget_us": 5000,
+        "min_us": 4459,
+        "mean_us": 4481,
+        "max_us": 4520,
+        "overruns": 0,
+        "max_delta_deg": 0.03944,
+        "status_only_proxy": true,
+        "max_start_late_us": 2,
+        "max_period_jitter_us": 1,
+        "max_elapsed_us": 4522
+      },
+      "ms": 630.203
+    },
+    {
+      "command": "state",
+      "at": "2026-12-22T23:47:56.839+08:00",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "mode": "readonly",
+        "q_deg": [
+          -8.55127,
+          -42.25999,
+          86.00732,
+          1.72781,
+          51.61205,
+          -56.01511
+        ],
+        "tcp": [
+          164.48071,
+          -22.44757,
+          7.32417,
+          179.33118,
+          1.18508,
+          -133.61465
+        ],
+        "tool_mm": 0.0,
+        "tool": {
+          "id": 0,
+          "tcp": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mass_g": null
+        },
+        "velocity_rad_s": [
+          -0.00244,
+          -0.00244,
+          -0.00244,
+          -0.00733,
+          0.00733,
+          -0.00733
+        ],
+        "effort_nm": [
+          0.06154,
+          0.23932,
+          -0.06154,
+          -0.00244,
+          0.00244,
+          0.01221
+        ],
+        "current_a": null,
+        "current_source": "none",
+        "drive_state": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "estop": true
+      },
+      "ms": 9.728
+    },
+    {
+      "command": "lift-audit",
+      "at": "2026-12-22T23:47:56.848+08:00",
+      "reply": {
+        "ok": true,
+        "source": "timeout_setup",
+        "actuation": false,
+        "samples": 601,
+        "period_ms": 5,
+        "timeout_ticks": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ],
+        "start_deg": [
+          -8.54354,
+          -42.26547,
+          86.01756,
+          1.74638,
+          51.60204,
+          -56.00974
+        ],
+        "delta_deg": [
+          -0.0,
+          1.74524,
+          0.02834,
+          -0.03975,
+          1.71611,
+          0.06524
+        ],
+        "pm_delta_deg": [
+          -0.0,
+          1.74524,
+          0.02834,
+          -0.03975,
+          -1.71611,
+          0.06524
+        ],
+        "peak_deg_s": [
+          0.00017,
+          1.09146,
+          0.03552,
+          0.02487,
+          1.07302,
+          0.04166
+        ],
+        "min_dz_mm": 0.0,
+        "max_xy_mm": 0.07178,
+        "end_dz_mm": 4.9904,
+        "max_backstep_mm": 0.03795,
+        "estimated_free_arm_nm": [
+          0.0,
+          2.09476,
+          -0.97473,
+          0.00783,
+          -0.00047,
+          0.0
+        ]
+      },
+      "ms": 45.304
+    },
+    {
+      "command": "info",
+      "at": "2026-12-22T23:47:56.894+08:00",
+      "reply": {
+        "ok": true,
+        "source": "can_readonly",
+        "bitrate": 1000000,
+        "api": 9,
+        "actuation": true,
+        "firmware": "wrist-v13",
+        "wrist_axis": 6,
+        "wrist_phase": "locked",
+        "timeout_setup": true,
+        "bench_six": true,
+        "lift_audit": true,
+        "bench_cycle19": true,
+        "bus_error": 0,
+        "estop": true,
+        "heartbeat_ms": 750
+      },
+      "ms": 2.281
+    }
+  ],
+  "finished": "2026-12-22T23:47:56.899+08:00"
+}

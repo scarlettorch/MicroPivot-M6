@@ -1,0 +1,818 @@
+<style>
+  #workcell {
+    margin: 0 0 18px;
+    padding: 18px 20px;
+    line-height: 1.5;
+  }
+  #workcell [hidden] {
+    display: none !important;
+  }
+  #workcell .wc-line {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  #workcell .wc-split {
+    justify-content: space-between;
+  }
+  #workcell h2 {
+    margin: 0;
+  }
+  #wcLock {
+    background: #ffefd7;
+    color: #894817;
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  #workcell .wc-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.42fr) minmax(360px, 1fr);
+    gap: 22px;
+    margin-top: 15px;
+  }
+  #workcell button,
+  #workcell select,
+  #workcell input:not([type="range"]) {
+    position: static;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    background: white;
+    border: 1px solid #c7d5de;
+    border-radius: 7px;
+    padding: 6px 9px;
+    min-width: 0;
+  }
+  #workcell button:hover {
+    background: #ecf3fa;
+  }
+  #workcell button[aria-pressed="true"],
+  #workcell .wc-go {
+    background: #106c68;
+    color: white;
+    border-color: #106c68;
+  }
+  #workcell #wcDraw[aria-pressed="true"] {
+    background: #a65310;
+    border-color: #a65310;
+  }
+  #workcell button:disabled {
+    opacity: 0.46;
+    cursor: default;
+  }
+  #workcell :focus-visible {
+    outline: 2px solid #2472ba;
+    outline-offset: 1px;
+  }
+  #workcell input:not([type="range"]):invalid {
+    border-color: #c83b26;
+  }
+  #workcell input {
+    width: 100%;
+    min-width: 0;
+    accent-color: #126d68;
+  }
+  #workcell canvas {
+    display: block;
+    width: 100%;
+    height: clamp(315px, 44vh, 490px);
+    margin: 10px 0;
+    border-radius: 9px;
+    outline: 1px solid #dce6ed;
+  }
+  #workcell .wc-legend {
+    font-size: 13px;
+    column-gap: 15px;
+    margin-bottom: 7px;
+    font-weight: 600;
+  }
+  #workcell .wc-coords {
+    display: grid;
+    grid-template-columns: 39px repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    align-items: center;
+    color: #466378;
+    text-align: center;
+    font-size: 13px;
+  }
+  #workcell .wc-block {
+    padding: 9px 0;
+    border-top: 1px solid #e3ebf0;
+    margin-top: 8px;
+  }
+  #workcell .wc-params {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    font-size: 13px;
+    margin: 6px 0 12px;
+  }
+  #workcell .wc-target {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) 96px;
+    gap: 10px;
+    align-items: center;
+    margin: 9px 0;
+  }
+  #workcell .wc-status {
+    margin: 10px 0 0;
+    padding: 10px 12px;
+    background: #eef5f9;
+    color: #234762;
+    font-size: 14px;
+    border-radius: 8px;
+    white-space: pre-line;
+  }
+  #workcell .wc-error {
+    background: #ffebe6;
+    color: #9f3023;
+  }
+  #workcell .wc-detail {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 9px 0;
+    color: #526b7e;
+  }
+  #wcBoxes {
+    max-height: 315px;
+    overflow: auto;
+  }
+  #workcell #wcReview {
+    margin-top: 10px;
+  }
+  #workcell a {
+    color: #246091;
+  }
+  @media (max-width: 930px) {
+    #workcell .wc-layout {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    #workcell {
+      padding: 13px;
+    }
+    #workcell canvas {
+      height: 330px;
+    }
+  }
+</style>
+<section id="workcell">
+  <div class="wc-line wc-split">
+    <h2>工作区与轨迹　<small id="wcSaved">读取区域…</small></h2>
+    <span id="wcLock">实机跟随已锁定　·　J6 净空未确认</span>
+  </div>
+  <div class="wc-layout">
+    <div>
+      <div class="wc-line wc-split">
+        <div class="wc-line" id="wcPlanes">
+          <button data-plane="xy" aria-pressed="true">俯视 XY</button><button data-plane="xz">侧视 XZ</button
+          ><button data-plane="yz">正视 YZ</button>
+        </div>
+        <div class="wc-line">
+          <button id="wcFit">复位视图</button><button id="wcDraw" aria-pressed="false">框选禁入区</button>
+        </div>
+      </div>
+      <canvas id="wcMap" aria-label="基座坐标系机械臂与禁入区正投影"></canvas>
+      <div class="wc-line wc-legend">
+        <span style="color: #00796f">● 实测</span><span style="color: #2358cf">● 目标</span>
+        <span style="color: #7950c6">━ TCP 轨迹</span><span style="color: #b7700b">▧ 禁入区</span>
+        <span style="color: #ce3342">● 受限姿态</span><a href="#view">查看 3D 对照 ↓</a>
+      </div>
+      <small id="wcTip">底座安装面中心为原点，单位 mm。拖动平移，滚轮缩放。</small>
+      <div class="wc-status wc-error" id="wcInside" hidden></div>
+      <div class="wc-status" role="status" id="wcResult">等待静止的六轴反馈。</div>
+    </div>
+    <div>
+      <div class="wc-line">
+        <button id="wcRegion" aria-pressed="true">工作区域</button
+        ><button id="wcMove" aria-pressed="false">孪生目标</button>
+      </div>
+      <div id="wcRegionPane">
+        <div class="wc-detail">
+          外框需容纳全部活动连杆和工具。禁入区对整臂生效。俯视框选会占满外框的 Z 范围，请用侧视图核对桌面、支撑和障碍物的实际高度。
+        </div>
+        <strong>工作区外框 <small>mm</small></strong>
+        <div id="wcBounds"></div>
+        <div class="wc-params">
+          <label>额外余量 mm<input type="number" step="any" min="0" max="2000" id="wcMargin" /></label>
+          <label>工具包络半径 mm<input type="number" step="any" min="0" max="2000" id="wcRadius" /></label>
+        </div>
+        <div class="wc-line wc-split">
+          <strong id="wcCount">禁入区</strong><button id="wcAdd">＋ 录入长方体</button>
+        </div>
+        <div id="wcBoxes"></div>
+        <div class="wc-line" style="margin-top: 10px">
+          <button id="wcSave" class="wc-go" disabled>保存到本机</button><button id="wcLoad">重读配置</button
+          ><button id="wcHere">检查当前姿态</button>
+        </div>
+        <div class="wc-detail" role="status" id="wcNote">保存仅用于几何检查，不能解除跟随锁定。</div>
+      </div>
+      <div id="wcMovePane" hidden>
+        <div class="wc-line" style="margin: 12px 0">
+          <select id="wcMode" aria-label="目标模式">
+            <option value="joint">六轴关节角</option>
+            <option value="xyz">直线 · 保持姿态</option>
+            <option value="pose">直线 · 指定 RPY</option>
+            <option value="fixture">J2 卸载工装</option>
+          </select>
+          <button id="wcCurrent">填入实测</button><button id="wcLift">预演 Z +5 mm</button>
+        </div>
+        <div id="wcFields"></div>
+        <div class="wc-detail" id="wcHelp"></div>
+        <div class="wc-line">
+          <button class="wc-go" id="wcPreview">预演并检查</button
+          ><button id="wcVerify" disabled>主控验算</button><button id="wcClear">清除预演</button>
+        </div>
+        <div hidden id="wcReview">
+          <div class="wc-line wc-split">
+            <small id="wcIndex"></small>
+            <div class="wc-line">
+              <button id="wcCritical">最小余量处</button><button id="wcFinal">目标姿态</button>
+            </div>
+          </div>
+          <input id="wcFrame" aria-label="轨迹回看" type="range" step="1" min="0" value="0" />
+          <small id="wcPoint"></small>
+        </div>
+        <div class="wc-detail" id="wcEnd"></div>
+        <div class="wc-detail" role="status" id="wcFeedback"></div>
+        <div id="wcFixture" hidden>
+          <label
+            ><input type="checkbox" id="wcAttest" style="width: auto" /> 已在现场确认裸快换座悬空、J2
+            已卸载、夹具已固定其余五轴</label
+          >
+          <button id="wcStage" disabled>将目标交给本机工装面板</button>
+          <div class="wc-detail" id="wcJob"></div>
+        </div>
+      </div>
+      <small>仅检查模型外包络。未覆盖自碰、线缆、制动距离或接触力。基座坐标 Z 不能证明实际净空。</small>
+    </div>
+  </div>
+</section>
+<script>
+  <!--MAP-->
+</script>
+<script>
+  (() => {
+    "use strict";
+    const $ = (id) => document.getElementById("wc" + id),
+      map = new TwinMap($("Map"), add);
+    const orbit = /*J1_ORBIT*/ null;
+    const sample = {
+      bounds: { min: [-400, -400, 0], max: [400, 400, 500] },
+      keepouts: [],
+      margin_mm: 5,
+      tool_radius_mm: 0,
+    };
+    const errors = {
+      live_required: "需连接支持 API 9 查询的主控",
+      not_stationary_disabled: "需要六轴静止且失能",
+      feedback_changed: "反馈已变化，请重试",
+      zones_changed: "区域有更新，请重读配置",
+      zone_extent: "每个最小值应小于对应最大值",
+      zone_name: "禁入区名称不能为空或重复",
+      zone_file_invalid: "本地配置损坏，未加载",
+      joint_limit: "关节超出模型限位",
+      sample_limit: "路径过长，请缩小目标变化",
+      busy: "正在检查上一条路径",
+      line_failed: "直线路径不可达或不连续，请调整目标或姿态",
+      invalid_vector: "请核对数值范围",
+      arguments: "请填写完整数值",
+      ik_failed: "主控未解出对应位姿",
+      preview_changed: "预演已变化，请重新检查",
+      fixture_locked: "J2 工装交接条件未满足",
+      fixture_changed: "预演已失效，请重新检查",
+      tool_invalid: "工具资料无效",
+    };
+    let spec = structuredClone(sample),
+      rev = null,
+      saved = null,
+      online = null,
+      result = null,
+      serial = 0,
+      initialized = false,
+      ready = false,
+      editing = false;
+    let timer,
+      reviewing = false,
+      busy = false,
+      pending = false,
+      edits = 0,
+      storageBusy = false,
+      clearing = Promise.resolve();
+    const fmt = (a) => a.map((v) => v.toFixed(2)).join(" / ");
+    const tip = $("Tip").textContent;
+    const text = (msg, bad = false) => {
+      $("Result").textContent = msg;
+      $("Result").classList.toggle("wc-error", bad);
+    };
+    const msg = (e) => errors[e.message] || "无法完成 · " + e.message;
+    async function api(path, body) {
+      const response = await fetch(
+        path,
+        body === undefined
+          ? { cache: "no-store" }
+          : {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(body),
+            },
+      );
+      if (!response.ok) throw Error("HTTP " + response.status);
+      const data = await response.json();
+      if (!data.ok || data.actuation !== false) throw Error(data.error || "拒绝请求");
+      return data;
+    }
+    function redraw() {
+      const warnings = [];
+      for (const zone of spec.keepouts) {
+        if (orbit && orbit.min.every((v, i) => zone.min[i] <= v && zone.max[i] >= orbit.max[i])) {
+          warnings.push((zone.name || "禁入区") + " 覆盖 J1 转动件上一个模型点的完整圆周。所有姿态都与此区域重叠，请核对工位和底座原点。");
+        }
+        const joints = TwinMap.insideAnchors(zone, online?.points_mm);
+        if (joints.length) {
+          const ids = joints.map((i) => "J" + (i + 1)).join("、");
+          warnings.push((zone.name || "禁入区") + "（Z " + zone.min[2] + " 至 " + zone.max[2] + " mm）包含 " + ids + " 轴心。");
+        }
+      }
+      const inside = $("Inside");
+      inside.hidden = warnings.length === 0;
+      inside.textContent = warnings.length
+        ? (editing || !rev ? "草稿" : "页面版本 " + rev.slice(0, 8)) +
+          " · 工作区重叠提示\n" + warnings.join("\n")
+        : "";
+      map.update({
+        spec,
+        actual: online?.points_mm || null,
+        target: result?.frames[$("Frame").valueAsNumber] || null,
+        path: result?.path || [],
+        collision: result?.collision || null,
+      });
+    }
+    function buttons() {
+      const dirty = JSON.stringify(spec) !== JSON.stringify(saved);
+      $("Saved").textContent = !ready
+        ? "配置不可用"
+        : !rev
+          ? editing
+            ? "未设区域 · 临时草稿"
+            : "未设区域 · 示例草稿"
+          : dirty
+            ? "未保存的修改"
+            : "区域已保存 · 仅几何检查";
+      $("Save").disabled = !ready || storageBusy || !dirty || !editing;
+      $("Load").disabled = storageBusy;
+      for (const id of ["Preview", "Lift", "Current", "Here"]) $(id).disabled = !online;
+      $("Verify").disabled = !result || !online || mode() === "fixture" || reviewing;
+      $("Attest").disabled = !result?.handoff || !online;
+      $("Stage").disabled = !result?.handoff || !$("Attest").checked || !online;
+    }
+    function invalidate(note = "目标已更改，请重新预演。") {
+      serial++;
+      clearTimeout(timer);
+      pending = false;
+      if (result || busy) clearing = clearing.then(() => api("/trace/clear", {})).catch(() => {});
+      $("Review").hidden = true;
+      result = null;
+      $("End").textContent = "";
+      $("Feedback").textContent = "";
+      $("Attest").checked = false;
+      $("Job").textContent = "";
+      text(note);
+      buttons();
+      redraw();
+    }
+    function drawing(on) {
+      map.setDrawing(on);
+      $("Draw").setAttribute("aria-pressed", String(on));
+      $("Draw").textContent = on ? "取消框选" : "框选禁入区";
+      $("Tip").textContent = on ? "在图上按住拖动。松开后，请核对第三维的最小值和最大值。" : tip;
+    }
+    function page(move) {
+      $("RegionPane").hidden = move;
+      $("MovePane").hidden = !move;
+      $("Move").setAttribute("aria-pressed", String(move));
+      $("Region").setAttribute("aria-pressed", String(!move));
+      if (move) drawing(false);
+    }
+    $("Region").onclick = () => page(false);
+    $("Move").onclick = () => page(true);
+    $("Fit").onclick = () => map.reset();
+    $("Draw").onclick = () => {
+      page(false);
+      drawing(!map.drawing);
+    };
+    for (const btn of $("Planes").children)
+      btn.onclick = () => {
+        for (const b of $("Planes").children) b.setAttribute("aria-pressed", String(b === btn));
+        map.setPlane(btn.dataset.plane);
+      };
+    function changed() {
+      editing = true;
+      edits++;
+      invalidate("区域已编辑。请核对范围并检查当前姿态。");
+      $("Note").textContent = "草稿未保存。框选后请核对 X、Y、Z 三维范围。";
+    }
+    function number(v, label, lo, hi) {
+      const n = document.createElement("input");
+      n.type = "number";
+      n.step = "any";
+      n.required = true;
+      n.min = lo;
+      n.max = hi;
+      n.value = v;
+      n.setAttribute("aria-label", label);
+      return n;
+    }
+    function coordinates(host, box) {
+      const grid = document.createElement("div");
+      grid.className = "wc-coords";
+      grid.innerHTML = "<span></span><span>X</span><span>Y</span><span>Z</span>";
+      for (const key of ["min", "max"]) {
+        const label = key === "min" ? "最小" : "最大";
+        const name = document.createElement("span");
+        name.textContent = label;
+        grid.append(name);
+        box[key].forEach((v, i) => {
+          const n = number(v, (box.name || "外框") + label + "XYZ"[i], -2000, 2000);
+          n.oninput = () => {
+            box[key][i] = n.valueAsNumber;
+            changed();
+          };
+          grid.append(n);
+        });
+      }
+      host.append(grid);
+    }
+    function renderBoxes() {
+      $("Count").textContent = "禁入区 · " + spec.keepouts.length;
+      $("Boxes").replaceChildren();
+      spec.keepouts.forEach((box, i) => {
+        const block = document.createElement("div");
+        block.className = "wc-block";
+        const bar = document.createElement("div");
+        bar.className = "wc-line";
+        const name = document.createElement("input");
+        name.value = box.name;
+        name.style.flex = "1";
+        name.maxLength = 40;
+        name.required = true;
+        name.setAttribute("aria-label", "禁入区名称 " + (i + 1));
+        name.oninput = () => {
+          box.name = name.value;
+          changed();
+        };
+        const del = document.createElement("button");
+        del.textContent = "删除";
+        del.onclick = () => {
+          spec.keepouts.splice(i, 1);
+          renderBoxes();
+          changed();
+        };
+        bar.append(name, del);
+        block.append(bar);
+        coordinates(block, box);
+        $("Boxes").append(block);
+      });
+    }
+    function add(a = [-30, -30], b = [30, 30], axes = [0, 1]) {
+      let i = 1;
+      while (spec.keepouts.some((z) => z.name === "禁入区 " + i)) i++;
+      const box = { ...structuredClone(spec.bounds), name: "禁入区 " + i };
+      axes.forEach((axis, j) => {
+        box.min[axis] = Math.floor(a[j]);
+        box.max[axis] = Math.ceil(b[j]);
+      });
+      spec.keepouts.push(box);
+      drawing(false);
+      page(false);
+      renderBoxes();
+      changed();
+      $("Boxes").scrollTop = $("Boxes").scrollHeight;
+      $("Boxes").lastChild.querySelector("input").select();
+    }
+    $("Add").onclick = () => add();
+    async function store(save) {
+      if (storageBusy) return;
+      if (save && !valid()) return;
+      const before = edits;
+      storageBusy = true;
+      invalidate("正在读取本机区域…");
+      try {
+        const row = await api("/zones", save ? { spec, revision: rev } : undefined);
+        ready = true;
+        rev = row.revision;
+        saved = row.spec;
+        if (before !== edits) {
+          $("Note").textContent = "配置请求期间有新修改，当前草稿尚未保存。";
+          return;
+        }
+        editing = false;
+        spec = structuredClone(saved || sample);
+        $("Bounds").replaceChildren();
+        coordinates($("Bounds"), spec.bounds);
+        for (const [id, key] of [
+          ["Margin", "margin_mm"],
+          ["Radius", "tool_radius_mm"],
+        ]) {
+          $(id).value = spec[key];
+          $(id).required = true;
+          $(id).oninput = () => {
+            spec[key] = $(id).valueAsNumber;
+            changed();
+          };
+        }
+        renderBoxes();
+        invalidate(online ? "选择「孪生目标」预演，或检查当前姿态。" : "等待静止的六轴反馈。");
+        $("Note").textContent = rev
+          ? "本机版本 " + rev.slice(0, 8) + " · 保存区域不会允许运动。"
+          : "示例值尚未保存。请按现场测量修改，保存不会允许运动。";
+      } catch (e) {
+        $("Note").textContent = msg(e);
+        if (!save) ready = false;
+      } finally {
+        storageBusy = false;
+        buttons();
+      }
+    }
+    function valid() {
+      for (const n of $("RegionPane").querySelectorAll("input"))
+        if (!n.checkValidity()) {
+          page(false);
+          n.reportValidity();
+          text("请核对区域数值。", true);
+          return false;
+        }
+      return true;
+    }
+    $("Save").onclick = () => store(true);
+    $("Load").onclick = () => {
+      if (!editing || confirm("重读配置将放弃未保存的区域修改，继续吗？")) store(false);
+    };
+    const mode = () => $("Mode").value;
+    function fill(values) {
+      const k = mode(),
+        j = k === "joint",
+        f = k === "fixture";
+      $("Verify").hidden = f;
+      $("Fixture").hidden = !f;
+      $("Fields").replaceChildren();
+      $("Help").textContent = f
+        ? "仅预演专用工装的 J2 +0.15° 往返，0.8 s。交接只保存目标，实机需专用固件和现场持续按住。"
+        : j
+          ? "单位 °。拖动滑块自动检查。也可在下方姿态规划中选一组逆解填入。"
+          : "基座系 XYZ 为 mm。" +
+            (k === "xyz" ? "沿直线移动，保持起始朝向。" : "RPY 为 °，按 Rz · Ry · Rx 组合。");
+      if (f) return;
+      const input = values || (j ? online?.q_deg : online?.tcp) || Array(6).fill(0);
+      input.slice(0, k === "xyz" ? 3 : 6).forEach((v, i) => {
+        const name = j ? "J" + (i + 1) : ["X", "Y", "Z", "Rx", "Ry", "Rz"][i];
+        const limit = j ? online?.limits[i] || 180 : i < 3 ? 1000 : 180;
+        const row = document.createElement("label");
+        row.className = "wc-target";
+        row.textContent = name;
+        const slider = document.createElement("input");
+        slider.type = "range";
+        slider.min = -limit;
+        slider.max = limit;
+        slider.step = 0.01;
+        slider.value = v;
+        slider.setAttribute("aria-label", name + " 滑块");
+        const n = number(v, name + " 目标", -limit, limit);
+        slider.oninput = () => {
+          n.value = slider.value;
+          schedule();
+        };
+        n.oninput = () => {
+          slider.value = n.value;
+          schedule();
+        };
+        row.append(slider, n);
+        $("Fields").append(row);
+      });
+    }
+    function schedule() {
+      invalidate("正在更新目标…");
+      timer = setTimeout(preview, 320);
+    }
+    $("Mode").onchange = () => {
+      invalidate();
+      fill();
+    };
+    $("Current").onclick = () => {
+      invalidate();
+      fill();
+    };
+    $("Lift").onclick = () => {
+      if (!online) return;
+      $("Mode").value = "xyz";
+      const p = online.tcp.slice();
+      p[2] += 5;
+      fill(p);
+      preview();
+    };
+    $("Here").onclick = () => {
+      if (!online) return;
+      $("Mode").value = "joint";
+      fill();
+      preview();
+    };
+    $("Clear").onclick = () => invalidate("已清除目标和轨迹。");
+    $("Preview").onclick = () => preview();
+    window.addEventListener("twin-goal", ({ detail: q }) => {
+      if (!online) return;
+      page(true);
+      $("Mode").value = "joint";
+      fill(q);
+      preview();
+      document.getElementById("workcell").scrollIntoView({ block: "start" });
+    });
+    function matches(data) {
+      return (
+        online &&
+        data.start_deg.every((x, i) => Math.abs(x - online.q_deg[i]) <= 0.2) &&
+        JSON.stringify(online.tool) === JSON.stringify(data.tool)
+      );
+    }
+    async function preview() {
+      invalidate("正在检查完整路径…");
+      if (!online) {
+        text("六轴数据不可用。", true);
+        return;
+      }
+      if (!valid()) return;
+      if (busy) {
+        pending = true;
+        return;
+      }
+      const inputs = Array.from($("Fields").querySelectorAll("input[type=number]"));
+      if (inputs.some((n) => !n.checkValidity())) {
+        text("请核对目标数值和关节限位。", true);
+        return;
+      }
+      const request_id = serial,
+        kind = mode();
+      const req = {
+        request_id,
+        spec,
+        revision: rev,
+        mode: ["xyz", "pose"].includes(kind) ? "line" : kind,
+        target: inputs.map((n) => n.valueAsNumber),
+      };
+      busy = true;
+      try {
+        await clearing;
+        if (serial !== request_id) return;
+        const r = await api("/trace", req);
+        if (serial !== request_id || r.request_id !== request_id) return;
+        if (!matches(r)) throw Error("feedback_changed");
+        result = r;
+        r.received = performance.now();
+        const c = r.check;
+        $("Review").hidden = false;
+        $("Frame").max = r.frames.length - 1;
+        showFrame(r.frame, false);
+        const name = c.link.replace("link", "连杆 ").replace("tool", "工具");
+        const limit = c.zone === "bounds" ? "工作区外框" : c.zone;
+        text(
+          (r.saved ? "已保存区域" : "草稿区域") +
+            " · " +
+            (c.ok ? "模型未发现越界" : "模型受限") +
+            "　" +
+            name +
+            " / " +
+            limit +
+            "　余量 " +
+            c.clearance_mm.toFixed(2) +
+            " mm\n" +
+            r.samples +
+            " 个采样点 · " +
+            (kind === "fixture" ? "往返" : "最短规划时间") +
+            " " +
+            r.duration_s.toFixed(3) +
+            " s · 未下发运动",
+          !c.ok,
+        );
+        $("End").textContent =
+          (kind === "fixture" ? "峰值" : "目标") +
+          " TCP　" +
+          fmt(r.end_tcp.slice(0, 3)) +
+          " mm　｜　" +
+          fmt(r.end_tcp.slice(3)) +
+          " °";
+        if (kind !== "fixture")
+          $("Feedback").textContent = "选择「主控验算」可让 H723 根据目标位姿重新求解，只回读结果。";
+        if (kind === "fixture")
+          $("Job").textContent = r.handoff
+            ? "仅可交接预演目标。请现场确认 J2 已卸载、其余轴已固定、J6 和裸座全程悬空。"
+            : "禁止交接。" + (r.fixture_issues?.join("。") || "预检条件未满足") + "。";
+        redraw();
+        buttons();
+      } catch (e) {
+        if (serial === request_id) text(msg(e), true);
+      } finally {
+        busy = false;
+        if (pending) {
+          pending = false;
+          preview();
+        }
+      }
+    }
+    let sendingFrame = false,
+      queued = null;
+    async function sendFrame() {
+      if (sendingFrame) return;
+      sendingFrame = true;
+      while (queued) {
+        const frame = queued;
+        queued = null;
+        if (frame.view_id !== result?.view_id) continue;
+        try {
+          await api("/trace/frame", frame);
+        } catch (e) {
+          if (frame.view_id === result?.view_id) invalidate(msg(e));
+        }
+      }
+      sendingFrame = false;
+    }
+    function showFrame(i, send = true) {
+      if (!result) return;
+      $("Frame").value = i;
+      $("Index").textContent = "路径回看 " + (i + 1) + " / " + result.frames.length;
+      $("Point").textContent = "此帧 TCP　" + fmt(result.frames[i].at(-1)) + " mm · 仅示意几何进度";
+      redraw();
+      if (send) {
+        queued = { frame: i, view_id: result.view_id };
+        sendFrame();
+      }
+    }
+    $("Frame").oninput = () => showFrame($("Frame").valueAsNumber);
+    $("Final").onclick = () => showFrame(result.frame);
+    $("Critical").onclick = () => showFrame(result.critical);
+    $("Verify").onclick = async () => {
+      if (!result || !online || reviewing || mode() === "fixture") return;
+      const view_id = result.view_id;
+      reviewing = true;
+      buttons();
+      $("Feedback").textContent = "正在等待主控求解…";
+      try {
+        const r = await api("/trace/verify", { view_id });
+        if (result?.view_id !== r.view_id || r.view_id !== view_id) return;
+        const line =
+          r.line_delta_deg == null ? "无连续直线解" : "直线末点最大关节差 " + r.line_delta_deg.toFixed(3) + "°";
+        $("Feedback").textContent =
+          "H723 返回 " +
+          r.solutions +
+          " 组逆解，最近解最大关节差 " +
+          r.closest_deg.toFixed(3) +
+          "°。" +
+          line +
+          "。仅验算位姿，未执行。";
+      } catch (e) {
+        if (result?.view_id === view_id) $("Feedback").textContent = msg(e);
+      } finally {
+        reviewing = false;
+        buttons();
+      }
+    };
+    $("Attest").onchange = buttons;
+    $("Stage").onclick = async () => {
+      if (!result?.handoff || !$("Attest").checked) return;
+      const handoff = result.handoff;
+      result.handoff = null;
+      buttons();
+      try {
+        await api("/fixture/target", { handoff, confirmed: true });
+        $("Job").textContent = "目标已保存在本机，15 分钟内有效。未使能，未触发试验。";
+      } catch (e) {
+        $("Job").textContent = msg(e);
+      }
+    };
+    window.addEventListener("m6-state", ({ detail: s }) => {
+      const prev = online;
+      online = s?.points_mm ? s : null;
+      if (!online) {
+        if (prev || result || busy) invalidate("数据中断或驱动不静止，预演已失效。");
+        buttons();
+        redraw();
+        return;
+      }
+      if (!initialized) {
+        initialized = true;
+        fill();
+      }
+      if (result && online.view_id !== result.view_id && performance.now() - result.received > 600) {
+        result = null;
+        invalidate("主控状态或其他页面的目标已变化，请重新预演。");
+      }
+      if (result && !matches(result)) invalidate("姿态或工具已变化，请重新预演。");
+      if (!prev && !result) text("已同步实测姿态。请选择预演目标。");
+      buttons();
+      redraw();
+    });
+    buttons();
+    store(false);
+  })();
+</script>

@@ -1,0 +1,162 @@
+<style>
+#verifyArm {padding:16px 20px;margin-bottom:16px;border:1px solid #cbdbe0;scroll-margin-top:112px}
+#verifyArm h2 {margin:0}
+#verifyArm p {margin:6px 0 0}
+#verifyArm .verifyHead {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+#verifyRun {position:static;background:#026e68;border:none;padding:10px 15px;font-weight:600}
+#verifyRun:disabled {background:#708492;cursor:default}
+#verifyArm .verifyWarning {color:#854708}
+#verifyArm .verifyPaths {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:10px;margin:10px 0}
+#verifyArm .verifyPaths p {background:#f1f6f7;border-radius:8px;padding:8px 12px;margin:0}
+#verifyArm summary {cursor:pointer;padding:6px 0;color:#06635c}
+#verifyArm .verifyScroll {overflow-x:auto}
+#verifyArm table {min-width:700px;margin:0}
+#verifyArm #verifyFile {display:block;overflow-wrap:anywhere;margin-top:6px}
+@media(max-width:710px){
+  #verifyArm {scroll-margin-top:180px;padding:14px}
+  #verifyArm table th:first-child,#verifyArm table td:first-child {position:sticky;left:0;background:white;padding-right:10px}
+}
+</style>
+<section id="verifyArm">
+  <div class="verifyHead">
+    <div><h2>六轴自动验证　<small>v13 · 只读</small></h2>
+    <p id="verifyNote" role="status">等待主控锁定和六轴失能反馈。</p></div>
+    <button type="button" id="verifyRun" disabled>运行只读验证</button>
+  </div>
+  <p class="verifyWarning">仅查询反馈、总线时序和上抬路径。不会使能或执行运动，未验证实际净空、承重及带载停机。</p>
+  <div id="verifyReport" hidden>
+    <p id="verifySample"></p>
+    <p id="verifyBench"></p>
+    <small>时序测试用只读查询代替控制帧，未测量带动力控制周期。</small>
+    <div class="verifyPaths"><p id="verifyOne"></p><p id="verifyFive"></p></div>
+    <details>
+      <summary>六轴实测反馈与规划角度变化</summary>
+      <div class="verifyScroll"><table>
+        <thead><tr><th>轴</th><th>角度 °</th><th>极差 °</th><th>峰速 rad/s</th><th>峰值 N·m</th>
+          <th>最高 °C</th><th>超时计数</th><th id="verifyOneHead"></th><th id="verifyFiveHead"></th></tr></thead>
+        <tbody id="verifyRows"></tbody>
+      </table></div>
+      <small>末两列为计算值。若定姿直线规划失败，仅列第一组末点候选相对起点的变化，缺少候选时显示“—”。末点有解也未必能沿直线到达。</small>
+    </details>
+    <small id="verifyFile"></small>
+  </div>
+</section>
+<script>
+(()=>{
+ const el=id=>document.getElementById("verify"+id);
+ const run=el("Run"), note=el("Note"), box=el("Report");
+ const six=a=>Array.isArray(a)&&a.length===6&&a.every(Number.isFinite);
+ const uint=x=>Number.isSafeInteger(x)&&x>=0;
+ const nonnegative=a=>six(a)&&a.every(x=>x>=0);
+ let state=null, report=null, busy=false, epoch=0;
+ function eligible(s){
+   return s?.ok===true&&s.source==="can_readonly"&&s.api===9&&s.firmware==="wrist-v13"&&
+     s.wrist_phase==="locked"&&s.estop===true&&s.zone_config_ok===true&&
+     (s.zone_revision===null||typeof s.zone_revision==="string")&&
+     s.tool_mm===0&&s.tool?.id===0&&s.tool.mass_g===null&&six(s.tool.tcp)&&s.tool.tcp.every(x=>x===0)&&
+     six(s.q_deg)&&six(s.drive_state)&&s.drive_state.every(x=>x===0)&&
+     Array.isArray(s.axes)&&s.axes.length===6&&
+     s.axes.every((a,i)=>a?.id===i+1&&a.drive_state===0&&uint(a.timeout_ticks));
+ }
+ function matches(s,r){
+   return s&&s.firmware===r.firmware&&s.zone_revision===r.zone_revision&&
+     s.axes.every((a,i)=>a.timeout_ticks===r.timeout_ticks[i]&&Math.abs(s.q_deg[i]-r.q_deg[i])<=0.15);
+ }
+ function validReport(r){
+   const b=r?.bench;
+   return r?.ok===true&&r.actuation===false&&r.motion_permitted===false&&r.samples===61&&
+     typeof r.checked_at==="string"&&Number.isFinite(Date.parse(r.checked_at))&&
+     typeof r.report_file==="string"&&r.report_file.endsWith(".json")&&
+     six(r.q_deg)&&six(r.timeout_ticks)&&r.timeout_ticks.every(t=>t===2000)&&matches(state,r)&&
+     nonnegative(r.span_deg)&&nonnegative(r.peak_speed_rad_s)&&nonnegative(r.peak_effort_nm)&&six(r.max_temp_c)&&
+     Number.isFinite(r.max_fk_error_mm)&&r.max_fk_error_mm>=0&&
+     b?.cycles===120&&b.reads_per_cycle===19&&b.budget_us===5000&&b.overruns===0&&
+     b.status_only_proxy===true&&b.actuation===false&&b.max_period_jitter_us<=500&&
+     uint(b.max_elapsed_us)&&b.max_elapsed_us>0&&b.max_elapsed_us<b.budget_us&&uint(b.max_period_jitter_us)&&
+     Array.isArray(r.plans)&&r.plans.length===2&&[1,5].every(dz=>r.plans.some(p=>
+       p?.dz_mm===dz&&uint(p.solutions)&&(p.line_ok===true&&p.error===null&&six(p.delta_deg)||
+         p.line_ok===false&&typeof p.error==="string"&&(p.delta_deg===null||six(p.delta_deg)))));
+ }
+ function clear(message){
+   report=null;
+   box.hidden=true;
+   el("Rows").replaceChildren();
+   for(const id of ["Sample","Bench","One","Five","OneHead","FiveHead","File"])el(id).textContent="";
+   note.textContent=message;
+ }
+ window.addEventListener("m6-state",({detail:s})=>{
+   if(!eligible(s)){
+     if(state)epoch++;
+     state=null;
+     const msg=s?.zone_config_ok===false?"工作区配置不可读，请核对后重新验证。":
+       "需要 v13 主控和工具设置均锁定、六轴失能、裸快换座及可读的工作区配置。";
+     if(note.textContent!==msg)clear(msg);
+   }else{
+     if(!state)clear("可读取六轴反馈并分别验算定姿上抬 1 mm 和 5 mm。");
+     else if(state.zone_revision!==s.zone_revision){
+       epoch++;
+       clear("已保存的工作区发生变化，请重新验证。");
+     }else if(report&&!matches(s,report))clear("关节姿态或超时配置已变化，请重新验证。");
+     state=s;
+   }
+   run.disabled=busy||!state;
+ });
+ function display(r){
+   const b=r.bench;
+   note.textContent=new Date(r.checked_at).toLocaleString("zh-CN",{hour12:false})+" · 只读验证已结束 · "+
+     (r.zone_revision===null?"工作区未保存":"工作区已有本机记录")+"。未授予运动许可。";
+   el("Sample").textContent="实测 "+r.samples+" 组六轴反馈，关节角最大极差 "+Math.max(...r.span_deg).toFixed(4)+
+     "°。主控与孪生正解的最大位置差为 "+r.max_fk_error_mm.toFixed(5)+" mm。";
+   el("Bench").textContent="总线时序　"+b.cycles+" 轮，每轮 "+b.reads_per_cycle+" 次读取。最长耗时 "+
+     b.max_elapsed_us+" µs，预算 "+b.budget_us+" µs，超限 "+b.overruns+" 轮，最大周期抖动 "+b.max_period_jitter_us+" µs。";
+   const plans=[1,5].map(dz=>r.plans.find(p=>p.dz_mm===dz));
+   for(const [index,p] of plans.entries()){
+     const id=index?"Five":"One";
+     const result=p.line_ok?"定姿直线规划成功":"定姿直线规划失败（"+p.error+"）";
+     const z=p.zone_check;
+     let region="未检查工作区。";
+     if(r.zone_revision!==null&&p.line_ok&&typeof z?.ok==="boolean"&&Number.isFinite(z.clearance_mm)){
+       region=(z.ok?"模型未检出越界":"模型受工作区限制")+"，模型余量 "+z.clearance_mm.toFixed(2)+" mm。";
+     }
+     el(id).textContent="上抬 "+p.dz_mm+" mm　"+result+"，末点候选 "+p.solutions+" 组。"+region;
+     el(id+"Head").textContent=p.dz_mm+" mm "+(p.line_ok?"直线":"候选")+" Δ°";
+   }
+   for(let i=0;i<6;i++){
+     const tr=el("Rows").insertRow();
+     const delta=plans.map(p=>p.delta_deg===null?"—":p.delta_deg[i].toFixed(4));
+     for(const t of ["J"+(i+1),r.q_deg[i].toFixed(3),r.span_deg[i].toFixed(4),
+       r.peak_speed_rad_s[i].toFixed(5),r.peak_effort_nm[i].toFixed(5),
+       r.max_temp_c[i],r.timeout_ticks[i],...delta])tr.insertCell().textContent=t;
+   }
+   el("File").textContent="本机报告　"+r.report_file;
+   box.hidden=false;
+ }
+ run.onclick=async()=>{
+   if(!state||busy)return;
+   const gen=epoch;
+   busy=true;
+   run.disabled=true;
+   clear("正在采集六轴反馈并验算两条路径，请保持主控锁定。");
+   try{
+     const res=await fetch("/verify-arm",{method:"POST",headers:{"Content-Type":"application/json"},
+       body:"{}",redirect:"error",signal:AbortSignal.timeout(20000)});
+     const r=await res.json();
+     if(gen!==epoch)return;
+     if(r?.ok===false&&typeof r.error==="string"){
+       const file=typeof r.report_file==="string"&&/^verify-\d{8}-\d{6}-\d{6}\.json$/.test(r.report_file)
+         ?" 本机报告　"+r.report_file:"";
+       clear("只读验证未完成（"+r.error+"）。未下发运动。"+file);
+       return;
+     }
+     if(!res.ok||!validReport(r))throw Error();
+     report=r;
+     display(r);
+   }catch(e){
+     if(gen===epoch)clear(e?.name==="TimeoutError"?"只读验证等待超时，未自动重试。":"未取得与当前状态一致的只读报告，请核对主控和反馈。");
+   }finally{
+     busy=false;
+     run.disabled=!state;
+   }
+ };
+})();
+</script>

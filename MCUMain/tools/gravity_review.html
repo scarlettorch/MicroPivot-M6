@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>MicroPivot M6 · 重力补偿核对</title>
+<style>
+*{box-sizing:border-box}body{background:#eef3f5;color:#173749;font:15px/1.6 system-ui,sans-serif;margin:0}
+main{max-width:990px;margin:26px auto;padding:0 14px}section{padding:18px 22px;border-radius:14px;background:white;margin:16px 0}header,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+h1,h2,p{margin:5px 0}h1{font-size:24px}h2{font-size:18px}small,p{color:#476478}
+strong{color:#825218;background:#fff1d8;border-radius:8px;padding:5px 11px}
+button,input{font:inherit;border:1px solid #bfced7;padding:5px 10px;color:inherit;border-radius:6px;background:white}
+button{cursor:pointer}button[aria-pressed=true]{background:#006b62;color:white}input{width:100%;max-width:105px;text-align:right}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;margin:8px 0}td,th{padding:5px 6px;border-bottom:1px solid #e0ebef}td:first-child,th:first-child{text-align:left}
+th{color:#4c677b;font-size:14px}#tau td:nth-child(4),#detail{color:#007369;font-weight:650}#detail{min-height:24px}#pose{font-variant-numeric:tabular-nums}
+@media(max-width:600px){body{font-size:13px}section{padding:12px}th{font-size:12px}td,th{padding:4px 2px}input{padding:5px 2px}}
+</style>
+<main>
+<header><h1>MicroPivot M6　重力补偿核对</h1><strong>离线计算 · 无电机控制</strong></header>
+<p>以裸快换座、底座水平为前提。只有起点角度来自实机，全部力矩均为模型估计，方向按关节坐标定义。</p>
+<section><nav><div id="tabs"><button>实测起点</button> <button>规划中点</button> <button>阶段复位点</button></div><small>静态重力补偿力矩 · N·m</small></nav>
+<table><thead><tr><th>关节</th><th>角度</th><th>原模型</th><th>修改后</th><th>变化量</th></tr></thead><tbody id="tau"></tbody></table>
+<p id="detail" aria-live="polite"></p>
+<small>力矩方向和大小会随姿态变化。这里未计入摩擦、线束拉力、末端负载及运动惯性。</small></section>
+<section><header><h2>连杆质量与重心</h2><button id="reset">恢复模型值</button></header>
+<p>输入实测值或 CAD 质量属性，切换上方姿态观察变化。修改只在当前页生效。</p>
+<table><thead><tr><th>连杆</th><th>质量 g</th><th>X mm</th><th>Y mm</th><th>Z mm</th></tr></thead><tbody id="links"></tbody></table>
+<small>重心坐标以各关节转轴原点和对应连杆局部坐标系为准。电机外壳随上游连杆，输出端随下游连杆。第六连杆包含快换座。</small>
+</section></main>
+<script>
+const record=/*INPUT*/null, $=id=>document.getElementById(id), tabs=[...$('tabs').children];
+let index=2;
+const fmt=v=>Math.abs(v)<0.0005?'0.000':(v>0?'+':'')+v.toFixed(3);
+const inputs=record.links.map((row,i)=>{
+ const tr=$('links').insertRow();tr.insertCell().textContent='L'+(i+1);
+ return row.map((v,k)=>{
+  const input=document.createElement('input');input.type='number';input.step='any';
+  input.setAttribute('aria-label','L'+(i+1)+' '+['质量','重心 X','重心 Y','重心 Z'][k]);
+  input.value=v;input.oninput=draw;tr.insertCell().append(input);return input;
+ });
+});
+function draw(){
+ tabs.forEach((el,i)=>el.setAttribute('aria-pressed',index===i));
+ $('tau').replaceChildren();
+ const p=record.poses[index], links=inputs.map(row=>row.map(input=>input.valueAsNumber));
+ if(links.some(r=>r.some(x=>!Number.isFinite(x))||r[0]<=0)){
+  $('detail').textContent='请填完整各项，质量须大于零。';return;
+ }
+ const parts=p.basis.map(row=>row.map(([a,b,c,d],i)=>{
+  const [g,x,y,z]=links[i];return g/1000*(a+b*x+c*y+d*z);
+ }));
+ for(const [j,row] of parts.entries()){
+  const sum=row.reduce((x,y)=>x+y,0), tr=$('tau').insertRow();
+  for(const cell of ['J'+(j+1),p.q[j].toFixed(2)+'°',fmt(p.baseline[j]),fmt(sum),fmt(sum-p.baseline[j])])tr.insertCell().textContent=cell;
+ }
+ $('detail').textContent='J3 各连杆贡献　'+parts[2].slice(2).map((x,i)=>'L'+(i+3)+'  '+fmt(x)).join('　');
+}
+tabs.forEach((b,i)=>b.onclick=()=>{index=i;draw()});
+$('reset').onclick=()=>{inputs.forEach((r,i)=>r.forEach((el,k)=>el.value=record.links[i][k]));draw()};
+draw();
+</script></html>

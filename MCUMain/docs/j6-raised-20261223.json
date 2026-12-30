@@ -1,0 +1,278 @@
+{
+  "standstill": {
+    "source": "can_readonly",
+    "api": 9,
+    "samples": 121,
+    "from_time": "2026-12-23T09:19:58.694+08:00",
+    "to_time": "2026-12-23T09:20:10.682+08:00",
+    "estop": true,
+    "drive_state": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "zone_revision": null,
+    "actuation": false,
+    "tool": {
+      "id": 0,
+      "tcp": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mass_g": null
+    },
+    "tcp": [
+      221.65369,
+      -74.80125,
+      62.15884,
+      -166.5506,
+      5.48617,
+      -141.90906
+    ],
+    "axes": [
+      {
+        "id": 1,
+        "mode_ids": [
+          1
+        ],
+        "timeout_ticks": [
+          2000
+        ],
+        "range_deg": 0.05871,
+        "peak_speed_rad_s": 0.00244,
+        "peak_effort_nm": 0.10257
+      },
+      {
+        "id": 2,
+        "mode_ids": [
+          1
+        ],
+        "timeout_ticks": [
+          2000
+        ],
+        "range_deg": 0.06215,
+        "peak_speed_rad_s": 0.00244,
+        "peak_effort_nm": 0.26667
+      },
+      {
+        "id": 3,
+        "mode_ids": [
+          1
+        ],
+        "timeout_ticks": [
+          2000
+        ],
+        "range_deg": 0.03789,
+        "peak_speed_rad_s": 0.00244,
+        "peak_effort_nm": 0.04786
+      },
+      {
+        "id": 4,
+        "mode_ids": [
+          1
+        ],
+        "timeout_ticks": [
+          2000
+        ],
+        "range_deg": 0.03221,
+        "peak_speed_rad_s": 0.03663,
+        "peak_effort_nm": 0.00733
+      },
+      {
+        "id": 5,
+        "mode_ids": [
+          1
+        ],
+        "timeout_ticks": [
+          2000
+        ],
+        "range_deg": 0.04382,
+        "peak_speed_rad_s": 0.02198,
+        "peak_effort_nm": 0.01221
+      },
+      {
+        "id": 6,
+        "mode_ids": [
+          1
+        ],
+        "timeout_ticks": [
+          2000
+        ],
+        "range_deg": 0.03467,
+        "peak_speed_rad_s": 0.02198,
+        "peak_effort_nm": 0.01221
+      }
+    ],
+    "note": "时间为上位机接收时间。轴配置可能缓存约 5 秒，TIMEOUT 为观察值。仅汇总采样点，无法确认硬件隔离、连续静止或运动许可。"
+  },
+  "verification": {
+    "ok": true,
+    "actuation": false,
+    "motion_permitted": false,
+    "report_file": "verify-20261223-092126-608442.json",
+    "started_at": "2026-12-23T09:21:26.608442+08:00",
+    "unverified": [
+      "joint_calibration",
+      "restraint",
+      "power_cutoff",
+      "load_transfer",
+      "loaded_stop",
+      "six_axis_actuation"
+    ],
+    "zone_revision": null,
+    "firmware": "wrist-v13",
+    "bench": {
+      "ok": true,
+      "source": "can_readonly",
+      "actuation": false,
+      "reads_per_cycle": 19,
+      "cycles": 120,
+      "budget_us": 5000,
+      "min_us": 4472,
+      "mean_us": 4488,
+      "max_us": 4518,
+      "overruns": 0,
+      "max_delta_deg": 0.04196,
+      "status_only_proxy": true,
+      "max_start_late_us": 2,
+      "max_period_jitter_us": 2,
+      "max_elapsed_us": 4519
+    },
+    "plans": [
+      {
+        "dz_mm": 1,
+        "line_ok": true,
+        "error": null,
+        "delta_deg": [
+          0.0042200000000001125,
+          0.03300999999999732,
+          -0.3593299999999999,
+          0.006089999999999929,
+          0.44272000000000844,
+          -0.024200000000000443
+        ],
+        "solutions": 4,
+        "zone_check": null
+      },
+      {
+        "dz_mm": 5,
+        "line_ok": true,
+        "error": null,
+        "delta_deg": [
+          0.010840000000001737,
+          0.08379999999999654,
+          -2.1232500000000023,
+          0.03576999999999986,
+          2.2333699999999936,
+          -0.13261999999999574
+        ],
+        "solutions": 4,
+        "zone_check": null
+      }
+    ],
+    "samples": 61,
+    "q_deg": [
+      -17.36018,
+      -58.31674,
+      33.65138,
+      -3.27894,
+      73.84542,
+      -54.2789
+    ],
+    "tcp": [
+      221.71309,
+      -74.81432,
+      62.27746,
+      -166.52261,
+      5.53257,
+      -141.90654
+    ],
+    "drive_state": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "timeout_ticks": [
+      2000,
+      2000,
+      2000,
+      2000,
+      2000,
+      2000
+    ],
+    "max_fk_error_mm": 6.857866478991288e-05,
+    "max_temp_c": [
+      29,
+      28,
+      28,
+      26,
+      27,
+      27
+    ],
+    "span_deg": [
+      0.05191999999999908,
+      0.05653000000000219,
+      0.060890000000000555,
+      0.03644000000000025,
+      0.05727999999999156,
+      0.03260999999999825
+    ],
+    "pm_span_deg": [
+      0.0,
+      0.0001375098708393807,
+      0.00013693691303728883,
+      0.00872213651527698,
+      0.010869009373635663,
+      0.008742762995908038
+    ],
+    "peak_speed_rad_s": [
+      0.0024424,
+      0.0024424,
+      0.0024424,
+      0.02198,
+      0.02198,
+      0.036631
+    ],
+    "peak_effort_nm": [
+      0.10257,
+      0.26667,
+      0.06154,
+      0.00733,
+      0.00733,
+      0.01221
+    ],
+    "checked_at": "2026-12-23T09:21:33.961+08:00"
+  },
+  "j6_cad": {
+    "min_xyz_mm": [
+      180,
+      -114,
+      50
+    ],
+    "max_xyz_mm": [
+      260,
+      -34,
+      88
+    ],
+    "geometries": [
+      "j4310_output",
+      "coupler",
+      "latch"
+    ],
+    "global_deviation_pad_mm": 3.2510177334358596,
+    "max_half_sweep_mm": 0.05941030154000618,
+    "note": "以底座安装面中心为原点，汇总本次 61 组反馈各自的 J6 计划往返包围盒。未计线缆、工装、零点误差、附加余量及异常超程。不能用作工作区或净空结论。"
+  },
+  "clearance_confirmed": false,
+  "actuation": false
+}

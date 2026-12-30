@@ -1,0 +1,51 @@
+{
+  "info": {
+    "ok": true,
+    "source": "can_readonly",
+    "bitrate": 1000000,
+    "api": 9,
+    "actuation": true,
+    "firmware": "wrist-v13",
+    "wrist_axis": 6,
+    "wrist_phase": "held",
+    "timeout_setup": true,
+    "bench_six": true,
+    "lift_audit": true,
+    "bench_cycle19": true,
+    "bench_feedback_detail": true,
+    "wrist_trace": true,
+    "wrist_live": true,
+    "wrist_encoding": "nearest-p-pd24-v1",
+    "bus_error": 0,
+    "estop": true,
+    "heartbeat_ms": 750
+  },
+  "result": {
+    "ok": true,
+    "source": "wrist",
+    "phase": "held",
+    "trial": "hold",
+    "seq": 0,
+    "disabled": true,
+    "reason": "complete",
+    "peak_deg": 0.00945,
+    "peak_nm": 0.00733,
+    "last_deg": -0.00545
+  },
+  "sample": {
+    "ok": true,
+    "source": "wrist_trace",
+    "actuation": false,
+    "trial": "hold",
+    "count": 60,
+    "index": 0,
+    "t_us": 712,
+    "target_code": 30247,
+    "pm0_rad": -0.96152806,
+    "xout0_rad": -0.94879395,
+    "pm_rad": -0.96148992,
+    "mit_rad": -0.96189117,
+    "xout_rad": -0.94880116,
+    "torque_nm": -0.002442
+  }
+}

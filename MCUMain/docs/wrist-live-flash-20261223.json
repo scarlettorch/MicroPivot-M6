@@ -1,0 +1,93 @@
+{
+  "checked_at": "2026-12-23T16:52:10.271336+08:00",
+  "total_bytes": 1048576,
+  "before_sha256": "add41c706bb0d2cba86f96127f8199869064f479499b491bf1c8002af4f2ad8b",
+  "after_sha256": "a190c041e0ce010c043df7e25be3a7df405bc69700dc7b7dd86c322e9b6a9dfc",
+  "app_bytes": 114700,
+  "manifest_bytes": 128,
+  "sector_indices": [
+    1,
+    7
+  ],
+  "matches_expected": true,
+  "boot_and_settings_preserved": true,
+  "readback_signature_verified": true,
+  "debug_control_restored": true,
+  "previous_result": {
+    "ok": true,
+    "source": "wrist",
+    "phase": "fault",
+    "trial": "jog",
+    "seq": 0,
+    "disabled": true,
+    "reason": "response_unresolved",
+    "peak_deg": 0.01549,
+    "peak_nm": 0.01221,
+    "last_deg": -0.00828
+  },
+  "boot": {
+    "checked_at": "2026-12-23T16:52:10.271336+08:00",
+    "info": {
+      "ok": true,
+      "source": "can_readonly",
+      "bitrate": 1000000,
+      "api": 9,
+      "actuation": true,
+      "firmware": "wrist-v13",
+      "wrist_axis": 6,
+      "wrist_phase": "locked",
+      "timeout_setup": true,
+      "bench_six": true,
+      "lift_audit": true,
+      "bench_cycle19": true,
+      "bench_feedback_detail": true,
+      "wrist_trace": true,
+      "wrist_live": true,
+      "wrist_encoding": "nearest-p-v1",
+      "bus_error": 0,
+      "estop": true,
+      "heartbeat_ms": 750
+    },
+    "wrist_result": {
+      "ok": true,
+      "source": "wrist",
+      "phase": "locked",
+      "trial": "hold",
+      "seq": 0,
+      "disabled": false,
+      "reason": "none",
+      "peak_deg": 0.0,
+      "peak_nm": 0.0,
+      "last_deg": 0.0
+    },
+    "trace_index_0": {
+      "ok": false,
+      "source": "wrist",
+      "error": "trace_unavailable",
+      "id": 0
+    },
+    "info_after": {
+      "ok": true,
+      "source": "can_readonly",
+      "bitrate": 1000000,
+      "api": 9,
+      "actuation": true,
+      "firmware": "wrist-v13",
+      "wrist_axis": 6,
+      "wrist_phase": "locked",
+      "timeout_setup": true,
+      "bench_six": true,
+      "lift_audit": true,
+      "bench_cycle19": true,
+      "bench_feedback_detail": true,
+      "wrist_trace": true,
+      "wrist_live": true,
+      "wrist_encoding": "nearest-p-v1",
+      "bus_error": 0,
+      "estop": true,
+      "heartbeat_ms": 750
+    }
+  },
+  "drive_state_after_flash": null,
+  "note": "复位后尚无试验记录，disabled=false 不能用于判断驱动状态。未发使能、运动或 TIMEOUT 修改。"
+}

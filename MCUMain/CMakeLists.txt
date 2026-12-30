@@ -1,0 +1,52 @@
+cmake_minimum_required(VERSION 3.20)
+project(micropivot C)
+set(KIN "${CMAKE_CURRENT_SOURCE_DIR}/../../digital_twin/c_kinematics")
+add_library(m6 SHARED core/m6.c core/motion.c core/tool.c core/plan.c core/trace.c core/lift_audit.c ${KIN}/src/arm_kinematics.c)
+target_sources(m6 PRIVATE core/gravity.c core/lift_codes.c core/lift_control.c core/workcell.c core/roundtrip.c)
+target_include_directories(m6 PRIVATE ${KIN}/include)
+target_compile_features(m6 PRIVATE c_std_99)
+target_compile_options(m6 PRIVATE -Wall -Wextra -Wpedantic -Werror)
+target_link_libraries(m6 PRIVATE m)
+enable_testing()
+foreach(test test_tool test_motion test_lift_audit test_lift_control test_workcell)
+  add_executable(${test} tests/${test}.c)
+  target_include_directories(${test} PRIVATE core ${KIN}/include)
+  target_compile_options(${test} PRIVATE -Wall -Wextra -Werror -UNDEBUG)
+  target_link_libraries(${test} PRIVATE m6 m)
+  add_test(NAME ${test} COMMAND ${test})
+endforeach()
+add_subdirectory(motor)
+target_link_libraries(test_lift_audit PRIVATE m6_motor)
+add_library(m6_six_axis STATIC motor/six_axis.c motor/group_io.c motor/retention.c motor/session.c
+  core/joint_program.c motor/joint_worker.c)
+target_link_libraries(m6_six_axis PUBLIC m6 m6_motor)
+target_include_directories(m6_six_axis PUBLIC motor core ${KIN}/include)
+target_compile_options(m6_six_axis PRIVATE -Wall -Wextra -Wpedantic -Werror)
+foreach(test test_six_axis test_session)
+  add_executable(${test} motor/${test}.c)
+  target_link_libraries(${test} PRIVATE m6_six_axis)
+  target_compile_options(${test} PRIVATE -Wall -Wextra -Wpedantic -Werror -UNDEBUG)
+  add_test(NAME ${test} COMMAND ${test})
+endforeach()
+
+# The desk build uses 20 ms. Recompile the controller and test fixture
+# together so the sample period and the size of the lift table agree.
+add_executable(test_posvel_desk motor/test_six_axis.c motor/six_axis.c
+  motor/group_io.c motor/retention.c core/lift_control.c core/lift_codes.c)
+target_compile_definitions(test_posvel_desk PRIVATE M6_LIFT_PERIOD_MS=20 M6_TEST_DESK_PERIOD)
+target_include_directories(test_posvel_desk PRIVATE motor core ${KIN}/include)
+target_compile_options(test_posvel_desk PRIVATE -Wall -Wextra -Werror -UNDEBUG)
+target_link_libraries(test_posvel_desk PRIVATE m6_motor m6 m)
+add_test(NAME test_posvel_desk COMMAND test_posvel_desk)
+
+# The maintenance simulator loads this isolated reference generator. No CAN.
+add_library(m6_axis_debug SHARED motor/axis_debug.c)
+target_compile_options(m6_axis_debug PRIVATE -Wall -Wextra -Wpedantic -Werror)
+target_link_libraries(m6_axis_debug PRIVATE m)
+
+# Synthetic six-drive fixture for MuJoCo, host only. No board or CAN adapter.
+add_library(m6_test_plant SHARED tests/six_loop_model.c)
+target_compile_definitions(m6_test_plant PRIVATE M6_TEST_PLANT)
+set_target_properties(m6_six_axis m6_motor PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_link_libraries(m6_test_plant PRIVATE m6_six_axis)
+target_compile_options(m6_test_plant PRIVATE -Wall -Wextra -Wpedantic -Werror)

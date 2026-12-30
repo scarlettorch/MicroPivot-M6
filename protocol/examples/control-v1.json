@@ -1,0 +1,1013 @@
+{
+  "profile": "m6-v1-draft",
+  "description": "全部为虚构的离线协议用例。模拟端无动力能力。cases 是请求和回包，event_after_9 位于第 9 与第 10 条之间。valid_requests 仅测结构，不代表会话可执行。invalid_requests 应被 Schema 拒绝。",
+  "cases": [
+    {
+      "request": {
+        "v": 1,
+        "id": 1,
+        "op": "HELLO",
+        "args": {}
+      },
+      "reply": {
+        "v": 1,
+        "id": 1,
+        "op": "HELLO",
+        "session": "s1",
+        "ok": true,
+        "data": {
+          "device": "MicroPivot-M6",
+          "source": "simulator",
+          "actuation": false,
+          "ops": [
+            "HELLO",
+            "STATE",
+            "GET_TOOL",
+            "GET_ZONE",
+            "AXIS",
+            "FK",
+            "IK",
+            "SET_TOOL",
+            "SET_ZONE",
+            "PLAN",
+            "SUBSCRIBE"
+          ],
+          "max_payload": 2048,
+          "heartbeat_ms": 0,
+          "lease_ms": 0,
+          "request_timeout_ms": 3000
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 2,
+        "op": "GET_TOOL",
+        "session": "s1",
+        "args": {}
+      },
+      "reply": {
+        "v": 1,
+        "id": 2,
+        "op": "GET_TOOL",
+        "session": "s1",
+        "ok": true,
+        "data": {
+          "tool_rev": 0,
+          "tool": null
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 3,
+        "op": "SET_TOOL",
+        "session": "s1",
+        "args": {
+          "tool": {
+            "id": 0,
+            "type": "bare",
+            "height_mm": 0,
+            "center_mm": [
+              0,
+              0,
+              0
+            ],
+            "tcp": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "radius_mm": 0,
+            "mass_g": null
+          },
+          "expected_rev": 0
+        }
+      },
+      "reply": {
+        "v": 1,
+        "id": 3,
+        "op": "SET_TOOL",
+        "session": "s1",
+        "ok": true,
+        "data": {
+          "tool_rev": 1,
+          "tool": {
+            "id": 0,
+            "type": "bare",
+            "height_mm": 0,
+            "center_mm": [
+              0,
+              0,
+              0
+            ],
+            "tcp": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "radius_mm": 0,
+            "mass_g": null
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 4,
+        "op": "SET_ZONE",
+        "session": "s1",
+        "args": {
+          "spec": {
+            "bounds": {
+              "min": [
+                -500,
+                -500,
+                -80
+              ],
+              "max": [
+                500,
+                500,
+                600
+              ]
+            },
+            "keepouts": [
+              {
+                "name": "离线示例",
+                "min": [
+                  350,
+                  350,
+                  0
+                ],
+                "max": [
+                  390,
+                  390,
+                  120
+                ]
+              }
+            ],
+            "margin_mm": 5,
+            "tool_radius_mm": 0
+          },
+          "expected_rev": 0
+        }
+      },
+      "reply": {
+        "v": 1,
+        "id": 4,
+        "op": "SET_ZONE",
+        "session": "s1",
+        "ok": true,
+        "data": {
+          "zone_rev": 1,
+          "spec": {
+            "bounds": {
+              "min": [
+                -500,
+                -500,
+                -80
+              ],
+              "max": [
+                500,
+                500,
+                600
+              ]
+            },
+            "keepouts": [
+              {
+                "name": "离线示例",
+                "min": [
+                  350,
+                  350,
+                  0
+                ],
+                "max": [
+                  390,
+                  390,
+                  120
+                ]
+              }
+            ],
+            "margin_mm": 5,
+            "tool_radius_mm": 0
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 5,
+        "op": "STATE",
+        "session": "s1",
+        "args": {}
+      },
+      "reply": {
+        "v": 1,
+        "id": 5,
+        "op": "STATE",
+        "session": "s1",
+        "ok": true,
+        "data": {
+          "at_ms": 1020,
+          "mode": "LOCKED",
+          "enabled": false,
+          "locked": true,
+          "fault": null,
+          "q_deg": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "target_deg": null,
+          "tcp": [
+            0,
+            0,
+            427.67944,
+            0,
+            0,
+            0
+          ],
+          "velocity_rad_s": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "effort_nm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "drive_state": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "current_a": null,
+          "current_source": "none",
+          "tool_rev": 1,
+          "zone_rev": 1,
+          "task_id": null
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 6,
+        "op": "PLAN",
+        "session": "s1",
+        "args": {
+          "kind": "MOVEJ",
+          "q_deg": [
+            20,
+            -25,
+            35,
+            10,
+            -30,
+            15
+          ],
+          "duration_s": 4,
+          "tool_rev": 1,
+          "zone_rev": 1
+        }
+      },
+      "reply": {
+        "v": 1,
+        "id": 6,
+        "op": "PLAN",
+        "session": "s1",
+        "ok": true,
+        "data": {
+          "plan_id": "plan6",
+          "expires_ms": 6000,
+          "start_deg": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "end_deg": [
+            20,
+            -25,
+            35,
+            10,
+            -30,
+            15
+          ],
+          "end_tcp": [
+            189.92392,
+            60.29324,
+            342.13666,
+            17.5447,
+            25.66031,
+            46.35477
+          ],
+          "duration_s": 4,
+          "segments": 1,
+          "tool_rev": 1,
+          "zone_rev": 1
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 7,
+        "op": "EXECUTE",
+        "session": "s1",
+        "args": {
+          "plan_id": "plan6"
+        }
+      },
+      "reply": {
+        "v": 1,
+        "id": 7,
+        "op": "EXECUTE",
+        "session": "s1",
+        "ok": false,
+        "error": "unsupported"
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 8,
+        "op": "SET_ZONE",
+        "session": "s1",
+        "args": {
+          "spec": {
+            "bounds": {
+              "min": [
+                -500,
+                -500,
+                -80
+              ],
+              "max": [
+                500,
+                500,
+                600
+              ]
+            },
+            "keepouts": [
+              {
+                "name": "离线示例",
+                "min": [
+                  350,
+                  350,
+                  0
+                ],
+                "max": [
+                  390,
+                  390,
+                  120
+                ]
+              }
+            ],
+            "margin_mm": 5,
+            "tool_radius_mm": 0
+          },
+          "expected_rev": 0
+        }
+      },
+      "reply": {
+        "v": 1,
+        "id": 8,
+        "op": "SET_ZONE",
+        "session": "s1",
+        "ok": false,
+        "error": "stale_config",
+        "detail": {
+          "zone_rev": 1
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 9,
+        "op": "SUBSCRIBE",
+        "session": "s1",
+        "args": {
+          "period_ms": 200
+        }
+      },
+      "reply": {
+        "v": 1,
+        "id": 9,
+        "op": "SUBSCRIBE",
+        "session": "s1",
+        "ok": true,
+        "data": {
+          "period_ms": 200
+        }
+      }
+    },
+    {
+      "request": {
+        "v": 1,
+        "id": 10,
+        "op": "SUBSCRIBE",
+        "session": "s1",
+        "args": {
+          "period_ms": 0
+        }
+      },
+      "reply": {
+        "v": 1,
+        "id": 10,
+        "op": "SUBSCRIBE",
+        "session": "s1",
+        "ok": true,
+        "data": {
+          "period_ms": 0
+        }
+      }
+    }
+  ],
+  "event_after_9": {
+    "v": 1,
+    "id": 0,
+    "event": "STATE",
+    "session": "s1",
+    "seq": 1,
+    "at_ms": 1510,
+    "data": {
+      "at_ms": 1510,
+      "mode": "LOCKED",
+      "enabled": false,
+      "locked": true,
+      "fault": null,
+      "q_deg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "target_deg": null,
+      "tcp": [
+        0,
+        0,
+        427.67944,
+        0,
+        0,
+        0
+      ],
+      "velocity_rad_s": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "effort_nm": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drive_state": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "current_a": null,
+      "current_source": "none",
+      "tool_rev": 1,
+      "zone_rev": 1,
+      "task_id": null
+    }
+  },
+  "valid_requests": [
+    {
+      "v": 1,
+      "id": 11,
+      "op": "AXIS",
+      "session": "s1",
+      "args": {
+        "axis": 5
+      }
+    },
+    {
+      "v": 1,
+      "id": 12,
+      "op": "FK",
+      "session": "s1",
+      "args": {
+        "q_deg": [
+          20,
+          -25,
+          35,
+          10,
+          -30,
+          15
+        ],
+        "tool_rev": 1
+      }
+    },
+    {
+      "v": 1,
+      "id": 13,
+      "op": "IK",
+      "session": "s1",
+      "args": {
+        "xyz_mm": [
+          189.92392,
+          60.29324,
+          342.13666
+        ],
+        "rpy_deg": [
+          17.5447,
+          25.66031,
+          46.35477
+        ],
+        "tool_rev": 1
+      }
+    },
+    {
+      "v": 1,
+      "id": 14,
+      "op": "GET_ZONE",
+      "session": "s1",
+      "args": {}
+    },
+    {
+      "v": 1,
+      "id": 15,
+      "op": "TASK",
+      "session": "s1",
+      "args": {
+        "execute_id": 7
+      }
+    },
+    {
+      "v": 1,
+      "id": 16,
+      "op": "TASK",
+      "session": "s1",
+      "args": {
+        "task_id": "t7"
+      }
+    },
+    {
+      "v": 1,
+      "id": 17,
+      "op": "PLAN",
+      "session": "s1",
+      "args": {
+        "kind": "MOVEL",
+        "xyz_mm": [
+          190,
+          60,
+          340
+        ],
+        "tool_rev": 1,
+        "zone_rev": 1
+      }
+    },
+    {
+      "v": 1,
+      "id": 21,
+      "op": "PLAN",
+      "session": "s1",
+      "args": {
+        "kind": "MOVEJ",
+        "q_deg": [
+          20,
+          -25,
+          35,
+          10,
+          -30,
+          15
+        ],
+        "duration_s": 4,
+        "tool_rev": 2,
+        "zone_rev": 3
+      }
+    },
+    {
+      "v": 1,
+      "id": 22,
+      "op": "PLAN",
+      "session": "s1",
+      "args": {
+        "kind": "MOVEP",
+        "xyz_mm": [
+          170,
+          20,
+          75
+        ],
+        "rpy_deg": [
+          180,
+          -15,
+          0
+        ],
+        "tool_rev": 2,
+        "zone_rev": 3
+      }
+    },
+    {
+      "v": 1,
+      "id": 23,
+      "op": "PLAN",
+      "session": "s1",
+      "args": {
+        "kind": "MOVEL",
+        "xyz_mm": [
+          170,
+          20,
+          75
+        ],
+        "rpy_deg": [
+          180,
+          -15,
+          0
+        ],
+        "approach_mm": 10,
+        "tool_rev": 2,
+        "zone_rev": 3
+      }
+    },
+    {
+      "v": 1,
+      "id": 24,
+      "op": "ENABLE",
+      "session": "s1",
+      "args": {}
+    },
+    {
+      "v": 1,
+      "id": 25,
+      "op": "HEARTBEAT",
+      "session": "s1",
+      "args": {}
+    },
+    {
+      "v": 1,
+      "id": 26,
+      "op": "STOP",
+      "session": "s1",
+      "args": {}
+    },
+    {
+      "v": 1,
+      "id": 27,
+      "op": "ESTOP",
+      "session": "s1",
+      "args": {}
+    },
+    {
+      "v": 1,
+      "id": 28,
+      "op": "DISABLE",
+      "session": "s1",
+      "args": {}
+    },
+    {
+      "v": 1,
+      "id": 29,
+      "op": "CLEAR_FAULT",
+      "session": "s1",
+      "args": {}
+    }
+  ],
+  "invalid_requests": [
+    {
+      "reason": "id=0 保留给事件",
+      "request": {
+        "v": 1,
+        "id": 0,
+        "op": "STATE",
+        "session": "s1",
+        "args": {}
+      }
+    },
+    {
+      "reason": "未知操作",
+      "request": {
+        "v": 1,
+        "id": 1,
+        "op": "MOVEC",
+        "session": "s1",
+        "args": {}
+      }
+    },
+    {
+      "reason": "缺少会话",
+      "request": {
+        "v": 1,
+        "id": 2,
+        "op": "STATE",
+        "args": {}
+      }
+    },
+    {
+      "reason": "轴号超界",
+      "request": {
+        "v": 1,
+        "id": 3,
+        "op": "AXIS",
+        "session": "s1",
+        "args": {
+          "axis": 7
+        }
+      }
+    },
+    {
+      "reason": "工具 Z 为负",
+      "request": {
+        "v": 1,
+        "id": 4,
+        "op": "SET_TOOL",
+        "session": "s1",
+        "args": {
+          "expected_rev": 0,
+          "tool": {
+            "id": 0,
+            "type": "probe",
+            "height_mm": -1,
+            "center_mm": [
+              0,
+              0,
+              -1
+            ],
+            "tcp": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0
+            ],
+            "radius_mm": 10,
+            "mass_g": null
+          }
+        }
+      }
+    },
+    {
+      "reason": "关节数错误",
+      "request": {
+        "v": 1,
+        "id": 5,
+        "op": "PLAN",
+        "session": "s1",
+        "args": {
+          "kind": "MOVEJ",
+          "q_deg": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "duration_s": 4,
+          "tool_rev": 1,
+          "zone_rev": 1
+        }
+      }
+    },
+    {
+      "reason": "J2 超界",
+      "request": {
+        "v": 1,
+        "id": 6,
+        "op": "PLAN",
+        "session": "s1",
+        "args": {
+          "kind": "MOVEJ",
+          "q_deg": [
+            0,
+            76,
+            0,
+            0,
+            0,
+            0
+          ],
+          "duration_s": 4,
+          "tool_rev": 1,
+          "zone_rev": 1
+        }
+      }
+    },
+    {
+      "reason": "未声明的字段",
+      "request": {
+        "v": 1,
+        "id": 7,
+        "op": "STATE",
+        "session": "s1",
+        "args": {
+          "state": true
+        }
+      }
+    },
+    {
+      "reason": "共存的查询标识",
+      "request": {
+        "v": 1,
+        "id": 8,
+        "op": "TASK",
+        "session": "s1",
+        "args": {
+          "task_id": "t1",
+          "execute_id": 1
+        }
+      }
+    },
+    {
+      "reason": "时间为零",
+      "request": {
+        "v": 1,
+        "id": 9,
+        "op": "PLAN",
+        "session": "s1",
+        "args": {
+          "kind": "MOVEJ",
+          "q_deg": [
+            20,
+            -25,
+            35,
+            10,
+            -30,
+            15
+          ],
+          "duration_s": 0,
+          "tool_rev": 1,
+          "zone_rev": 1
+        }
+      }
+    },
+    {
+      "reason": "MOVEP 缺姿态",
+      "request": {
+        "v": 1,
+        "id": 10,
+        "op": "PLAN",
+        "session": "s1",
+        "args": {
+          "kind": "MOVEP",
+          "xyz_mm": [
+            0,
+            0,
+            0
+          ],
+          "tool_rev": 1,
+          "zone_rev": 1
+        }
+      }
+    },
+    {
+      "reason": "订阅频率越界",
+      "request": {
+        "v": 1,
+        "id": 11,
+        "op": "SUBSCRIBE",
+        "session": "s1",
+        "args": {
+          "period_ms": 5
+        }
+      }
+    }
+  ],
+  "semantic_rejections": [
+    {
+      "error": "tool_invalid",
+      "request": {
+        "v": 1,
+        "id": 1,
+        "op": "SET_TOOL",
+        "session": "s1",
+        "args": {
+          "expected_rev": 0,
+          "tool": {
+            "id": 0,
+            "type": "probe",
+            "height_mm": 80,
+            "center_mm": [
+              1,
+              0,
+              80
+            ],
+            "tcp": [
+              1,
+              0,
+              80,
+              0,
+              0,
+              0
+            ],
+            "radius_mm": 10,
+            "mass_g": null
+          }
+        }
+      }
+    },
+    {
+      "error": "tool_invalid",
+      "request": {
+        "v": 1,
+        "id": 2,
+        "op": "SET_TOOL",
+        "session": "s1",
+        "args": {
+          "expected_rev": 0,
+          "tool": {
+            "id": 1,
+            "type": "probe",
+            "height_mm": 59.8,
+            "center_mm": [
+              1,
+              0,
+              59.8
+            ],
+            "tcp": [
+              0,
+              0,
+              59.8,
+              0,
+              0,
+              60
+            ],
+            "radius_mm": 28.5,
+            "mass_g": null
+          }
+        }
+      }
+    },
+    {
+      "error": "zone_invalid",
+      "request": {
+        "v": 1,
+        "id": 3,
+        "op": "SET_ZONE",
+        "session": "s1",
+        "args": {
+          "expected_rev": 0,
+          "spec": {
+            "bounds": {
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                0,
+                1,
+                1
+              ]
+            },
+            "keepouts": [
+              {
+                "name": "离线示例",
+                "min": [
+                  350,
+                  350,
+                  0
+                ],
+                "max": [
+                  390,
+                  390,
+                  120
+                ]
+              }
+            ],
+            "margin_mm": 5,
+            "tool_radius_mm": 0
+          }
+        }
+      }
+    }
+  ]
+}

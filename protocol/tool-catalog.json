@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "coordinate_frame": {
+    "origin": "firmware flange reference plane, centre of the quick-change outer face",
+    "axes": "local +X/+Y in the flange plane, +Z outward along the J6/tool axis",
+    "units": "mm and degrees (fixed-axis Rz * Ry * Rx)",
+    "height_definition": "height_mm is the working point Z from the firmware flange and equals center_mm[2]"
+  },
+  "derivation": {
+    "source_step_frame": "STEP coordinates in step/吸盘末端.step and step/探针末端.step (mm)",
+    "source_tool_axis": [66.0, 22.5],
+    "mount_yaw_deg": 60.0,
+    "firmware_flange_source_z_mm": 32.7,
+    "note": "The STEP files include the quick-change cup. Subtract the firmware flange datum (66,22.5,32.7), then rotate source XY by +60 degrees about +Z. height_mm is source Z minus 32.7. Physical height from the J6 output face is height_mm + 9.7."
+  },
+  "tools": [
+    {
+      "description": "Bare quick-change master face",
+      "source_step": null,
+      "sha256": null,
+      "tool": {
+        "id": 0,
+        "type": "bare",
+        "height_mm": 0.0,
+        "center_mm": [0.0, 0.0, 0.0],
+        "tcp": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        "radius_mm": 0.0,
+        "mass_g": null
+      }
+    },
+    {
+      "description": "Probe top flat face centre, uncompressed",
+      "source_step": "../step/探针末端.step",
+      "sha256": "969670416ba4f10baa6c0f8267c8cf8b362dbb29dbbd66eedf9dd6f6127512a4",
+      "source_working_point_mm": [66.0, 22.5, 92.5],
+      "physical_height_from_output_face_mm": 69.5,
+      "tool": {
+        "id": 1,
+        "type": "probe",
+        "height_mm": 59.8,
+        "center_mm": [0.0, 0.0, 59.8],
+        "tcp": [0.0, 0.0, 59.8, 0.0, 0.0, 60.0],
+        "radius_mm": 28.5,
+        "mass_g": null
+      }
+    },
+    {
+      "description": "Suction top circular small-hole centre",
+      "source_step": "../step/吸盘末端.step",
+      "sha256": "e307e1ca3b39ebd9381ab6e1d069db2db094869fc2b6b774edc8381b76894e77",
+      "source_working_point_mm": [57.0, 22.5, 111.9],
+      "source_hole_radius_mm": 2.0,
+      "physical_height_from_output_face_mm": 88.9,
+      "tool": {
+        "id": 2,
+        "type": "suction",
+        "height_mm": 79.2,
+        "center_mm": [-4.5, -7.79423, 79.2],
+        "tcp": [-4.5, -7.79423, 79.2, 0.0, 0.0, 60.0],
+        "radius_mm": 28.5,
+        "mass_g": null
+      }
+    }
+  ]
+}
